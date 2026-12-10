@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>缠中说禅 · 教你炒股票 108课 | 学习导览</title>
+<meta name="description" content="《缠中说禅·教你炒股票》108课全文与瀛时知乎合集，含学习导览、课程地图、核心概念速查与全部图解。">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="read-progress" id="readProgress"></div>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#/guide">
+    <span class="seal">缠</span>
+    <span class="brand-text">
+      <strong>教你炒股票</strong>
+      <em>108课 · 缠论学习地图</em>
+    </span>
+  </a>
+
+  <button class="search-trigger" id="searchTrigger" type="button">
+    <span class="search-ico">⌕</span>
+    <span>搜索课程、概念、原文</span>
+    <kbd>⌘K</kbd>
+  </button>
+
+  <nav class="nav" id="nav">
+    <a class="nav-guide" href="#/guide" data-route="guide">
+      <span class="guide-dot"></span>学习导览
+      <span class="nav-arrow">→</span>
+    </a>
+    <a class="nav-guide nav-sub" href="#/marks" data-route="marks">
+      <span class="guide-dot"></span>我的收藏
+      <span class="nav-arrow" id="markCount"></span>
+    </a>
+
+    <div class="nav-label">
+      <span>正文 · 108课</span>
+      <span class="nav-count" id="lessonProgress">0 / 108</span>
+    </div>
+    <div id="lessonGroups" class="nav-groups"></div>
+
+    <div class="nav-label"><span>专题与实盘</span><span class="nav-count">49 篇</span></div>
+    <div id="extraGroups" class="nav-groups"></div>
+  </nav>
+
+  <div class="side-foot">
+    <div class="side-meta">
+      <span>瀛时陪你缠中说禅 · 知乎合集</span>
+      <span>v1.0 · 2026-12-10</span>
+    </div>
+    <div class="side-actions">
+      <button type="button" id="themeBtnSide">夜读模式</button>
+      <button type="button" id="resetBtn">清除阅读记录</button>
+    </div>
+  </div>
+</aside>
+
+<div class="drawer-mask" id="drawerMask"></div>
+
+<main class="main" id="main">
+  <header class="topbar" id="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录">☰</button>
+    <div class="crumb" id="crumb"></div>
+    <div class="tools">
+      <button class="icon-btn" id="prevBtn" type="button" title="上一篇（←）" aria-label="上一篇">←</button>
+      <button class="icon-btn" id="nextBtn" type="button" title="下一篇（→）" aria-label="下一篇">→</button>
+      <span class="tool-sep"></span>
+      <button class="icon-btn font-btn" id="fontBtn" type="button" title="调整字号">Aa</button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换日夜模式">夜</button>
+    </div>
+  </header>
+
+  <div class="view" id="view"></div>
+
+  <footer class="site-foot">
+    <p>内容源自《瀛时陪你缠中说禅》知乎文章合集 PDF，原著作权归缠中说禅与瀛时所有。</p>
+    <p>本站仅作个人学习整理，不构成任何投资建议。<span id="footVersion">v1.0 · 2026-12-10</span></p>
+  </footer>
+</main>
+
+<div class="search-modal" id="searchModal" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-label="搜索">
+    <div class="search-head">
+      <span class="search-ico">⌕</span>
+      <input id="searchInput" type="search" placeholder="输入课程名、概念或原文关键词…" autocomplete="off">
+      <button class="icon-btn" id="searchClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="search-hint" id="searchHint">试试「背驰」「中枢」「区间套」「三买」</div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">✕</button>
+  <figure>
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
