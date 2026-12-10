@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>缠论速成 · 一小时看懂走势结构</title>
+<meta name="description" content="用一张图、十个零件、三类买卖点，快速学会缠论的结构与用法。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EEE4;
+    --paper-2:#FBF8F1;
+    --ink:#1C1A17;
+    --ink-soft:#3E3A33;
+    --muted:#7B7466;
+    --line:rgba(28,26,23,.14);
+    --line-strong:rgba(28,26,23,.3);
+    --vermilion:#B23A2A;
+    --vermilion-2:#D4553F;
+    --vermilion-soft:rgba(178,58,42,.055);
+    --jade:#2F6B5E;
+    --jade-soft:rgba(47,107,94,.055);
+    --zone:rgba(178,58,42,.07);
+    --serif:"Noto Serif SC","Songti SC","STSong",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --num:"Cormorant Garamond","Noto Serif SC",serif;
+    --max:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    pointer-events:none;
+    opacity:.16;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{max-width:100%;}
+  ::selection{background:var(--vermilion);color:var(--paper);}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+
+  /* ---------- top nav ---------- */
+  .progress{
+    position:fixed;top:0;left:0;height:2px;width:0;
+    background:var(--vermilion);z-index:1001;
+    transition:width .08s linear;
+  }
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:rgba(243,238,228,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--max);margin:0 auto;padding:0 28px;
+    height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  .brand-mark{
+    width:30px;height:30px;background:var(--vermilion);color:#fff;
+    display:grid;place-items:center;font-family:var(--serif);font-size:17px;
+  }
+  .brand-name{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.08em;}
+  .nav-links{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{
+    position:relative;font-size:13px;color:var(--muted);white-space:nowrap;
+    padding:4px 0;transition:color .2s;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
+    background:var(--vermilion);transform:scaleX(0);transform-origin:left;transition:transform .25s;
+  }
+  .nav-links a:hover,.nav-links a.is-active{color:var(--ink);}
+  .nav-links a.is-active::after{transform:scaleX(1);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:150px 0 100px;
+    display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;
+  }
+  .hero-ghost{
+    position:absolute;right:-40px;top:40px;z-index:0;
+    font-family:var(--serif);font-size:420px;font-weight:900;line-height:1;
+    color:rgba(28,26,23,.035);pointer-events:none;user-select:none;
+  }
+  .hero-copy{position:relative;z-index:1;}
+  .eyebrow{
+    font-family:var(--num);font-size:13px;letter-spacing:.24em;
+    color:var(--vermilion);text-transform:uppercase;margin-bottom:22px;
+  }
+  .hero-title{
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(84px,13vw,168px);line-height:.82;letter-spacing:-.06em;
+    margin:0;
+  }
+  .hero-title .outline{color:var(--vermilion);-webkit-text-stroke:2px var(--vermilion);-webkit-text-fill-color:transparent;}
+  .hero-sub{
+    font-family:var(--serif);font-size:clamp(20px,2.3vw,29px);
+    line-height:1.55;font-weight:600;letter-spacing:-.01em;
+    margin:30px 0 0;max-width:560px;
+  }
+  .hero-desc{
+    color:var(--muted);font-size:15px;line-height:1.9;
+    max-width:470px;margin:18px 0 0;
+  }
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:14px;
+    margin-top:34px;padding:13px 22px;border:1px solid var(--ink);border-radius:999px;
+    font-size:13px;letter-spacing:.04em;transition:background .25s,color .25s;
+  }
+  .hero-cta .arrow{transition:transform .25s;}
+  .hero-cta:hover{background:var(--ink);color:var(--paper);}
+  .hero-cta:hover .arrow{transform:translateX(4px);}
+  .hero-meta{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    margin-top:26px;font-size:12px;color:var(--muted);letter-spacing:.04em;
+  }
+  .hero-meta i{width:3px;height:3px;background:var(--vermilion);border-radius:50%;display:inline-block;}
+
+  .hero-card{
+    position:relative;z-index:1;
+    background:var(--paper-2);border:1px solid var(--line);
+    padding:30px 28px;
+    box-shadow:0 34px 70px rgba(28,26,23,.09);
+    transform:rotate(1.4deg);
+  }
+  .hero-card::before{
+    content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none;
+  }
+  .seal{
+    position:absolute;top:-20px;right:-18px;width:58px;height:58px;
+    background:var(--vermilion);color:#fff;display:grid;place-items:center;
+    font-family:var(--serif);font-size:26px;transform:rotate(8deg);
+    box-shadow:0 8px 18px rgba(178,58,42,.26);
+  }
+  .axiom{
+    display:grid;grid-template-columns:44px 1fr;gap:14px;
+    padding:17px 0;border-bottom:1px dashed var(--line);
+  }
+  .axiom:last-child{border-bottom:0;}
+  .axiom-num{font-family:var(--num);font-size:30px;line-height:1;color:var(--vermilion);}
+  .axiom h3{font-family:var(--serif);font-size:18px;margin:0 0 4px;letter-spacing:.01em;}
+  .axiom p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted);}
+
+  /* ---------- sections ---------- */
+  section{padding:92px 0;scroll-margin-top:84px;}
+  .sec-head{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:32px;
+    padding-top:18px;border-top:1px solid var(--line);margin-bottom:44px;
+  }
+  .sec-kicker{
+    font-family:var(--num);font-size:13px;letter-spacing:.2em;
+    color:var(--vermilion);text-transform:uppercase;
+  }
+  .sec-title{
+    font-family:var(--serif);font-size:clamp(30px,4vw,48px);
+    font-weight:700;line-height:1.14;letter-spacing:-.025em;margin:10px 0 0;
+  }
+  .sec-desc{max-width:370px;color:var(--muted);font-size:13.5px;line-height:1.9;margin:0;}
+
+  /* ---------- essence ---------- */
+  .essence-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .essence{padding:34px 30px;border-right:1px solid var(--line);transition:background .3s;}
+  .essence:last-child{border-right:0;}
+  .essence:hover{background:var(--paper-2);}
+  .essence .idx{font-family:var(--num);font-size:15px;letter-spacing:.14em;color:var(--vermilion);}
+  .essence h3{font-family:var(--serif);font-size:26px;margin:14px 0 10px;letter-spacing:-.01em;}
+  .essence p{color:var(--muted);font-size:13.5px;line-height:1.95;margin:0;}
+
+  /* ---------- layers ---------- */
+  .layers{
+    display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;
+    gap:12px;align-items:stretch;
+  }
+  .layer{
+    background:var(--paper-2);border:1px solid var(--line);
+    padding:26px 24px;transition:border-color .25s,transform .25s;
+  }
+  .layer:hover{border-color:var(--line-strong);transform:translateY(-3px);}
+  .layer-label{font-family:var(--num);font-size:12px;letter-spacing:.18em;color:var(--vermilion);}
+  .layer h3{font-family:var(--serif);font-size:22px;margin:7px 0 18px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    border:1px solid var(--line-strong);padding:8px 12px;
+    font-size:12.5px;line-height:1;color:var(--ink-soft);
+  }
+  .chip.core{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .layer-arrow{display:grid;place-items:center;color:var(--muted);font-size:18px;}
+
+  /* ---------- parts ---------- */
+  .parts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+  .part{
+    position:relative;overflow:hidden;
+    background:var(--paper-2);border:1px solid var(--line);
+    padding:22px 18px 18px;min-height:196px;
+    transition:transform .28s,border-color .28s;
+  }
+  .part::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:var(--vermilion);transform:scaleX(0);transform-origin:left;
+    transition:transform .3s;
+  }
+  .part:hover{transform:translateY(-4px);border-color:var(--line-strong);}
+  .part:hover::before{transform:scaleX(1);}
+  .part .num{font-family:var(--num);font-size:30px;line-height:1;color:rgba(28,26,23,.22);}
+  .part h3{font-family:var(--serif);font-size:21px;margin:9px 0 8px;}
+  .part p{font-size:12.5px;line-height:1.75;color:var(--muted);margin:0;}
+  .part .warn{
+    margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);
+    font-size:11.5px;color:var(--vermilion);line-height:1.6;
+  }
+
+  /* ---------- buy points ---------- */
+  .bp-panel{
+    background:var(--paper-2);border:1px solid var(--line);
+    padding:24px 24px 26px;
+  }
+  .bp-panel svg{display:block;width:100%;height:auto;}
+  .bp-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
+  .bp-hint{display:none;margin-top:8px;text-align:center;font-size:11px;color:var(--muted);letter-spacing:.06em;}
+  .svg-label{font-family:var(--sans);font-size:14px;fill:var(--ink);}
+  .svg-small{font-family:var(--sans);font-size:11.5px;fill:var(--muted);}
+  .svg-zone{font-family:var(--serif);font-size:16px;fill:var(--vermilion);}
+  .price-path{
+    fill:none;stroke:var(--ink);stroke-width:2.4;
+    stroke-linecap:round;stroke-linejoin:round;
+  }
+  .price-area{fill:var(--vermilion-soft);}
+  .bp{cursor:pointer;transition:opacity .25s;}
+  #bp-svg.bp-focus .bp{opacity:.2;}
+  #bp-svg.bp-focus .bp.is-active{opacity:1;}
+  .bp .pulse{opacity:0;transform-box:fill-box;transform-origin:center;}
+  .bp.is-active .pulse{
+    opacity:.45;
+    animation:pulse 1.8s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(.6);opacity:.5;}
+    100%{transform:scale(1.7);opacity:0;}
+  }
+  .bp-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+  .bp-btn{
+    appearance:none;border:1px solid var(--line-strong);background:transparent;
+    color:var(--ink);padding:10px 18px;font-family:var(--sans);font-size:12.5px;
+    letter-spacing:.04em;border-radius:999px;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .bp-btn:hover{border-color:var(--ink);}
+  .bp-btn.is-active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .bp-detail{margin-top:24px;border-top:1px solid var(--line);padding-top:22px;}
+  .bp-detail-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .bp-kicker{font-family:var(--num);font-size:13px;letter-spacing:.16em;color:var(--vermilion);}
+  .bp-title{font-family:var(--serif);font-size:28px;margin:0;letter-spacing:-.01em;}
+  .bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:18px;}
+  .bp-grid span{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:6px;}
+  .bp-grid p{margin:0;font-size:13.5px;line-height:1.85;}
+
+  /* ---------- sop ---------- */
+  .sop{display:grid;}
+  .step{
+    display:grid;grid-template-columns:96px 1fr;gap:26px;
+    padding:26px 0;border-top:1px solid var(--line);align-items:start;
+  }
+  .step:last-child{border-bottom:1px solid var(--line);}
+  .step-num{font-family:var(--num);font-size:54px;line-height:.85;color:var(--vermilion);}
+  .step-body h3{font-family:var(--serif);font-size:22px;margin:0 0 7px;}
+  .step-body p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.85;}
+  .step-tag{
+    display:inline-block;margin-left:10px;padding:2px 9px;border:1px solid var(--line-strong);
+    font-size:11px;color:var(--ink-soft);vertical-align:2px;font-family:var(--sans);
+  }
+
+  /* ---------- week ---------- */
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;}
+  .day{
+    display:flex;flex-direction:column;
+    background:var(--paper-2);border:1px solid var(--line);
+    padding:16px 14px;min-height:208px;
+    transition:border-color .25s,transform .25s;
+  }
+  .day:hover{border-color:var(--line-strong);transform:translateY(-3px);}
+  .day-num{font-family:var(--num);font-size:13px;letter-spacing:.16em;color:var(--vermilion);}
+  .day h3{font-family:var(--serif);font-size:15.5px;line-height:1.4;margin:10px 0 8px;}
+  .day p{font-size:11.5px;line-height:1.75;color:var(--muted);margin:0;}
+  .day .out{
+    margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:11px;line-height:1.6;color:var(--ink-soft);
+  }
+
+  /* ---------- pitfalls ---------- */
+  .pitfalls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .pit{border:1px solid var(--line);padding:18px 18px 16px;background:transparent;transition:background .25s;}
+  .pit:hover{background:var(--paper-2);}
+  .pit .x{font-family:var(--num);font-size:20px;color:var(--vermilion);line-height:1;}
+  .pit h3{font-family:var(--serif);font-size:16.5px;margin:9px 0 6px;}
+  .pit p{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted);}
+
+  /* ---------- footer ---------- */
+  .footer{background:var(--ink);color:var(--paper);margin-top:96px;padding:66px 0 34px;}
+  .footer-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;}
+  .footer h2{font-family:var(--serif);font-size:42px;margin:0 0 12px;letter-spacing:-.02em;}
+  .footer p{color:rgba(243,238,228,.62);font-size:12.5px;line-height:1.95;margin:0;}
+  .version{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid rgba(243,238,228,.24);
+    padding:7px 13px;font-size:11.5px;letter-spacing:.1em;color:rgba(243,238,228,.8);
+    margin-bottom:20px;
+  }
+  .footer .meta{
+    border-top:1px solid rgba(243,238,228,.14);
+    margin-top:38px;padding-top:20px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-size:11px;color:rgba(243,238,228,.42);letter-spacing:.04em;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease;}
+  .reveal.is-visible{opacity:1;transform:none;}
+  .hero-title span,.hero-sub,.hero-desc,.hero-cta,.hero-meta,.hero-card{
+    animation:rise .9s cubic-bezier(.22,.8,.24,1) both;
+  }
+  .hero-title span:nth-child(1){animation-delay:.05s;}
+  .hero-title span:nth-child(2){animation-delay:.14s;}
+  .hero-sub{animation-delay:.24s;}
+  .hero-desc{animation-delay:.32s;}
+  .hero-cta{animation-delay:.4s;}
+  .hero-meta{animation-delay:.46s;}
+  .hero-card{animation-delay:.5s;}
+  @keyframes rise{
+    from{opacity:0;transform:translateY(26px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .hero-card{animation-name:riseCard;}
+  @keyframes riseCard{
+    from{opacity:0;transform:translateY(26px) rotate(1.4deg);}
+    to{opacity:1;transform:translateY(0) rotate(1.4deg);}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:54px;padding-top:132px;}
+    .hero-ghost{font-size:320px;right:-70px;top:60px;}
+    .hero-card{max-width:560px;}
+    .parts{grid-template-columns:repeat(3,1fr);}
+    .week{grid-template-columns:repeat(4,1fr);}
+    .pitfalls{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr;gap:36px;}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px;}
+    .nav-inner{padding:0 20px;gap:14px;}
+    .nav-links{gap:18px;}
+    .brand-name{display:none;}
+    section{padding:70px 0;}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:14px;}
+    .sec-desc{max-width:none;}
+    .essence-grid{grid-template-columns:1fr;}
+    .essence{border-right:0;border-bottom:1px solid var(--line);}
+    .essence:last-child{border-bottom:0;}
+    .layers{grid-template-columns:1fr;}
+    .layer-arrow{transform:rotate(90deg);padding:4px 0;}
+    .parts{grid-template-columns:repeat(2,1fr);}
+    .week{grid-template-columns:repeat(2,1fr);}
+    .bp-grid{grid-template-columns:1fr;gap:18px;}
+    .bp-scroll svg{min-width:720px;}
+    .bp-hint{display:block;}
+    .step{grid-template-columns:64px 1fr;gap:16px;}
+    .step-num{font-size:42px;}
+    .footer h2{font-size:34px;}
+  }
+  @media (max-width:520px){
+    .hero{padding-top:118px;}
+    .hero-title{font-size:76px;}
+    .hero-card{padding:24px 20px;}
+    .axiom{grid-template-columns:36px 1fr;gap:10px;}
+    .parts{grid-template-columns:1fr;}
+    .pitfalls{grid-template-columns:1fr;}
+    .bp-panel{padding:14px;}
+    .bp-title{font-size:24px;}
+    .step{grid-template-columns:50px 1fr;}
+    .step-num{font-size:34px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark">缠</span>
+      <span class="brand-name">缠论速成</span>
+    </a>
+    <nav class="nav-links" aria-label="页面目录">
+      <a href="#essence">本质</a>
+      <a href="#parts">零件</a>
+      <a href="#buypoints">买卖点</a>
+      <a href="#sop">操作法</a>
+      <a href="#week">路线</a>
+      <a href="#pitfalls">避坑</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap">
+    <section class="hero" style="padding-top:150px;">
+      <div class="hero-ghost" aria-hidden="true">缠</div>
+      <div class="hero-copy">
+        <div class="eyebrow">CHAN THEORY · 一小时入门</div>
+        <h1 class="hero-title"><span>缠</span><span class="outline">论</span></h1>
+        <p class="hero-sub">把走势拆成结构，<br>在结构完成处等买卖点。</p>
+        <p class="hero-desc">不预测，只分类；不猜顶底，只等右侧信号。十个零件、三类买点，先建立一张能用的地图。</p>
+        <a class="hero-cta" href="#essence">开始 8 分钟阅读 <span class="arrow">↓</span></a>
+        <div class="hero-meta">
+          <span>10 个核心概念</span><i></i>
+          <span>3 类买卖点</span><i></i>
+          <span>1 套 30 分钟操作法</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="缠论四句话">
+        <span class="seal">缠</span>
+        <div class="axiom">
+          <div class="axiom-num">01</div>
+          <div><h3>走势必完美</h3><p>任何级别的走势，最终都要完成。</p></div>
+        </div>
+        <div class="axiom">
+          <div class="axiom-num">02</div>
+          <div><h3>中枢是多空战场</h3><p>至少三段次级别走势重叠，才是中枢。</p></div>
+        </div>
+        <div class="axiom">
+          <div class="axiom-num">03</div>
+          <div><h3>背驰是力度衰竭</h3><p>离开中枢的力度，一段比一段弱。</p></div>
+        </div>
+        <div class="axiom">
+          <div class="axiom-num">04</div>
+          <div><h3>三买是主升起点</h3><p>突破中枢后回抽，不再跌回中枢。</p></div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <!-- ESSENCE -->
+  <div class="wrap">
+    <section id="essence">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">01 / ESSENCE</div>
+          <h2 class="sec-title">缠论只做三件事</h2>
+        </div>
+        <p class="sec-desc">它不告诉你明天涨还是跌，它只告诉你：现在处在什么结构，下一步该等什么信号。</p>
+      </div>
+      <div class="essence-grid reveal">
+        <article class="essence">
+          <div class="idx">01</div>
+          <h3>完全分类</h3>
+          <p>任何走势，只能归为上涨、下跌、盘整三类。没有第四种。分类之后，买卖点才有唯一答案。</p>
+        </article>
+        <article class="essence">
+          <div class="idx">02</div>
+          <h3>递归拆解</h3>
+          <p>大级别由小级别组成。小级别走势走完，大级别才升级。看懂级别，才不会把噪音当趋势。</p>
+        </article>
+        <article class="essence">
+          <div class="idx">03</div>
+          <h3>右侧应对</h3>
+          <p>不预测顶底，等结构完成、背驰出现、买卖点确认。宁可少赚一段，也不提前站队。</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- THREE LAYERS -->
+  <div class="wrap">
+    <section>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">02 / STRUCTURE</div>
+          <h2 class="sec-title">三层结构，一条链</h2>
+        </div>
+        <p class="sec-desc">从一根 K 线，到一笔交易。先把零件认清，再谈买卖点。</p>
+      </div>
+      <div class="layers reveal">
+        <div class="layer">
+          <div class="layer-label">LAYER 01</div>
+          <h3>画图</h3>
+          <div class="chips">
+            <span class="chip">K线</span>
+            <span class="chip">分型</span>
+            <span class="chip">笔</span>
+            <span class="chip">线段</span>
+          </div>
+        </div>
+        <div class="layer-arrow" aria-hidden="true">→</div>
+        <div class="layer">
+          <div class="layer-label">LAYER 02</div>
+          <h3>定结构</h3>
+          <div class="chips">
+            <span class="chip core">中枢</span>
+            <span class="chip">走势类型</span>
+            <span class="chip">级别</span>
+          </div>
+        </div>
+        <div class="layer-arrow" aria-hidden="true">→</div>
+        <div class="layer">
+          <div class="layer-label">LAYER 03</div>
+          <h3>做交易</h3>
+          <div class="chips">
+            <span class="chip">背驰</span>
+            <span class="chip">区间套</span>
+            <span class="chip core">三类买卖点</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TEN PARTS -->
+  <div class="wrap">
+    <section id="parts">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">03 / PARTS</div>
+          <h2 class="sec-title">十个零件，一次认全</h2>
+        </div>
+        <p class="sec-desc">每个零件只记一句话和一条硬规则。看不懂时，回到这张表。</p>
+      </div>
+      <div class="parts reveal">
+        <article class="part">
+          <div class="num">01</div>
+          <h3>K线</h3>
+          <p>只看价格区间，不看开收盘。</p>
+          <div class="warn">易错：不合并包含 K 线，直接找分型。</div>
+        </article>
+        <article class="part">
+          <div class="num">02</div>
+          <h3>分型</h3>
+          <p>三根 K 线组成的顶或底。</p>
+          <div class="warn">易错：顶分型中间不是最高，也算错。</div>
+        </article>
+        <article class="part">
+          <div class="num">03</div>
+          <h3>笔</h3>
+          <p>顶底之间的最小走势，至少 5 根 K 线。</p>
+          <div class="warn">易错：顶底不对应，或中间没有独立 K 线。</div>
+        </article>
+        <article class="part">
+          <div class="num">04</div>
+          <h3>线段</h3>
+          <p>至少 3 笔，且 3 笔必须有重叠。</p>
+          <div class="warn">易错：3 笔没有重叠，也画成线段。</div>
+        </article>
+        <article class="part">
+          <div class="num">05</div>
+          <h3>中枢</h3>
+          <p>至少 3 段次级别走势重叠的密集区。</p>
+          <div class="warn">易错：把普通横盘箱体直接当中枢。</div>
+        </article>
+        <article class="part">
+          <div class="num">06</div>
+          <h3>走势类型</h3>
+          <p>盘整 1 个中枢；趋势至少 2 个同向中枢。</p>
+          <div class="warn">易错：两个中枢重叠，还当趋势。</div>
+        </article>
+        <article class="part">
+          <div class="num">07</div>
+          <h3>级别</h3>
+          <p>小级别走完，大级别才升级。</p>
+          <div class="warn">易错：30 分钟买，5 分钟卖。</div>
+        </article>
+        <article class="part">
+          <div class="num">08</div>
+          <h3>背驰</h3>
+          <p>离开中枢的力度，一段比一段弱。</p>
+          <div class="warn">易错：拿中枢内部的笔去比较。</div>
+        </article>
+        <article class="part">
+          <div class="num">09</div>
+          <h3>区间套</h3>
+          <p>大级别往小级别，逐级放大定位。</p>
+          <div class="warn">易错：只看一个级别就下单。</div>
+        </article>
+        <article class="part">
+          <div class="num">10</div>
+          <h3>买卖点</h3>
+          <p>一买抄底、二买确认、三买主升。</p>
+          <div class="warn">易错：一买重仓，三买不敢买。</div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- BUY POINTS -->
+  <div class="wrap">
+    <section id="buypoints">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">04 / ENTRY</div>
+          <h2 class="sec-title">三类买点，三种性格</h2>
+        </div>
+        <p class="sec-desc">点一下按钮，看每个买点长在哪里、靠什么确认、该用多少仓位。</p>
+      </div>
+
+      <div class="bp-panel reveal">
+        <div class="bp-scroll">
+        <svg id="bp-svg" viewBox="0 0 900 500" role="img" aria-labelledby="bp-svg-title bp-svg-desc">
+          <title id="bp-svg-title">缠论三类买点示意图</title>
+          <desc id="bp-svg-desc">价格先下跌形成一买，反弹后回调形成二买，进入中枢震荡，突破后回抽不进入中枢形成三买。</desc>
+
+          <!-- zones -->
+          <rect x="40" y="40" width="220" height="390" fill="var(--jade-soft)"></rect>
+          <rect x="520" y="40" width="340" height="390" fill="var(--vermilion-soft)"></rect>
+          <text class="svg-small" x="60" y="68">下跌趋势 · 找背驰</text>
+          <text class="svg-small" x="700" y="68">上涨趋势 · 找三买</text>
+
+          <!-- area + path -->
+          <path class="price-area" d="M60 100 L90 132 L115 96 L140 172 L165 152 L185 292 L205 330 L230 300 L250 236 L270 256 L300 250 L325 206 L350 166 L380 140 L405 195 L430 138 L455 202 L480 145 L505 190 L520 150 L548 120 L575 92 L600 75 L625 100 L650 115 L675 85 L700 58 L740 48 L780 72 L820 60 L820 430 L60 430 Z"></path>
+
+          <!-- central zone -->
+          <rect x="380" y="135" width="140" height="70" fill="var(--zone)" stroke="var(--vermilion)" stroke-width="1.2" stroke-dasharray="5 5"></rect>
+          <text class="svg-zone" x="450" y="176" text-anchor="middle">中枢</text>
+          <line x1="380" y1="135" x2="700" y2="135" stroke="var(--vermilion)" stroke-width="1" stroke-dasharray="3 6" opacity=".35"></line>
+          <line x1="380" y1="205" x2="565" y2="205" stroke="var(--vermilion)" stroke-width="1" stroke-dasharray="3 6" opacity=".35"></line>
+          <text class="svg-small" x="708" y="131">ZG</text>
+          <text class="svg-small" x="570" y="201">ZD</text>
+
+          <!-- price line -->
+          <path class="price-path" pathLength="1000" d="M60 100 L90 132 L115 96 L140 172 L165 152 L185 292 L205 330 L230 300 L250 236 L270 256 L300 250 L325 206 L350 166 L380 140 L405 195 L430 138 L455 202 L480 145 L505 190 L520 150 L548 120 L575 92 L600 75 L625 100 L650 115 L675 85 L700 58 L740 48 L780 72 L820 60"></path>
+
+          <!-- 1买 -->
+          <g class="bp" data-bp="1">
+            <line x1="205" y1="330" x2="205" y2="360" stroke="var(--line-strong)" stroke-width="1"></line>
+            <rect x="145" y="360" width="120" height="32" rx="6" fill="var(--paper-2)" stroke="var(--line)"></rect>
+            <text class="svg-label" x="205" y="381" text-anchor="middle">一买 · 抄底</text>
+            <circle class="pulse" cx="205" cy="330" r="14" fill="none" stroke="var(--vermilion)" stroke-width="1.5"></circle>
+            <circle cx="205" cy="330" r="6.5" fill="var(--paper-2)" stroke="var(--vermilion)" stroke-width="2.5"></circle>
+          </g>
+
+          <!-- 2买 -->
+          <g class="bp" data-bp="2">
+            <line x1="300" y1="250" x2="300" y2="222" stroke="var(--line-strong)" stroke-width="1"></line>
+            <rect x="240" y="190" width="120" height="32" rx="6" fill="var(--paper-2)" stroke="var(--line)"></rect>
+            <text class="svg-label" x="300" y="211" text-anchor="middle">二买 · 确认</text>
+            <circle class="pulse" cx="300" cy="250" r="14" fill="none" stroke="var(--vermilion)" stroke-width="1.5"></circle>
+            <circle cx="300" cy="250" r="6.5" fill="var(--paper-2)" stroke="var(--vermilion)" stroke-width="2.5"></circle>
+          </g>
+
+          <!-- 3买 -->
+          <g class="bp" data-bp="3">
+            <line x1="650" y1="115" x2="650" y2="142" stroke="var(--line-strong)" stroke-width="1"></line>
+            <rect x="590" y="142" width="120" height="32" rx="6" fill="var(--paper-2)" stroke="var(--line)"></rect>
+            <text class="svg-label" x="650" y="163" text-anchor="middle">三买 · 主升</text>
+            <circle class="pulse" cx="650" cy="115" r="14" fill="none" stroke="var(--vermilion)" stroke-width="1.5"></circle>
+            <circle cx="650" cy="115" r="6.5" fill="var(--paper-2)" stroke="var(--vermilion)" stroke-width="2.5"></circle>
+          </g>
+
+          <text class="svg-small" x="60" y="470">示意图 · 非真实行情</text>
+          <text class="svg-small" x="840" y="470" text-anchor="end">时间 →</text>
+        </svg>
+        </div>
+        <div class="bp-hint">← 左右滑动查看完整走势图 →</div>
+
+        <div class="bp-controls" role="group" aria-label="选择买点">
+          <button class="bp-btn is-active" data-bp="all">全部</button>
+          <button class="bp-btn" data-bp="1">一买</button>
+          <button class="bp-btn" data-bp="2">二买</button>
+          <button class="bp-btn" data-bp="3">三买</button>
+        </div>
+
+        <div class="bp-detail" aria-live="polite">
+          <div class="bp-detail-head">
+            <span class="bp-kicker" id="bp-kicker">THREE ENTRIES</span>
+            <h3 class="bp-title" id="bp-title">先看位置，再看确认</h3>
+          </div>
+          <div class="bp-grid">
+            <div>
+              <span>出现位置</span>
+              <p id="bp-pos">一买在下跌末端；二买在一买后的回调；三买在中枢突破后的回抽。</p>
+            </div>
+            <div>
+              <span>确认条件</span>
+              <p id="bp-confirm">一买看底背驰；二买不破一买低点；三买回抽不进中枢。</p>
+            </div>
+            <div>
+              <span>仓位与用法</span>
+              <p id="bp-use">一买试仓 1 成；二买加 3 成；三买上 6 成。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SOP -->
+  <div class="wrap">
+    <section id="sop">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">05 / PLAYBOOK</div>
+          <h2 class="sec-title">30 分钟操作法</h2>
+        </div>
+        <p class="sec-desc">新手固定一个级别：30 分钟操作，日线看方向。只做看得懂的那一段。</p>
+      </div>
+      <div class="sop reveal">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>定级别</h3>
+            <p>30 分钟操作，日线看方向。30 分钟买，就等 30 分钟卖，绝不看 5 分钟卖点提前跑。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>找中枢</h3>
+            <p>打开图，先画“当下之前最后一个 30 分钟中枢”，标出 ZG 和 ZD。这是所有操作的锚。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>分位置</h3>
+            <p>在中枢内：不追，等方向；在中枢下：等一买、二买；在中枢上：等回抽不破 ZG 的三买。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>买 <span class="step-tag">1 / 3 / 6 成</span></h3>
+            <p>一买底背驰试仓 1 成；二买不破前低加 3 成；三买回抽不进中枢上 6 成。止损：跌破一买低点或 ZD。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <div class="step-body">
+            <h3>拿</h3>
+            <p>三买后持有到出现新的同级别中枢。中枢震荡可上沿减、下沿接，做低成本；出现三卖就不再回补。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">06</div>
+          <div class="step-body">
+            <h3>卖</h3>
+            <p>顶背驰、三卖、跌破关键位，三者先到先走。不要因为一根阴线下车，也不要因为舍不得错过卖点。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- WEEK -->
+  <div class="wrap">
+    <section id="week">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">06 / 7 DAYS</div>
+          <h2 class="sec-title">七天，把零件装起来</h2>
+        </div>
+        <p class="sec-desc">七天只够“认零件”。真正学会，靠后面三十天每天画一只股票。</p>
+      </div>
+      <div class="week reveal">
+        <article class="day">
+          <div class="day-num">DAY 01</div>
+          <h3>包含 + 分型</h3>
+          <p>先判方向，再合并包含 K 线，找顶底分型。</p>
+          <div class="out">练习：20 张图找顶底</div>
+        </article>
+        <article class="day">
+          <div class="day-num">DAY 02</div>
+          <h3>笔</h3>
+          <p>顶底必须交替，至少 5 根 K 线。</p>
+          <div class="out">练习：画 10 张 30 分钟图</div>
+        </article>
+        <article class="day">
+          <div class="day-num">DAY 03</div>
+          <h3>线段</h3>
+          <p>至少 3 笔，且 3 笔有重叠。</p>
+          <div class="out">练习：画 5 张图</div>
+        </article>
+        <article class="day">
+          <div class="day-num">DAY 04</div>
+          <h3>中枢</h3>
+          <p>先定方向，再找重叠，标 ZG / ZD。</p>
+          <div class="out">练习：画 10 个中枢</div>
+        </article>
+        <article class="day">
+          <div class="day-num">DAY 05</div>
+          <h3>走势 + 级别</h3>
+          <p>盘整 1 个中枢，趋势至少 2 个同向中枢。</p>
+          <div class="out">练习：判断 10 段走势</div>
+        </article>
+        <article class="day">
+          <div class="day-num">DAY 06</div>
+          <h3>背驰</h3>
+          <p>比较 A / B / C 段 MACD 面积。</p>
+          <div class="out">练习：标 10 个背驰点</div>
+        </article>
+        <article class="day">
+          <div class="day-num">DAY 07</div>
+          <h3>买卖点 + 区间套</h3>
+          <p>大级别往小级别放大，定位精确买点。</p>
+          <div class="out">练习：复盘 1 只股票</div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- PITFALLS -->
+  <div class="wrap">
+    <section id="pitfalls">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">07 / TRAPS</div>
+          <h2 class="sec-title">八个坑，提前绕开</h2>
+        </div>
+        <p class="sec-desc">缠论不是不会，是容易在同一个地方反复摔。先记住这些，再谈精进。</p>
+      </div>
+      <div class="pitfalls reveal">
+        <article class="pit"><div class="x">×</div><h3>千人千缠</h3><p>画线规则不统一。固定级别、固定包含规则，从大往小画。</p></article>
+        <article class="pit"><div class="x">×</div><h3>级别混用</h3><p>30 分钟买入，5 分钟卖出。这是新手亏钱最快的方式。</p></article>
+        <article class="pit"><div class="x">×</div><h3>背驰比错</h3><p>必须同级别比较 a、b、c，不要拿中枢内部的笔去比。</p></article>
+        <article class="pit"><div class="x">×</div><h3>一买重仓</h3><p>一买是神仙买点。凡人等二买确认，再考虑加仓。</p></article>
+        <article class="pit"><div class="x">×</div><h3>把中枢当箱体</h3><p>中枢是多空博弈区，不是简单的平台整理。</p></article>
+        <article class="pit"><div class="x">×</div><h3>忽略走势生长</h3><p>中枢会扩张，小级别会生长成大级别，别太早下结论。</p></article>
+        <article class="pit"><div class="x">×</div><h3>过度预测</h3><p>缠论是右侧交易。走势没走完，就不能定论。</p></article>
+        <article class="pit"><div class="x">×</div><h3>只学不画</h3><p>缠论是手艺，不是知识。不画图，永远学不会。</p></article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="version">v1.0 · 2026-12-10</div>
+        <h2>缠论速成</h2>
+        <p>把走势拆成结构，在结构完成处等买卖点。<br>本页为学习整理，不构成任何投资建议。</p>
+      </div>
+      <div>
+        <p><strong style="color:rgba(243,238,228,.88);font-weight:500;">版本记录</strong><br>
+        v1.0 · 2026-12-10 · 初版。依据《一小时漫画缠论实战法》（管鹏）与《瀛时陪你缠中说禅的知乎文章合集》整理。</p>
+        <p style="margin-top:16px;"><strong style="color:rgba(243,238,228,.88);font-weight:500;">阅读提醒</strong><br>
+        原著偏投机博弈，作者亦建议不参与日线以下级别、结合基本面。理论只是工具，仓位与纪律更重要。</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>CHAN THEORY · A VISUAL PRIMER</span>
+      <span>市场有风险，决策需独立</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* scroll progress */
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = p + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* nav scroll spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = links.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          var id = '#' + e.target.id;
+          links.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, {rootMargin:'-35% 0px -55% 0px', threshold:0});
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* buy point interaction */
+  var bpData = {
+    all: {
+      kicker:'THREE ENTRIES',
+      title:'先看位置，再看确认',
+      pos:'一买在下跌末端；二买在一买后的回调；三买在中枢突破后的回抽。',
+      confirm:'一买看底背驰；二买不破一买低点；三买回抽不进中枢。',
+      use:'一买试仓 1 成；二买加 3 成；三买上 6 成。'
+    },
+    '1': {
+      kicker:'FIRST BUY',
+      title:'一买 · 抄底',
+      pos:'下跌趋势的末端，底背驰的转折点。',
+      confirm:'下跌走势完成 + 底背驰。没有下跌完成，就没有一买。',
+      use:'最难抓，容易抄早。新手只试仓 1 成，止损设在一买低点。'
+    },
+    '2': {
+      kicker:'SECOND BUY',
+      title:'二买 · 确认',
+      pos:'一买后第一次回调的低点。',
+      confirm:'回调不破一买低点。二买出现，一买才算确立。',
+      use:'较稳，可加 3 成。跌破一买低点，说明一买判断错了。'
+    },
+    '3': {
+      kicker:'THIRD BUY',
+      title:'三买 · 主升',
+      pos:'中枢突破后，回抽不进入中枢。',
+      confirm:'回抽低点站上 ZG，不再跌回中枢。',
+      use:'最值钱，可上 6 成。三买的意义是排除盘整股，只做趋势股。'
+    }
+  };
+
+  var svg = document.getElementById('bp-svg');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.bp-btn'));
+  var markers = Array.prototype.slice.call(document.querySelectorAll('#bp-svg .bp'));
+
+  function setBP(key){
+    buttons.forEach(function(b){
+      b.classList.toggle('is-active', b.getAttribute('data-bp') === key);
+    });
+    if (key === 'all') {
+      svg.classList.remove('bp-focus');
+      markers.forEach(function(m){ m.classList.remove('is-active'); });
+    } else {
+      svg.classList.add('bp-focus');
+      markers.forEach(function(m){
+        m.classList.toggle('is-active', m.getAttribute('data-bp') === key);
+      });
+    }
+    var d = bpData[key];
+    document.getElementById('bp-kicker').textContent = d.kicker;
+    document.getElementById('bp-title').textContent = d.title;
+    document.getElementById('bp-pos').textContent = d.pos;
+    document.getElementById('bp-confirm').textContent = d.confirm;
+    document.getElementById('bp-use').textContent = d.use;
+  }
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ setBP(b.getAttribute('data-bp')); });
+  });
+  markers.forEach(function(m){
+    m.addEventListener('click', function(){ setBP(m.getAttribute('data-bp')); });
+    m.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setBP(m.getAttribute('data-bp'));
+      }
+    });
+  });
+
+  /* draw price path when visible */
+  var panel = document.querySelector('.bp-panel');
+  if (panel && 'IntersectionObserver' in window) {
+    var drawIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          var path = panel.querySelector('.price-path');
+          if (path) {
+            path.style.strokeDasharray = '1000';
+            path.style.strokeDashoffset = '1000';
+            path.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)';
+            requestAnimationFrame(function(){
+              requestAnimationFrame(function(){ path.style.strokeDashoffset = '0'; });
+            });
+          }
+          drawIO.disconnect();
+        }
+      });
+    }, {threshold:0.25});
+    drawIO.observe(panel);
+  }
+
+  /* make buy markers keyboard focusable */
+  markers.forEach(function(m){
+    m.setAttribute('tabindex','0');
+    m.setAttribute('role','button');
+    m.setAttribute('aria-label','查看' + m.querySelector('.svg-label').textContent);
+  });
+})();
+</script>
+</body>
+</html>
