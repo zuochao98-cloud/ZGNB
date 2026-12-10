@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b63224">
+  <meta name="description" content="《一小时漫画缠论实战法》交互学习指南：11 章导读、结构图、原书图页、术语索引与自测。">
+  <title>缠论实战法 · 交互学习指南</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/pages-data.js" defer></script>
+  <script src="assets/content.js" defer></script>
+  <script src="diagrams.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到正文</a>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m5-5-5 5 5 5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/></symbol>
+    <symbol id="i-font" viewBox="0 0 24 24"><path d="M4 18 9 5h2l5 13M6 14h8m5-8v12m0-12-3 3m3-3 3 3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 7-1 1a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0m6-4 1-1a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="学习导览">
+      <div class="brand">
+        <span class="brand-mark">缠</span>
+        <div><strong>缠论实战法</strong><span>交互学习指南</span></div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="关闭导览"><svg><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="search-wrap">
+        <label class="sr-only" for="searchInput">搜索章节、术语或原书内容</label>
+        <svg class="search-icon"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="搜索概念、页码、原文…">
+        <kbd>/</kbd>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+
+      <nav class="chapter-nav" id="chapterNav"></nav>
+
+      <div class="sidebar-progress">
+        <div class="progress-copy"><span>学习进度</span><strong id="progressText">0 / 11</strong></div>
+        <div class="progress-track" aria-hidden="true"><span id="overallProgress"></span></div>
+        <p>进度与笔记仅保存在当前浏览器</p>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" id="menuButton" aria-label="打开学习导览" aria-controls="sidebar" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+          <div class="breadcrumb"><span>一小时漫画缠论实战法</span><strong id="currentLocation">学习总览</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="fontButton" aria-label="切换大字号" title="切换大字号"><svg><use href="#i-font"/></svg></button>
+          <button class="icon-button" id="themeButton" aria-label="切换深色模式" title="切换深色模式"><svg><use href="#i-moon"/></svg></button>
+          <a class="pdf-link" href="assets/book.pdf" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg><span>原书 PDF</span></a>
+        </div>
+        <div class="reading-track" aria-hidden="true"><span id="readingProgress"></span></div>
+      </header>
+
+      <main id="mainContent" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <p>内容整理自管鹏《一小时漫画缠论实战法》· 人民邮电出版社</p>
+        <p>仅供个人学习，不构成任何投资建议。原书版权归作者及出版方所有。</p>
+        <details class="version-info">
+          <summary>v1.1 · 2026-12-10</summary>
+          <p>版本记录：v1.0（2026-12-10）首次建立；整理 11 章学习路径，复现核心结构图，接入 185 页原书图页、全文检索、术语索引、自测与本地学习记录。<br>v1.1（2026-12-10）修复图页裁切与移动端结构图过小问题；全部原书图页升级为 180dpi，新增图页缩放、适页、结构图全屏与矢量缩放。</p>
+        </details>
+      </footer>
+    </div>
+  </div>
+
+  <dialog class="page-dialog" id="pageDialog" aria-labelledby="pageDialogTitle">
+    <div class="dialog-bar">
+      <div><span class="eyebrow">原书图页</span><strong id="pageDialogTitle">第 1 页</strong></div>
+      <div class="page-controls">
+        <button class="icon-button" id="prevPage" aria-label="上一页"><svg><use href="#i-left"/></svg></button>
+        <label><span class="sr-only">输入页码</span><input id="pageNumber" type="number" min="1" max="185" value="1"></label>
+        <span>/ 185</span>
+        <button class="icon-button" id="nextPage" aria-label="下一页"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <button class="icon-button" id="closeDialog" aria-label="关闭原书图页"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="page-stage" id="pageStage">
+      <img id="pageImage" src="assets/pages/page-001.jpg" alt="原书第 1 页" draggable="false" decoding="async">
+    </div>
+    <div class="dialog-footer">
+      <span class="keyboard-hint">← → 翻页 · + / − 缩放 · 0 适页</span>
+      <div class="zoom-controls" aria-label="图页缩放">
+        <button class="zoom-button" id="pageZoomOut" aria-label="缩小图页">−</button>
+        <button class="zoom-value" id="pageZoomReset" title="适应窗口"><span id="pageZoomValue">适页 100%</span></button>
+        <button class="zoom-button" id="pageZoomIn" aria-label="放大图页">+</button>
+      </div>
+      <a id="pagePdfLink" href="assets/book.pdf#page=1" target="_blank" rel="noopener">在 PDF 中打开本页</a>
+    </div>
+  </dialog>
+
+  <dialog class="diagram-dialog" id="diagramDialog" aria-labelledby="diagramDialogTitle">
+    <div class="dialog-bar">
+      <div><span class="eyebrow">高清矢量图解</span><strong id="diagramDialogTitle">结构图</strong></div>
+      <div class="zoom-controls" aria-label="结构图缩放">
+        <button class="zoom-button" id="diagramZoomOut" aria-label="缩小结构图">−</button>
+        <button class="zoom-value" id="diagramZoomReset" title="恢复 100%"><span id="diagramZoomValue">100%</span></button>
+        <button class="zoom-button" id="diagramZoomIn" aria-label="放大结构图">+</button>
+      </div>
+      <button class="icon-button" id="closeDiagramDialog" aria-label="关闭高清结构图"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="diagram-dialog-stage" id="diagramDialogStage"><div class="diagram-dialog-canvas" id="diagramDialogCanvas"></div></div>
+    <div class="dialog-footer"><span class="keyboard-hint">+ / − 缩放 · 0 恢复 · 可滚动查看细节</span><span>SVG 矢量绘制，放大不失真</span></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">此学习网页需要 JavaScript 来实现章节导航与图页联动。你仍可直接打开 <a href="assets/book.pdf">原书 PDF</a>。</div></noscript>
+</body>
+</html>
