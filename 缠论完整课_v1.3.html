@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>缠论完整课 · 12 节互动课，从 K 线学到买卖点</title>
+<meta name="description" content="缠论完整互动课程：K线、分型、笔、线段、中枢、走势类型、级别、背驰、区间套、三类买卖点、结合律与实战流程。每课都有可点的图。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE5;--paper2:#FCFAF3;--ink:#181613;--ink2:#332F28;
+    --muted:#655E4F;--line:rgba(24,22,19,.16);--line2:rgba(24,22,19,.34);
+    --red:#B23A2A;--red2:#D4553F;--redsoft:rgba(178,58,42,.07);
+    --jade:#2F6B5E;--jadesoft:rgba(47,107,94,.07);
+    --serif:"Noto Serif SC","Songti SC","STSong",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --num:"Cormorant Garamond","Noto Serif SC",serif;
+    --sidebar:264px;--content:940px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);
+    font-size:16.5px;line-height:1.88;overflow-x:hidden;
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+    font-synthesis:none;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:var(--sans);}
+  strong{font-weight:600;color:var(--ink);}
+  h1,h2,h3,h4{text-wrap:balance;}
+  p{text-wrap:pretty;}
+  img,svg{max-width:100%;}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+  *{scrollbar-width:thin;scrollbar-color:rgba(24,22,19,.24) transparent;}
+  ::selection{background:var(--red);color:var(--paper);}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar);z-index:920;
+    background:rgba(251,248,241,.94);backdrop-filter:blur(12px);
+    border-right:1px solid var(--line);padding:26px 20px 18px;
+    display:flex;flex-direction:column;
+  }
+  .side-brand{display:flex;align-items:center;gap:10px;}
+  .side-mark{width:32px;height:32px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:18px;}
+  .side-title{font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.07em;}
+  .side-sub{font-size:11px;letter-spacing:.16em;color:var(--muted);margin:5px 0 20px;}
+  .chapters{list-style:none;margin:0;padding:0;flex:1;overflow-y:auto;scrollbar-width:thin;}
+  .chapters li{border-bottom:1px solid rgba(28,26,23,.05);}
+  .chapters a{
+    display:grid;grid-template-columns:26px 1fr 14px;gap:4px;align-items:baseline;
+    padding:9px 0;font-size:13.5px;color:var(--muted);transition:color .2s,background .2s;
+  }
+  .chapters a .n{font-family:var(--num);font-size:13.5px;color:rgba(24,22,19,.38);}
+  .chapters a:hover{color:var(--ink);}
+  .chapters a.is-active{color:var(--ink);font-weight:600;background:linear-gradient(90deg,rgba(178,58,42,.075),rgba(178,58,42,0));box-shadow:inset 2px 0 0 var(--red);padding-left:7px;}
+  .chapters a.is-active .n{color:var(--red);}
+  .chapters a .tick{opacity:0;color:var(--jade);font-size:12px;}
+  .chapters a.done .tick{opacity:1;}
+  .side-gap{height:14px;}
+  .side-label{font-family:var(--num);font-size:11px;letter-spacing:.18em;color:rgba(24,22,19,.4);padding:15px 0 7px;}
+  .side-progress{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+  .side-progress b{color:var(--red);font-family:var(--num);font-size:15px;font-weight:500;}
+  .side-progress .bar{height:4px;background:rgba(28,26,23,.09);margin:7px 0 5px;overflow:hidden;}
+  .side-progress .bar i{display:block;height:100%;width:0;background:var(--jade);transition:width .45s;}
+  .side-note{font-size:11px;color:rgba(24,22,19,.42);line-height:1.65;margin-top:8px;}
+
+  /* ---------- mobile bar ---------- */
+  .topbar{
+    display:none;position:fixed;top:0;left:0;right:0;height:56px;z-index:1000;
+    background:rgba(243,238,228,.93);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);align-items:center;justify-content:space-between;padding:0 16px;
+  }
+  .topbar .brand{display:flex;align-items:center;gap:9px;}
+  .topbar .brand span:last-child{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.05em;}
+  .menu-btn{appearance:none;border:1px solid var(--line2);background:transparent;padding:7px 13px;font-size:12px;border-radius:999px;cursor:pointer;color:var(--ink);}
+  .scrim{position:fixed;inset:0;background:rgba(28,26,23,.34);z-index:910;opacity:0;pointer-events:none;transition:opacity .3s;}
+
+  /* ---------- main shell ---------- */
+  .readbar{position:fixed;top:0;left:var(--sidebar);right:0;height:3px;z-index:1001;background:transparent;}
+  .readbar i{display:block;height:100%;width:0;background:var(--red);}
+  .main{margin-left:var(--sidebar);}
+  .wrap{max-width:calc(var(--content) + 96px);margin:0 auto;padding:0 48px;}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:86px 0 58px;display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center;overflow:hidden;}
+  .hero-ghost{position:absolute;right:-46px;bottom:-120px;font-family:var(--serif);font-size:380px;font-weight:900;line-height:1;color:rgba(28,26,23,.028);pointer-events:none;user-select:none;}
+  .hero-copy{position:relative;z-index:1;}
+  .eyebrow{font-family:var(--num);font-size:12px;letter-spacing:.24em;color:var(--red);text-transform:uppercase;margin-bottom:18px;}
+  .hero h1{font-family:var(--serif);font-size:clamp(44px,6.4vw,76px);line-height:1.06;letter-spacing:-.015em;font-weight:900;margin:0;}
+  .hero h1 em{font-style:normal;color:var(--red);-webkit-text-fill-color:var(--red);}
+  .hero-sub{font-family:var(--serif);font-size:clamp(17px,1.9vw,22px);line-height:1.65;font-weight:600;margin:22px 0 0;max-width:520px;}
+  .hero-desc{color:var(--muted);font-size:15.5px;line-height:2;max-width:520px;margin:14px 0 0;}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;}
+  .cta{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border:1px solid var(--ink);border-radius:999px;font-size:13px;letter-spacing:.04em;transition:.25s;background:var(--ink);color:var(--paper);}
+  .cta:hover{background:var(--red);border-color:var(--red);}
+  .cta.ghostbtn{background:transparent;color:var(--ink);}
+  .cta.ghostbtn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .hero-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:22px;font-size:11.5px;color:var(--muted);letter-spacing:.04em;}
+  .hero-meta i{width:3px;height:3px;background:var(--red);border-radius:50%;display:inline-block;}
+
+  .hero-board{position:relative;z-index:1;background:var(--paper2);border:1px solid var(--line);padding:24px 22px;box-shadow:0 26px 60px rgba(28,26,23,.08);}
+  .hero-board::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);pointer-events:none;}
+  .board-label{font-family:var(--num);font-size:11px;letter-spacing:.18em;color:var(--red);margin-bottom:10px;}
+  .map-row{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);}
+  .map-row:last-child{border-bottom:0;}
+  .map-row b{font-family:var(--num);font-size:22px;line-height:1;color:var(--red);font-weight:500;}
+  .map-row strong{display:block;font-family:var(--serif);font-size:16px;margin-bottom:2px;}
+  .map-row span{font-size:12px;color:var(--muted);line-height:1.65;}
+  .seal{position:absolute;top:-17px;right:-14px;width:50px;height:50px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:22px;transform:rotate(8deg);box-shadow:0 8px 18px rgba(178,58,42,.24);}
+
+  /* ---------- section ---------- */
+  .sec{padding:80px 0 60px;border-top:1px solid var(--line);scroll-margin-top:20px;}
+  .sec-head{display:grid;grid-template-columns:1fr 290px;gap:38px;align-items:end;margin-bottom:30px;}
+  .sec-num{font-family:var(--num);font-size:12px;letter-spacing:.2em;color:var(--red);}
+  .sec-title{font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);line-height:1.2;letter-spacing:-.012em;font-weight:700;margin:8px 0 0;}
+  .sec-lede{font-size:15px;line-height:1.95;color:var(--ink2);margin:0;}
+  .sec-body{display:grid;gap:16px;}
+
+  .quote{border-left:3px solid var(--red);background:var(--paper2);padding:20px 24px;margin:0;font-family:var(--serif);font-size:18px;line-height:1.9;}
+  .quote small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:8px;line-height:1.8;}
+
+  .card{background:linear-gradient(180deg,#FFFDF8,#FBF7EE);border:1px solid var(--line);padding:26px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 2px 10px rgba(24,22,19,.025);transition:border-color .25s,box-shadow .25s,transform .25s;}
+  .card:hover{border-color:rgba(24,22,19,.24);box-shadow:0 10px 26px rgba(24,22,19,.055);transform:translateY(-1px);}
+  .card h3{font-family:var(--serif);font-size:23px;margin:0 0 11px;letter-spacing:-.005em;}
+  .card h4{font-family:var(--serif);font-size:18px;margin:0 0 7px;}
+  .card p{margin:0 0 12px;font-size:15px;line-height:1.98;color:var(--ink2);}
+  .card p:last-child{margin-bottom:0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .tag{display:inline-block;font-family:var(--num);font-size:11.5px;letter-spacing:.14em;color:var(--red);border:1px solid rgba(178,58,42,.36);padding:3px 10px;margin-bottom:11px;}
+  .oneline{display:block;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--red);line-height:1.8;}
+  .muted{color:var(--muted);}
+  .em{color:var(--red);font-weight:500;}
+
+  /* figure */
+  .fig{background:#FFFEFB;border:1px solid var(--line);padding:14px;box-shadow:0 2px 12px rgba(24,22,19,.03);}
+  .fig svg{display:block;width:100%;height:auto;}
+  .figcap{font-size:12.5px;color:var(--muted);text-align:center;padding:9px 4px 2px;letter-spacing:.01em;}
+
+  /* svg primitives */
+  .lab{font-family:var(--sans);font-size:14px;fill:var(--ink);}
+  .lab-s{font-family:var(--sans);font-size:12.5px;fill:var(--muted);}
+  .lab-r{font-family:var(--sans);font-size:13.5px;fill:var(--red);}
+  .lab-j{font-family:var(--sans);font-size:13px;fill:var(--jade);}
+  .lab-n{font-family:var(--num);font-size:15px;fill:var(--red);}
+  .axis{stroke:var(--line2);stroke-width:1;}
+  .gridline{stroke:var(--line);stroke-width:.8;stroke-dasharray:3 5;}
+  .candle-up{fill:#FFF8F5;stroke:var(--red);stroke-width:1.7;}
+  .candle-dn{fill:var(--red);stroke:var(--red);stroke-width:1.5;}
+  .wick{stroke:var(--red);stroke-width:1.4;stroke-linecap:round;}
+  .price{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .price-faint{opacity:.28;}
+  .price-red{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .price-jade{fill:none;stroke:var(--jade);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .zone{fill:rgba(178,58,42,.07);stroke:var(--red);stroke-width:1;stroke-dasharray:4 4;}
+  .zone-j{fill:rgba(47,107,94,.06);stroke:var(--jade);stroke-width:1;stroke-dasharray:4 4;}
+  .zone-line{stroke:var(--red);stroke-width:.9;stroke-dasharray:3 5;opacity:.42;}
+  .dot{fill:#fffdf8;stroke:var(--red);stroke-width:2;}
+  .dot-j{fill:#fffdf8;stroke:var(--jade);stroke-width:2;}
+  .bracket{stroke:var(--red);stroke-width:1;fill:none;}
+  .dash{stroke:var(--line2);stroke-width:1;stroke-dasharray:4 4;}
+  .macd-up{fill:rgba(178,58,42,.55);}
+  .macd-dn{fill:rgba(47,107,94,.55);}
+
+  /* player */
+  [data-p]{display:none;}
+  .player{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;margin-top:4px;}
+  .player-stage{background:#FFFEFB;border:1px solid var(--line);padding:14px;box-shadow:0 2px 12px rgba(24,22,19,.025);}
+  .player-stage svg{display:block;width:100%;height:auto;}
+  .player-side{background:var(--paper2);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;}
+  .player-count{font-family:var(--num);font-size:12px;letter-spacing:.1em;color:var(--muted);}
+  .player-count b{font-size:34px;color:var(--red);font-weight:500;vertical-align:-3px;margin-right:2px;}
+  .player-list{list-style:none;margin:10px 0;padding:0;}
+  .player-list li{display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:13px;color:var(--muted);padding:6px 0;line-height:1.65;transition:color .2s;}
+  .player-list li .pn{font-family:var(--num);font-size:12px;}
+  .player-list li.is-on{color:var(--ink);}
+  .player-list li.is-on .pn{color:var(--red);}
+  .player-msg{font-size:13.5px;line-height:1.85;color:var(--ink2);margin:4px 0 12px;min-height:70px;border-top:1px dashed var(--line);padding-top:10px;}
+  .player-actions{display:flex;gap:8px;margin-top:auto;}
+  .btn{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--ink);padding:9px 17px;font-size:13px;border-radius:999px;cursor:pointer;transition:.2s;}
+  .btn:hover{border-color:var(--ink);}
+  .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .btn.primary:hover{background:var(--red);border-color:var(--red);}
+  .btn:disabled{cursor:default;}
+
+  /* tabs */
+  .tabs{margin-top:2px;}
+  .tab-btns{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:14px;}
+  .tab-btn{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--ink2);padding:8px 16px;font-size:13.5px;border-radius:999px;cursor:pointer;transition:.2s;}
+  .tab-btn:hover{border-color:var(--ink);}
+  .tab-btn.is-on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .tab-panel{display:none;}
+  .tab-panel.is-on{display:block;animation:fade .28s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  /* focus */
+  .focus-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .focus-btn{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--ink2);padding:7px 15px;font-size:13px;border-radius:999px;cursor:pointer;transition:.2s;}
+  .focus-btn:hover{border-color:var(--ink);}
+  .focus-btn.is-on{background:var(--red);border-color:var(--red);color:#fff;}
+  .focus-svg [data-focus-item]{transition:opacity .3s;}
+  .focus-svg.focus-mode [data-focus-item]{opacity:.16;}
+  .focus-svg.focus-mode [data-focus-item].is-focus{opacity:1;}
+
+  /* table */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tbl{width:100%;border-collapse:collapse;background:var(--paper2);border:1px solid var(--line);font-size:14px;}
+  .tbl th,.tbl td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7;}
+  .tbl th{font-family:var(--serif);font-size:13.5px;font-weight:600;background:rgba(24,22,19,.04);white-space:nowrap;}
+  .tbl tr:last-child td{border-bottom:0;}
+  .tbl tbody tr:hover td{background:rgba(178,58,42,.035);}
+  .tbl td.em{color:var(--red);font-weight:500;white-space:nowrap;}
+
+  /* quiz */
+  .q-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .q{background:var(--paper2);border:1px solid var(--line);padding:20px;}
+  .qnum{font-family:var(--num);font-size:12px;letter-spacing:.16em;color:var(--red);}
+  .q h4{font-family:var(--serif);font-size:18px;margin:9px 0 14px;line-height:1.6;}
+  .opts{display:flex;gap:7px;flex-wrap:wrap;}
+  .opts button{appearance:none;border:1px solid var(--line2);background:transparent;padding:9px 15px;font-size:13.5px;cursor:pointer;border-radius:999px;transition:.2s;color:var(--ink2);}
+  .opts button:hover{border-color:var(--ink);background:rgba(24,22,19,.04);}
+  .opts button.ok{background:var(--jade);color:#fff;border-color:var(--jade);}
+  .opts button.no{background:var(--red);color:#fff;border-color:var(--red);}
+  .ans{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.9;color:var(--ink2);display:none;}
+  .ans.show{display:block;}
+  .quiz-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 16px;border:1px solid var(--line);background:var(--paper2);font-size:12px;color:var(--muted);}
+  .quiz-bar b{font-family:var(--num);font-size:20px;color:var(--red);font-weight:500;vertical-align:-2px;}
+  .quiz-summary{display:none;margin-top:14px;padding:14px 18px;border-left:3px solid var(--jade);background:var(--jadesoft);font-size:13px;line-height:1.8;}
+  .quiz-summary.show{display:block;}
+
+  /* flow */
+  .flow{display:grid;gap:8px;}
+  .flow-item{display:grid;grid-template-columns:36px 1fr 20px;gap:12px;align-items:center;padding:13px 15px;border:1px solid var(--line);background:var(--paper2);cursor:pointer;transition:.2s;text-align:left;}
+  .flow-item:hover{border-color:var(--line2);}
+  .flow-item.is-done{border-color:rgba(47,107,94,.5);background:var(--jadesoft);}
+  .flow-item .fn{font-family:var(--num);font-size:17px;color:var(--red);}
+  .flow-item h4{margin:0;font-family:var(--serif);font-size:16px;}
+  .flow-item p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.7;}
+  .flow-item .chk{width:19px;height:19px;border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;color:transparent;transition:.2s;}
+  .flow-item.is-done .chk{background:var(--jade);border-color:var(--jade);color:#fff;}
+  .flow-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:11.5px;color:var(--muted);}
+  .flow-top b{font-family:var(--num);font-size:15px;color:var(--red);font-weight:500;}
+  .flow-bar{height:3px;background:rgba(28,26,23,.09);margin-bottom:10px;}
+  .flow-bar i{display:block;height:100%;width:0;background:var(--jade);transition:width .35s;}
+  .flow-msg{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7;}
+
+  /* faq */
+  details.faq{border-bottom:1px solid var(--line);padding:15px 0;}
+  details.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-family:var(--serif);font-size:18px;line-height:1.65;}
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary::after{content:"+";color:var(--red);font-family:var(--num);font-size:21px;line-height:1;flex-shrink:0;}
+  details.faq[open] summary::after{content:"−";}
+  details.faq p{font-size:14px;line-height:2;color:var(--ink2);margin:11px 0 0;}
+
+  /* done */
+  .done-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px dashed var(--line);}
+  .done-row span{font-size:12.5px;color:var(--muted);line-height:1.7;}
+  .done-btn{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--ink2);padding:9px 17px;font-size:12.5px;border-radius:999px;cursor:pointer;transition:.2s;}
+  .done-btn:hover{border-color:var(--jade);color:var(--jade);}
+  .done-btn.is-done{background:var(--jade);border-color:var(--jade);color:#fff;}
+
+  /* footer */
+  .footer{background:var(--ink);color:var(--paper);margin-top:64px;padding:54px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;}
+  .footer h2{font-family:var(--serif);font-size:34px;margin:0 0 10px;letter-spacing:-.02em;}
+  .footer p{color:rgba(243,238,228,.6);font-size:11.5px;line-height:1.95;margin:0;}
+  .footer a{color:rgba(243,238,228,.85);text-decoration:underline;}
+  .version{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(243,238,228,.24);padding:6px 12px;font-size:10.5px;letter-spacing:.1em;color:rgba(243,238,228,.8);margin-bottom:16px;}
+  .footer .meta{border-top:1px solid rgba(243,238,228,.13);margin-top:30px;padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;color:rgba(243,238,228,.4);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease;}
+  .reveal.is-visible{opacity:1;transform:none;}
+
+  @media (max-width:1180px){
+    .hero{grid-template-columns:1fr;gap:36px;padding-top:78px;}
+    .hero-ghost{font-size:300px;bottom:-90px;}
+    .hero-board{max-width:560px;}
+  }
+  @media (max-width:1080px){
+    :root{--sidebar:280px;}
+    .sidebar{transform:translateX(-100%);transition:transform .32s ease;box-shadow:0 0 40px rgba(0,0,0,.12);}
+    body.drawer-open .sidebar{transform:none;}
+    body.drawer-open .scrim{opacity:1;pointer-events:auto;}
+    .topbar{display:flex;}
+    .main{margin-left:0;padding-top:56px;}
+    .readbar{left:0;}
+    .hero{padding-top:40px;}
+    .sec{scroll-margin-top:70px;}
+  }
+  @media (max-width:820px){
+    .wrap{padding:0 22px;}
+    .sec{padding:58px 0 42px;}
+    .sec-head{grid-template-columns:1fr;gap:12px;align-items:start;}
+    .sec-lede{max-width:none;}
+    .player{grid-template-columns:1fr;}
+    .grid2,.grid3,.q-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+    .hero h1{font-size:clamp(42px,11vw,64px);}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px;}
+    .hero{padding:30px 0 40px;}
+    .hero-board{padding:20px 16px;}
+    .hero h1{font-size:42px;}
+    .card,.q{padding:18px;}
+    .player-side{padding:14px;}
+    .sec-title{font-size:28px;}
+    .tbl{min-width:520px;}
+    .footer h2{font-size:29px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+    .reveal{opacity:1;transform:none;}
+  }
+
+  /* ---------- v1.3 editorial refinements ---------- */
+  .hero{padding:112px 0 66px;}
+  .masthead{
+    position:absolute;top:24px;left:0;right:0;z-index:2;
+    display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+    padding-bottom:11px;border-bottom:1px solid var(--line);
+    font-family:var(--num);font-size:11.5px;letter-spacing:.2em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .masthead span:last-child{font-family:var(--sans);letter-spacing:.14em;}
+  .hero-line{position:absolute;left:-48px;right:-48px;bottom:-10px;width:calc(100% + 96px);height:auto;z-index:0;pointer-events:none;}
+  .hero-line path{fill:none;stroke:var(--red);stroke-width:1.2;opacity:.13;stroke-dasharray:2200;stroke-dashoffset:2200;animation:heroDraw 2.8s .45s cubic-bezier(.33,.01,.2,1) forwards;}
+  .hero-dots circle{fill:var(--red);opacity:0;animation:heroDot .6s 2.4s ease forwards;}
+  @keyframes heroDraw{to{stroke-dashoffset:0;}}
+  @keyframes heroDot{to{opacity:.22;}}
+  .hero-copy::before{
+    content:"从一根 K 线开始";position:absolute;left:-38px;top:4px;
+    writing-mode:vertical-rl;font-family:var(--serif);font-size:10.5px;
+    letter-spacing:.34em;color:var(--red);opacity:.5;
+  }
+
+  .sec{position:relative;}
+  .sec-ghost{
+    position:absolute;right:-4px;top:-10px;z-index:0;
+    font-family:var(--num);font-size:176px;font-weight:600;line-height:.8;
+    letter-spacing:-.05em;color:rgba(178,58,42,.055);
+    pointer-events:none;user-select:none;
+  }
+  .sec-head,.sec-body{position:relative;z-index:1;}
+  .sec-num{display:inline-flex;align-items:center;gap:10px;}
+  .sec-num::before{content:"";width:26px;height:1px;background:var(--red);opacity:.55;}
+
+  .card{position:relative;overflow:hidden;padding-top:28px;}
+  .card::before{
+    content:"";position:absolute;top:0;left:26px;width:38px;height:2px;
+    background:var(--red);opacity:.75;transition:width .4s cubic-bezier(.2,.7,.3,1);
+  }
+  .card:hover::before{width:86px;}
+
+  .fig,.player-stage{position:relative;}
+  .fig::before,.fig::after,.player-stage::before,.player-stage::after{
+    content:"";position:absolute;width:13px;height:13px;
+    border-color:rgba(178,58,42,.45);border-style:solid;pointer-events:none;
+  }
+  .fig::before,.player-stage::before{top:7px;left:7px;border-width:1px 0 0 1px;}
+  .fig::after,.player-stage::after{right:7px;bottom:7px;border-width:0 1px 1px 0;}
+
+  .tbl tbody tr:nth-child(even) td{background:rgba(24,22,19,.018);}
+  .q{position:relative;transition:border-color .25s,box-shadow .25s,transform .25s;}
+  .q:hover{border-color:rgba(24,22,19,.24);box-shadow:0 8px 22px rgba(24,22,19,.05);transform:translateY(-1px);}
+  .tab-btn.is-on{box-shadow:0 4px 12px rgba(24,22,19,.16);}
+  .btn.primary{box-shadow:0 4px 12px rgba(24,22,19,.16);}
+
+  .chapters a.is-active .n{
+    background:var(--red);color:#fff;width:21px;height:21px;
+    display:grid;place-items:center;border-radius:50%;
+    font-size:10.5px;line-height:1;transform:translateY(-1px);
+  }
+
+  .footer{position:relative;overflow:hidden;}
+  .footer::after{
+    content:"缠";position:absolute;right:-24px;bottom:-72px;
+    font-family:var(--serif);font-size:300px;font-weight:900;line-height:1;
+    color:rgba(243,238,228,.032);pointer-events:none;
+  }
+  .footer .wrap{position:relative;z-index:1;}
+
+  @media (max-width:1080px){
+    .masthead{top:14px;font-size:9px;letter-spacing:.16em;}
+    .hero{padding-top:78px;}
+  }
+  @media (max-width:820px){
+    .masthead{display:none;}
+    .hero-copy::before{display:none;}
+    .hero{padding-top:34px;}
+    .sec-ghost{font-size:110px;top:0;right:-2px;}
+  }
+  @media (max-width:560px){
+    .sec-ghost{font-size:84px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-line path{stroke-dashoffset:0;opacity:.1;}
+    .hero-dots circle{opacity:.2;}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="readbar"><i id="readbar"></i></div>
+
+<header class="topbar">
+  <div class="brand"><span class="side-mark">缠</span><span>缠论完整课</span></div>
+  <button class="menu-btn" id="menuBtn" type="button">目录</button>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-brand"><span class="side-mark">缠</span><span class="side-title">缠论完整课</span></div>
+  <div class="side-sub">CHAN · 12 LESSONS</div>
+  <ul class="chapters" id="chapters">
+    <li><a href="#l1"><span class="n">01</span><span>先看懂这张地图</span><span class="tick">✓</span></a></li>
+    <li><a href="#l2"><span class="n">02</span><span>K 线与分型</span><span class="tick">✓</span></a></li>
+    <li><a href="#l3"><span class="n">03</span><span>笔</span><span class="tick">✓</span></a></li>
+    <li><a href="#l4"><span class="n">04</span><span>线段</span><span class="tick">✓</span></a></li>
+    <li><a href="#l5"><span class="n">05</span><span>中枢</span><span class="tick">✓</span></a></li>
+    <li><a href="#l6"><span class="n">06</span><span>走势类型</span><span class="tick">✓</span></a></li>
+    <li><a href="#l7"><span class="n">07</span><span>级别</span><span class="tick">✓</span></a></li>
+    <li><a href="#l8"><span class="n">08</span><span>背驰</span><span class="tick">✓</span></a></li>
+    <li><a href="#l9"><span class="n">09</span><span>区间套</span><span class="tick">✓</span></a></li>
+    <li><a href="#l10"><span class="n">10</span><span>三类买卖点</span><span class="tick">✓</span></a></li>
+    <li><a href="#l11"><span class="n">11</span><span>结合律与多义性</span><span class="tick">✓</span></a></li>
+    <li><a href="#l12"><span class="n">12</span><span>实战流程</span><span class="tick">✓</span></a></li>
+  </ul>
+  <div class="side-label">练习</div>
+  <ul class="chapters">
+    <li><a href="#faq"><span class="n">13</span><span>常见坑</span><span class="tick"></span></a></li>
+    <li><a href="#quiz"><span class="n">14</span><span>总测验</span><span class="tick"></span></a></li>
+    <li><a href="#builder"><span class="n">15</span><span>画线闯关</span><span class="tick"></span></a></li>
+  </ul>
+  <div class="side-progress">
+    <div>学习进度 <b id="doneText">0 / 12</b></div>
+    <div class="bar"><i id="doneFill"></i></div>
+    <div class="side-note">进度只保存在本机浏览器。</div>
+  </div>
+</aside>
+
+<main class="main" id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-ghost">缠</div>
+      <div class="masthead" aria-hidden="true">
+        <span>CHAN THEORY · 讲义册</span>
+        <span>VOL. 01 / 2026 · 十二讲</span>
+      </div>
+      <svg class="hero-line" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M-20 340 L110 250 L200 318 L295 176 L388 252 L470 138 L560 210 L652 118 L742 190 L832 88 L922 158 L1012 66 L1102 128 L1220 36"></path>
+        <g class="hero-dots">
+          <circle cx="295" cy="176" r="3"></circle>
+          <circle cx="470" cy="138" r="3"></circle>
+          <circle cx="652" cy="118" r="3"></circle>
+          <circle cx="832" cy="88" r="3"></circle>
+          <circle cx="1012" cy="66" r="3"></circle>
+        </g>
+      </svg>
+      <div class="hero-copy">
+        <div class="eyebrow">CHAN THEORY · 完整课程</div>
+        <h1>缠论<br><em>完整课</em></h1>
+        <p class="hero-sub">12 节课，从一根 K 线，走到三类买卖点。每节课都有一张会动的图，和一个要你动手的小练习。</p>
+        <p class="hero-desc">不用背定义。按顺序点下去：先看懂结构，再谈力度，最后才谈买卖。看不懂的地方，就停在那一课，把图点到自己能复述为止。</p>
+        <div class="hero-actions">
+          <a class="cta" href="#l1">从第一课开始 ↓</a>
+          <a class="cta ghostbtn" href="#builder">直接去画线</a>
+        </div>
+        <div class="hero-meta"><span>12 节课</span><i></i><span>20+ 个互动</span><i></i><span>0 基础</span><i></i><span>v1.3</span></div>
+      </div>
+      <aside class="hero-board">
+        <span class="seal">课</span>
+        <div class="board-label">课程地图 · 四个阶段</div>
+        <div class="map-row"><b>01</b><div><strong>零件</strong><span>K 线 · 分型 · 笔 · 线段</span></div></div>
+        <div class="map-row"><b>02</b><div><strong>结构</strong><span>中枢 · 走势类型 · 级别</span></div></div>
+        <div class="map-row"><b>03</b><div><strong>力度</strong><span>背驰 · 区间套</span></div></div>
+        <div class="map-row"><b>04</b><div><strong>决策</strong><span>三类买卖点 · 实战流程</span></div></div>
+      </aside>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <!-- ============ L1 ============ -->
+    <section class="sec" id="l1" data-lesson="1">
+      <span class="sec-ghost" aria-hidden="true">01</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 01 课 / MAP</div>
+          <h2 class="sec-title">先看懂这张地图</h2>
+        </div>
+        <p class="sec-lede">缠论不是一套预测工具，而是一套“拆解走势”的方法。先知道自己在拆什么，后面才不迷路。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="quote reveal">“走势必完美：任何级别的任何走势，最终都要完成。”
+          <small>完成了，就必然转化成另一种走势。买点和卖点，都长在“转化”的地方。</small>
+        </div>
+
+        <div class="grid3 reveal">
+          <div class="card"><span class="tag">公理一</span><h4>走势只有三类</h4><p>上涨、下跌、盘整。没有第四种。先把眼前的走势归到这三类里，再谈别的。</p></div>
+          <div class="card"><span class="tag">公理二</span><h4>大级别由小级别组成</h4><p>日线的一笔，可能是 30 分钟的一整段趋势。小级别走完，大级别才升级。</p></div>
+          <div class="card"><span class="tag">公理三</span><h4>不测而测</h4><p>不猜明天涨跌，只等结构走完、信号出现，再决定做什么。预测让位给应对。</p></div>
+        </div>
+
+        <div class="reveal">
+          <div class="card" style="padding:18px 22px 6px;">
+            <div class="board-label" style="margin-bottom:4px;">同一张图，六个层次</div>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 4px;">点“下一步”，看一条普通折线怎样一层层长出缠论的结构。</p>
+          </div>
+        </div>
+
+        <div class="player reveal" data-player data-max="6" data-start="点“下一步”，先看最原始的走势。">
+          <div class="player-stage">
+            <svg viewBox="0 0 560 320" role="img" aria-label="从K线到三买的六层结构">
+              <line class="axis" x1="20" y1="290" x2="545" y2="290"></line>
+              <path class="price" d="M25 170 L65 235 L105 120 L145 250 L185 105 L225 255 L265 140 L305 265 L345 125 L385 220 L425 95 L465 120 L505 85 L540 150"></path>
+
+              <g data-p="1">
+                <circle class="dot-j" cx="65" cy="235" r="3"></circle>
+                <circle class="dot-j" cx="105" cy="120" r="3"></circle>
+                <circle class="dot-j" cx="145" cy="250" r="3"></circle>
+                <circle class="dot-j" cx="185" cy="105" r="3"></circle>
+                <circle class="dot-j" cx="225" cy="255" r="3"></circle>
+                <circle class="dot-j" cx="265" cy="140" r="3"></circle>
+                <circle class="dot-j" cx="305" cy="265" r="3"></circle>
+                <text class="lab-j" x="330" y="286">先把它当成一条折线</text>
+              </g>
+
+              <g data-p="2">
+                <circle class="dot" cx="105" cy="120" r="4.5"></circle>
+                <circle class="dot" cx="145" cy="250" r="4.5"></circle>
+                <circle class="dot" cx="185" cy="105" r="4.5"></circle>
+                <circle class="dot" cx="225" cy="255" r="4.5"></circle>
+                <text class="lab-r" x="105" y="108" text-anchor="middle">顶</text>
+                <text class="lab-r" x="145" y="271" text-anchor="middle">底</text>
+                <text class="lab-s" x="260" y="286">拐点处，长出分型</text>
+              </g>
+
+              <g data-p="3">
+                <path class="price-red" d="M105 120 L145 250 L185 105 L225 255 L265 140 L305 265"></path>
+                <circle class="dot" cx="265" cy="140" r="4"></circle>
+                <text class="lab-r" x="205" y="95">笔：顶底相连</text>
+              </g>
+
+              <g data-p="4">
+                <path class="price-jade" d="M105 120 L145 250 L185 105 L225 255 L265 140 L305 265"></path>
+                <path class="bracket" d="M100 283 V296 H310 V283"></path>
+                <text class="lab-j" x="205" y="312" text-anchor="middle">线段：至少三笔，且有重叠</text>
+              </g>
+
+              <g data-p="5">
+                <rect class="zone" x="185" y="140" width="160" height="100"></rect>
+                <line class="zone-line" x1="185" y1="140" x2="345" y2="140"></line>
+                <line class="zone-line" x1="185" y1="240" x2="345" y2="240"></line>
+                <text class="lab" x="265" y="196" text-anchor="middle">中枢</text>
+                <text class="lab-r" x="352" y="137">ZG</text>
+                <text class="lab-r" x="352" y="243">ZD</text>
+              </g>
+
+              <g data-p="6">
+                <circle class="dot" cx="465" cy="120" r="5"></circle>
+                <text class="lab-r" x="465" y="106" text-anchor="middle">三买</text>
+                <path class="dash" d="M465 125 L465 138"></path>
+                <text class="lab-s" x="465" y="153" text-anchor="middle">回抽不进中枢</text>
+              </g>
+            </svg>
+            <div class="figcap">图 1 · 一条折线，六个层次。顺序不能跳。</div>
+          </div>
+          <div class="player-side">
+            <div class="player-count"><b data-pcount>0</b>/ 6</div>
+            <ol class="player-list">
+              <li data-pstep="1" data-msg="第一步只看最高点和最低点。价格怎么走，先画成一条折线。"><span class="pn">01</span><span>看走势</span></li>
+              <li data-pstep="2" data-msg="折线的每个拐点，都由三根 K 线组成一个分型。顶和底开始出现。"><span class="pn">02</span><span>标分型</span></li>
+              <li data-pstep="3" data-msg="把相邻的顶和底连起来，就是笔。一笔至少五根 K 线，顶底必须交替。"><span class="pn">03</span><span>连成笔</span></li>
+              <li data-pstep="4" data-msg="至少三笔、且有重叠，才升级成线段。线段是画中枢的原材料。"><span class="pn">04</span><span>连成线段</span></li>
+              <li data-pstep="5" data-msg="三段走势挤在同一价格区间，重叠区就是中枢。上沿 ZG，下沿 ZD。"><span class="pn">05</span><span>画中枢</span></li>
+              <li data-pstep="6" data-msg="价格突破中枢后回抽，不再跌回中枢，就是三买。结构走完，才有动作。"><span class="pn">06</span><span>等买卖点</span></li>
+            </ol>
+            <p class="player-msg" data-pmsg></p>
+            <div class="player-actions">
+              <button class="btn primary" type="button" data-pnext>下一步</button>
+              <button class="btn" type="button" data-preset>重来</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="done-row reveal">
+          <span>这一课只需要记住：先画结构，再谈买卖。</span>
+          <button class="done-btn" type="button" data-done-btn="l1">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ L2 ============ -->
+    <section class="sec" id="l2" data-lesson="2">
+      <span class="sec-ghost" aria-hidden="true">02</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 02 课 / K 线与分型</div>
+          <h2 class="sec-title">一根 K 线，只看两个价格</h2>
+        </div>
+        <p class="sec-lede">忘掉开盘价、收盘价、上影线、下影线。缠论只关心：这根 K 线到过哪里。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="grid2 reveal">
+          <div class="card">
+            <span class="tag">第一件事 · 降维</span>
+            <h3>把 K 线看成一个区间</h3>
+            <p>传统 K 线看四个价格：开盘、收盘、最高、最低。缠论只看两个：<strong>最高价</strong>和<strong>最低价</strong>。</p>
+            <p>你可以把它想成一根“柱子”：柱子顶端是最高价，底端是最低价。中间怎么开、怎么收，先不管。</p>
+            <span class="oneline">一句话：一根 K 线 = 一个价格区间。</span>
+          </div>
+          <div class="fig">
+            <svg viewBox="0 0 420 250" role="img" aria-label="K线只看最高价和最低价">
+              <line class="axis" x1="30" y1="215" x2="400" y2="215"></line>
+              <line class="gridline" x1="55" y1="45" x2="400" y2="45"></line>
+              <line class="gridline" x1="55" y1="198" x2="400" y2="198"></line>
+              <text class="lab-r" x="58" y="39">最高价</text>
+              <text class="lab-r" x="58" y="214">最低价</text>
+              <line class="wick" x1="100" y1="60" x2="100" y2="182"></line><rect class="candle-up" x="90" y="90" width="20" height="55"></rect>
+              <line class="wick" x1="155" y1="50" x2="155" y2="192"></line><rect class="candle-dn" x="145" y="75" width="20" height="70"></rect>
+              <line class="wick" x1="210" y1="45" x2="210" y2="172"></line><rect class="candle-up" x="200" y="70" width="20" height="50"></rect>
+              <line class="wick" x1="265" y1="70" x2="265" y2="198"></line><rect class="candle-dn" x="255" y="100" width="20" height="60"></rect>
+              <line class="wick" x1="320" y1="55" x2="320" y2="185"></line><rect class="candle-up" x="310" y="85" width="20" height="55"></rect>
+              <line class="wick" x1="375" y1="65" x2="375" y2="175"></line><rect class="candle-dn" x="365" y="95" width="20" height="45"></rect>
+              <text class="lab-s" x="215" y="238" text-anchor="middle">只看区间，不看开收盘</text>
+            </svg>
+            <div class="figcap">图 2 · 每根柱子的最高点和最低点</div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="card">
+            <span class="tag">第二件事 · 包含处理</span>
+            <h3>先合并“被包住”的 K 线</h3>
+            <p>如果一根 K 线的高低点，完全落在前一根 K 线的高低点里，就发生了<strong>包含</strong>。包含不处理，分型就会认错。</p>
+            <p><strong>向上处理：</strong>高点取高、低点取高（高高）。<br><strong>向下处理：</strong>高点取低、低点取低（低低）。</p>
+            <p>处理完包含关系，剩下的 K 线才是画分型、画笔的原材料。</p>
+            <span class="oneline">一句话：先合并包含，再找顶底。</span>
+          </div>
+        </div>
+
+        <div class="player reveal" data-player data-max="4" data-start="点“下一步”，看红框里的两根 K 线怎样合并。">
+          <div class="player-stage">
+            <svg viewBox="0 0 560 300" role="img" aria-label="K线包含关系处理">
+              <line class="axis" x1="30" y1="255" x2="530" y2="255"></line>
+              <line class="gridline" x1="60" y1="60" x2="520" y2="60"></line>
+              <line class="gridline" x1="60" y1="220" x2="520" y2="220"></line>
+              <text class="lab-s" x="60" y="52">高</text>
+              <text class="lab-s" x="60" y="234">低</text>
+
+              <line class="wick" x1="140" y1="60" x2="140" y2="220"></line>
+              <rect class="candle-up" x="128" y="100" width="24" height="80"></rect>
+              <text class="lab-s" x="140" y="278" text-anchor="middle">K1</text>
+
+              <line class="wick" x1="230" y1="90" x2="230" y2="170"></line>
+              <rect class="candle-dn" x="218" y="110" width="24" height="40"></rect>
+              <text class="lab-s" x="230" y="278" text-anchor="middle">K2</text>
+
+              <line class="wick" x1="330" y1="70" x2="330" y2="200"></line>
+              <rect class="candle-up" x="318" y="95" width="24" height="70"></rect>
+              <text class="lab-s" x="330" y="278" text-anchor="middle">K3</text>
+
+              <g data-p="2">
+                <rect x="212" y="82" width="36" height="96" fill="none" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="4 4"></rect>
+                <text class="lab-r" x="248" y="78">K2 被 K1 包含</text>
+              </g>
+
+              <g data-p="3">
+                <rect class="zone" x="120" y="72" width="40" height="152"></rect>
+                <text class="lab-r" x="140" y="66" text-anchor="middle">合并</text>
+                <path class="dash" d="M160 140 L205 140"></path>
+                <text class="lab-s" x="230" y="144">合并后</text>
+              </g>
+
+              <g data-p="4">
+                <line class="wick" x1="420" y1="60" x2="420" y2="220"></line>
+                <rect class="candle-up" x="408" y="100" width="24" height="80"></rect>
+                <text class="lab-s" x="420" y="278" text-anchor="middle">新 K 线</text>
+                <text class="lab-r" x="448" y="100">高点取高</text>
+                <text class="lab-r" x="448" y="216">低点取高</text>
+              </g>
+            </svg>
+            <div class="figcap">图 3 · 向上处理：高高。合并后再和 K3 比。</div>
+          </div>
+          <div class="player-side">
+            <div class="player-count"><b data-pcount>0</b>/ 4</div>
+            <ol class="player-list">
+              <li data-pstep="1" data-msg="先原样看三根 K 线：K1 高、K2 矮、K3 更高。方向向上。"><span class="pn">01</span><span>原始三根</span></li>
+              <li data-pstep="2" data-msg="K2 的高点低于 K1、低点高于 K1，整根被 K1 包住，这就是包含关系。"><span class="pn">02</span><span>发现包含</span></li>
+              <li data-pstep="3" data-msg="向上处理，取“高高”：高点取两者更高的，低点也取更高的。K1、K2 合并成一根。"><span class="pn">03</span><span>合并成一根</span></li>
+              <li data-pstep="4" data-msg="合并后的新 K 线，再去和 K3 比较。所有 K 线都处理完，才开始找分型。"><span class="pn">04</span><span>继续向右处理</span></li>
+            </ol>
+            <p class="player-msg" data-pmsg></p>
+            <div class="player-actions">
+              <button class="btn primary" type="button" data-pnext>下一步</button>
+              <button class="btn" type="button" data-preset>重来</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2 reveal">
+          <div class="fig">
+            <svg viewBox="0 0 420 240" role="img" aria-label="顶分型和底分型">
+              <line class="wick" x1="60" y1="70" x2="60" y2="150"></line><rect class="candle-up" x="52" y="95" width="16" height="35"></rect>
+              <line class="wick" x1="105" y1="40" x2="105" y2="135"></line><rect class="candle-up" x="97" y="65" width="16" height="35"></rect>
+              <line class="wick" x1="150" y1="80" x2="150" y2="160"></line><rect class="candle-up" x="142" y="105" width="16" height="35"></rect>
+              <line class="zone-line" x1="88" y1="40" x2="122" y2="40"></line>
+              <text class="lab" x="105" y="196" text-anchor="middle">顶分型</text>
+              <text class="lab-s" x="105" y="214" text-anchor="middle">中间高，像“品”</text>
+
+              <line class="wick" x1="260" y1="60" x2="260" y2="140"></line><rect class="candle-dn" x="252" y="80" width="16" height="35"></rect>
+              <line class="wick" x1="305" y1="85" x2="305" y2="185"></line><rect class="candle-dn" x="297" y="115" width="16" height="45"></rect>
+              <line class="wick" x1="350" y1="75" x2="350" y2="155"></line><rect class="candle-dn" x="342" y="100" width="16" height="35"></rect>
+              <line class="zone-line" x1="288" y1="185" x2="322" y2="185"></line>
+              <text class="lab" x="305" y="206" text-anchor="middle">底分型</text>
+              <text class="lab-s" x="305" y="224" text-anchor="middle">中间低，像倒“品”</text>
+            </svg>
+            <div class="figcap">图 4 · 分型只有两种</div>
+          </div>
+          <div class="card">
+            <span class="tag">第三件事 · 认脸</span>
+            <h3>三根 K 线，认一个顶和底</h3>
+            <p><strong>顶分型：</strong>中间那根 K 线最高，左右两根都比它低。像“品”字。</p>
+            <p><strong>底分型：</strong>中间那根 K 线最低，左右两根都比它高。像倒过来的“品”字。</p>
+            <p>分型只是“可能要转折”，不是马上买卖。它必须经过包含处理，才有效。</p>
+            <span class="oneline">一句话：顶分型中间高，底分型中间低。</span>
+          </div>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">随堂一题</div>
+          <h4>下面哪种形状是顶分型？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">三根一样高</button>
+            <button type="button" data-ans="1">中间最高，两边低</button>
+            <button type="button" data-ans="0">中间最低，两边高</button>
+          </div>
+          <p class="ans">顶分型是“中间高、两边低”，像“品”字。中间最低的是底分型。</p>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：随便打开一只股票，把最近 30 根 K 线的包含关系处理一遍。</span>
+          <button class="done-btn" type="button" data-done-btn="l2">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+    <!-- ============ L3 ============ -->
+    <section class="sec" id="l3" data-lesson="3">
+      <span class="sec-ghost" aria-hidden="true">03</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 03 课 / 笔</div>
+          <h2 class="sec-title">顶和底之间，连成“一笔”</h2>
+        </div>
+        <p class="sec-lede">笔是缠论最小的“走势单位”。笔画错，后面的线段、中枢、买卖点全都会错。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="grid2 reveal">
+          <div class="card">
+            <span class="tag">定义</span>
+            <h3>一笔 = 一个顶分型 + 一个底分型</h3>
+            <p>顶和底必须<strong>交替出现</strong>：顶接底，底接顶。不会出现两个顶连在一起。</p>
+            <p>顶底之间，必须至少有一根<strong>不属于分型的独立 K 线</strong>，所以一笔<strong>至少 5 根 K 线</strong>。不够 5 根，形状再像也不是笔。</p>
+            <p>笔是连续的：一笔向上结束，下一笔一定向下，中间不能断开。</p>
+            <span class="oneline">一句话：顶底交替，至少 5 根，才算一笔。</span>
+          </div>
+          <div class="card">
+            <span class="tag">检查清单</span>
+            <h3>画完一笔，问自己四句</h3>
+            <p><strong>① 顶底交替了吗？</strong>不能顶接顶、底接底。</p>
+            <p><strong>② 够 5 根 K 线了吗？</strong>包含处理之后数，不是处理之前。</p>
+            <p><strong>③ 分型成立了吗？</strong>顶分型右边必须还有一根更低的 K 线确认。</p>
+            <p><strong>④ 中间断了吗？</strong>笔必须一笔接一笔，不能跳空成“隔空笔”。</p>
+          </div>
+        </div>
+
+        <div class="tabs reveal" data-tabs>
+          <div class="tab-btns">
+            <button class="tab-btn is-on" type="button" data-tab="n4">4 根 K 线 · 不成笔</button>
+            <button class="tab-btn" type="button" data-tab="n5">5 根 K 线 · 成笔</button>
+          </div>
+
+          <div class="tab-panel is-on" data-panel="n4">
+            <div class="fig">
+              <svg viewBox="0 0 520 270" role="img" aria-label="4根K线不成笔">
+                <line class="axis" x1="40" y1="235" x2="490" y2="235"></line>
+                <line class="wick" x1="110" y1="110" x2="110" y2="200"></line><rect class="candle-up" x="98" y="135" width="24" height="45"></rect><text class="lab-s" x="110" y="256" text-anchor="middle">1</text>
+                <line class="wick" x1="180" y1="130" x2="180" y2="220"></line><rect class="candle-dn" x="168" y="150" width="24" height="55"></rect><text class="lab-s" x="180" y="256" text-anchor="middle">2</text>
+                <line class="wick" x1="250" y1="90" x2="250" y2="190"></line><rect class="candle-up" x="238" y="110" width="24" height="60"></rect><text class="lab-s" x="250" y="256" text-anchor="middle">3</text>
+                <line class="wick" x1="320" y1="55" x2="320" y2="160"></line><rect class="candle-up" x="308" y="75" width="24" height="60"></rect><text class="lab-s" x="320" y="256" text-anchor="middle">4</text>
+                <circle cx="320" cy="55" r="18" fill="none" stroke="var(--red)" stroke-width="1.2" stroke-dasharray="4 4"></circle>
+                <path class="price-red" d="M180 220 L320 55"></path>
+                <text class="lab-r" x="352" y="62">顶分型缺右边一根</text>
+                <text class="lab-s" x="260" y="28" text-anchor="middle">只有 4 根 K 线，画不成一笔</text>
+              </svg>
+              <div class="figcap">图 5 · 顶分型缺右边一根，整笔作废</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="n5">
+            <div class="fig">
+              <svg viewBox="0 0 520 270" role="img" aria-label="5根K线成笔">
+                <line class="axis" x1="40" y1="235" x2="490" y2="235"></line>
+                <line class="wick" x1="90" y1="110" x2="90" y2="200"></line><rect class="candle-up" x="78" y="135" width="24" height="45"></rect><text class="lab-s" x="90" y="256" text-anchor="middle">1</text>
+                <line class="wick" x1="155" y1="130" x2="155" y2="220"></line><rect class="candle-dn" x="143" y="150" width="24" height="55"></rect><text class="lab-s" x="155" y="256" text-anchor="middle">2</text>
+                <line class="wick" x1="220" y1="90" x2="220" y2="190"></line><rect class="candle-up" x="208" y="110" width="24" height="60"></rect><text class="lab-s" x="220" y="256" text-anchor="middle">3</text>
+                <line class="wick" x1="285" y1="55" x2="285" y2="160"></line><rect class="candle-up" x="273" y="75" width="24" height="60"></rect><text class="lab-s" x="285" y="256" text-anchor="middle">4</text>
+                <line class="wick" x1="350" y1="90" x2="350" y2="185"></line><rect class="candle-dn" x="338" y="110" width="24" height="55"></rect><text class="lab-s" x="350" y="256" text-anchor="middle">5</text>
+                <circle class="dot" cx="155" cy="220" r="5"></circle>
+                <circle class="dot" cx="285" cy="55" r="5"></circle>
+                <path class="price-red" d="M155 220 L285 55"></path>
+                <text class="lab-r" x="300" y="60">第 5 根更低，顶分型成立</text>
+                <path class="bracket" d="M150 243 V250 H290 V243"></path>
+                <text class="lab-s" x="220" y="266" text-anchor="middle">5 根 K 线 = 一笔</text>
+              </svg>
+              <div class="figcap">图 6 · 顶底交替，中间有独立 K 线</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">随堂一题</div>
+          <h4>一笔最少要几根 K 线？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">3 根</button>
+            <button type="button" data-ans="1">5 根</button>
+            <button type="button" data-ans="0">7 根</button>
+          </div>
+          <p class="ans">5 根。顶分型和底分型之间，至少还要夹一根独立 K 线，顶和底才都能成立。</p>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：在刚才那 30 根 K 线上，把笔一段一段连出来，数够 5 根再落笔。</span>
+          <button class="done-btn" type="button" data-done-btn="l3">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ L4 ============ -->
+    <section class="sec" id="l4" data-lesson="4">
+      <span class="sec-ghost" aria-hidden="true">04</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 04 课 / 线段</div>
+          <h2 class="sec-title">三笔连成一段，趋势就有了</h2>
+        </div>
+        <p class="sec-lede">笔太多、太碎时，先看线段。线段是画中枢的原材料，也是判断“这一段趋势有没有走完”的基础。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="grid2 reveal">
+          <div class="card">
+            <span class="tag">定义</span>
+            <h3>线段 = 至少三笔 + 有重叠</h3>
+            <p>线段由笔组成，<strong>至少三笔</strong>，而且前三笔在价格上<strong>必须有重叠</strong>。没有重叠，不算一段。</p>
+            <p>向上线段，从向上笔开始，也在向上笔结束；向下线段反过来。</p>
+            <p>线段的方向，就是这一段趋势的方向。中枢，就是三段次级别走势（线段）的重叠。</p>
+            <span class="oneline">一句话：线段 = 至少三笔 + 有重叠。</span>
+          </div>
+          <div class="card">
+            <span class="tag">破坏</span>
+            <h3>线段什么时候算走完？</h3>
+            <p>看<strong>特征序列</strong>：把与线段方向相反的笔抽出来，排成一列。这一列出现顶分型或底分型，线段就可能被破坏。</p>
+            <p>新手不用一上来就抠特征序列。先记住：<strong>线段没被破坏，趋势就还在</strong>。不要因为一根回调就喊结束。</p>
+            <span class="oneline">一句话：反向笔排队，出现分型，线段才可能结束。</span>
+          </div>
+        </div>
+
+        <div class="tabs reveal" data-tabs>
+          <div class="tab-btns">
+            <button class="tab-btn is-on" type="button" data-tab="s2">只有两笔 · 不够</button>
+            <button class="tab-btn" type="button" data-tab="s3">三笔有重叠 · 成段</button>
+          </div>
+
+          <div class="tab-panel is-on" data-panel="s2">
+            <div class="fig">
+              <svg viewBox="0 0 520 250" role="img" aria-label="两笔不构成线段">
+                <line class="axis" x1="40" y1="215" x2="490" y2="215"></line>
+                <path class="price" d="M60 190 L180 70 L300 195"></path>
+                <circle class="dot" cx="60" cy="190" r="4"></circle>
+                <circle class="dot" cx="180" cy="70" r="4"></circle>
+                <circle class="dot" cx="300" cy="195" r="4"></circle>
+                <text class="lab-r" x="120" y="115">笔 1</text>
+                <text class="lab-r" x="245" y="120">笔 2</text>
+                <text class="lab-s" x="300" y="235" text-anchor="middle">两根笔，只是两笔，不是线段</text>
+                <text class="lab" x="380" y="140">还差第三笔</text>
+              </svg>
+              <div class="figcap">图 7 · 两笔只能叫“两笔”，不能叫线段</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="s3">
+            <div class="fig">
+              <svg viewBox="0 0 520 250" role="img" aria-label="三笔有重叠构成线段">
+                <line class="axis" x1="40" y1="215" x2="490" y2="215"></line>
+                <rect class="zone-j" x="60" y="95" width="280" height="100"></rect>
+                <path class="price-jade" d="M60 195 L180 95 L300 195 L420 95"></path>
+                <circle class="dot" cx="60" cy="195" r="4"></circle>
+                <circle class="dot" cx="180" cy="95" r="4"></circle>
+                <circle class="dot" cx="300" cy="195" r="4"></circle>
+                <circle class="dot" cx="420" cy="95" r="4"></circle>
+                <text class="lab-j" x="340" y="150">重叠区</text>
+                <text class="lab-s" x="240" y="235" text-anchor="middle">三笔方向交替，价格区间有交集 → 一条线段</text>
+              </svg>
+              <div class="figcap">图 8 · 三笔且重叠，才升级成线段</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">随堂一题</div>
+          <h4>线段至少由几笔组成？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">一笔</button>
+            <button type="button" data-ans="0">两笔</button>
+            <button type="button" data-ans="1">三笔</button>
+          </div>
+          <p class="ans">三笔，而且前三笔必须有重叠。两笔只能叫“两笔”，还不足以构成线段。</p>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：把刚才画的笔，每三笔一组，看看哪一组能升级成线段。</span>
+          <button class="done-btn" type="button" data-done-btn="l4">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ L5 ============ -->
+    <section class="sec" id="l5" data-lesson="5">
+      <span class="sec-ghost" aria-hidden="true">05</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 05 课 / 中枢</div>
+          <h2 class="sec-title">中枢：多空打架的地方</h2>
+        </div>
+        <p class="sec-lede">中枢是缠论的心脏。看不懂中枢，后面的背驰、区间套、买卖点，全都无从谈起。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="quote reveal">中枢就像一块磁铁：多方和空方，谁想离开，都会被吸回来。
+          <small>直到有一方真正赢下，价格不再回到中枢，趋势才正式开始。</small>
+        </div>
+
+        <div class="grid2 reveal">
+          <div class="card">
+            <span class="tag">定义</span>
+            <h3>至少三段次级别走势，重叠出一个箱体</h3>
+            <p>价格上上下下，但有几段走势挤在同一个价格区间里，这个重叠区就是<strong>中枢</strong>。</p>
+            <p><strong>中枢上沿 ZG：</strong>几段高点里，最低的那个。<br><strong>中枢下沿 ZD：</strong>几段低点里，最高的那个。</p>
+            <p>一个完整中枢通常有五个部分：<strong>进入段 → 中枢 → 离开段</strong>，中枢内部至少三段。</p>
+            <span class="oneline">一句话：中枢 = 至少三段走势的重叠区。</span>
+          </div>
+          <div class="card">
+            <span class="tag">计算</span>
+            <h3>ZG 和 ZD 怎么算</h3>
+            <p>假设三段走势的高点是 <strong>12、10、11</strong>，低点是 <strong>8、9、7</strong>。</p>
+            <p><strong>ZG = min(12, 10, 11) = 10</strong><br><strong>ZD = max(8, 9, 7) = 9</strong></p>
+            <p>中枢区间就是 9 到 10。只有 ZG &gt; ZD，才叫有重叠；否则三段根本没挤在一起。</p>
+            <span class="oneline">一句话：ZG 取高点里最低的，ZD 取低点里最高的。</span>
+          </div>
+        </div>
+
+        <div class="player reveal" data-player data-max="4" data-start="点“下一步”，从进入段开始看。">
+          <div class="player-stage">
+            <svg viewBox="0 0 560 300" role="img" aria-label="中枢由进入段、三段重叠和离开段组成">
+              <line class="axis" x1="20" y1="270" x2="545" y2="270"></line>
+              <path class="price" d="M25 70 L80 205 L130 115 L180 215 L230 120 L280 210 L330 125 L380 90 L430 65 L480 58 L530 40"></path>
+
+              <g data-p="1">
+                <path class="price-red" d="M25 70 L80 205"></path>
+                <text class="lab-r" x="40" y="60">a 进入段</text>
+              </g>
+
+              <g data-p="2">
+                <rect class="zone" x="80" y="115" width="250" height="100"></rect>
+                <text class="lab" x="205" y="172" text-anchor="middle">三段重叠</text>
+              </g>
+
+              <g data-p="3">
+                <line class="zone-line" x1="80" y1="115" x2="530" y2="115"></line>
+                <line class="zone-line" x1="80" y1="215" x2="530" y2="215"></line>
+                <text class="lab-r" x="338" y="111">ZG = 高点里最低的</text>
+                <text class="lab-r" x="338" y="231">ZD = 低点里最高的</text>
+              </g>
+
+              <g data-p="4">
+                <path class="price-jade" d="M330 125 L380 90 L430 65 L480 58 L530 40"></path>
+                <text class="lab-j" x="435" y="105">c 离开段</text>
+                <path class="dash" d="M330 125 L330 215"></path>
+                <text class="lab-s" x="300" y="245">离开后不回中枢</text>
+              </g>
+            </svg>
+            <div class="figcap">图 9 · 进入段 → 中枢 → 离开段</div>
+          </div>
+          <div class="player-side">
+            <div class="player-count"><b data-pcount>0</b>/ 4</div>
+            <ol class="player-list">
+              <li data-pstep="1" data-msg="先找进入段：价格从外面一段走势，进入后面的震荡区。"><span class="pn">01</span><span>进入段 a</span></li>
+              <li data-pstep="2" data-msg="看后面的三段走势，它们挤在同一个价格区间里，重叠的部分就是中枢。"><span class="pn">02</span><span>找三段重叠</span></li>
+              <li data-pstep="3" data-msg="上沿 ZG 取三段高点里最低的，下沿 ZD 取三段低点里最高的。区间必须 ZG > ZD。"><span class="pn">03</span><span>标 ZG / ZD</span></li>
+              <li data-pstep="4" data-msg="最后看离开段 c。真正离开、回抽不进中枢，才可能走出趋势。"><span class="pn">04</span><span>离开段 c</span></li>
+            </ol>
+            <p class="player-msg" data-pmsg></p>
+            <div class="player-actions">
+              <button class="btn primary" type="button" data-pnext>下一步</button>
+              <button class="btn" type="button" data-preset>重来</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">算一算</div>
+          <h4>三段高点 12、10、11，低点 8、9、7。中枢区间是多少？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">8 到 12</button>
+            <button type="button" data-ans="1">9 到 10</button>
+            <button type="button" data-ans="0">7 到 11</button>
+          </div>
+          <p class="ans">ZG = min(12,10,11) = 10，ZD = max(8,9,7) = 9，所以中枢是 9 到 10。不是简单取总最高和总最低。</p>
+        </div>
+
+        <div class="reveal">
+          <div class="table-wrap"><table class="tbl">
+            <thead><tr><th>中枢的三种生长</th><th>长什么样</th><th>怎么理解</th></tr></thead>
+            <tbody>
+              <tr><td class="em">延伸</td><td>价格一直在中枢里来回磨</td><td>区间不变，只是震荡时间变长</td></tr>
+              <tr><td class="em">新生</td><td>离开中枢后，又形成一个新的同级别中枢</td><td>趋势在延续，两个中枢不重叠</td></tr>
+              <tr><td class="em">扩张</td><td>两个同级别中枢有重叠</td><td>合并成一个更大的中枢，级别变大</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：找一只股票，把最近一个明显的中枢框出来，标上 ZG 和 ZD。</span>
+          <button class="done-btn" type="button" data-done-btn="l5">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+    <!-- ============ L6 ============ -->
+    <section class="sec" id="l6" data-lesson="6">
+      <span class="sec-ghost" aria-hidden="true">06</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 06 课 / 走势类型</div>
+          <h2 class="sec-title">盘整，还是趋势？</h2>
+        </div>
+        <p class="sec-lede">区别只看中枢的数量和位置：一个中枢是盘整，两个以上同向、不重叠的中枢才是趋势。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="tabs reveal" data-tabs>
+          <div class="tab-btns">
+            <button class="tab-btn is-on" type="button" data-tab="range">盘整 · 1 个中枢</button>
+            <button class="tab-btn" type="button" data-tab="trend">趋势 · 2 个同向中枢</button>
+            <button class="tab-btn" type="button" data-tab="expand">中枢扩张 · 重叠</button>
+          </div>
+
+          <div class="tab-panel is-on" data-panel="range">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="盘整是一个中枢">
+                <line class="axis" x1="40" y1="225" x2="490" y2="225"></line>
+                <rect class="zone" x="150" y="95" width="180" height="75"></rect>
+                <path class="price" d="M60 150 L100 120 L140 170 L180 100 L220 175 L260 105 L300 170 L340 115 L380 165 L420 140 L460 155"></path>
+                <text class="lab" x="240" y="140" text-anchor="middle">中枢</text>
+                <text class="lab-s" x="240" y="248" text-anchor="middle">价格一直在同一个区间里来回磨</text>
+              </svg>
+              <div class="figcap">图 10 · 一个中枢，就是盘整</div>
+            </div>
+            <div class="grid3" style="margin-top:12px;">
+              <div class="card"><h4>特征</h4><p>只有一个中枢，价格反复回到区间内。</p></div>
+              <div class="card"><h4>难点</h4><p>盘整里做方向，容易被两边来回打脸。</p></div>
+              <div class="card"><h4>对策</h4><p>等它离开中枢、回抽不进去，再谈趋势。</p></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="trend">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="上涨趋势是两个不重叠的中枢">
+                <line class="axis" x1="40" y1="235" x2="490" y2="235"></line>
+                <rect class="zone" x="95" y="165" width="120" height="45"></rect>
+                <rect class="zone" x="300" y="70" width="120" height="45"></rect>
+                <path class="price" d="M45 220 L95 195 L135 170 L175 205 L215 160 L260 145 L300 115 L340 85 L380 105 L420 65 L465 40"></path>
+                <text class="lab-s" x="155" y="192" text-anchor="middle">中枢 1</text>
+                <text class="lab-s" x="360" y="97" text-anchor="middle">中枢 2</text>
+                <path class="dash" d="M225 120 L285 90"></path>
+                <text class="lab-r" x="232" y="112">不重叠</text>
+                <text class="lab-s" x="260" y="255" text-anchor="middle">两个同向、同级别、不重叠的中枢 → 上涨趋势</text>
+              </svg>
+              <div class="figcap">图 11 · 两个中枢往上抬，才是趋势</div>
+            </div>
+            <div class="grid3" style="margin-top:12px;">
+              <div class="card"><h4>特征</h4><p>至少两个同级别、同方向的中枢，且不重叠。</p></div>
+              <div class="card"><h4>难点</h4><p>第二个中枢容易和第一个重叠，一重叠就不是趋势。</p></div>
+              <div class="card"><h4>对策</h4><p>三买就是用来确认“趋势已经开始”的。</p></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="expand">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="中枢扩张">
+                <line class="axis" x1="40" y1="225" x2="490" y2="225"></line>
+                <rect class="zone-j" x="85" y="140" width="130" height="55"></rect>
+                <rect class="zone-j" x="185" y="105" width="130" height="55"></rect>
+                <rect x="85" y="105" width="230" height="90" fill="rgba(178,58,42,.05)" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 5"></rect>
+                <path class="price" d="M45 195 L85 165 L125 185 L165 125 L205 160 L245 115 L285 150 L315 120 L350 140"></path>
+                <text class="lab-s" x="150" y="170" text-anchor="middle">中枢 A</text>
+                <text class="lab-s" x="250" y="135" text-anchor="middle">中枢 B</text>
+                <text class="lab-r" x="120" y="98">重叠 → 合成一个更大中枢</text>
+                <text class="lab-s" x="240" y="250" text-anchor="middle">两个同级别中枢有重叠，级别升一级</text>
+              </svg>
+              <div class="figcap">图 12 · 重叠不是趋势，是扩张</div>
+            </div>
+            <div class="grid3" style="margin-top:12px;">
+              <div class="card"><h4>特征</h4><p>两个同级别中枢的价格区间有交集。</p></div>
+              <div class="card"><h4>含义</h4><p>它们合成一个更大级别中枢，趋势没你想的那么强。</p></div>
+              <div class="card"><h4>对策</h4><p>别把扩张当第二买点，先看级别有没有变大。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">随堂一题</div>
+          <h4>怎样才算一段“上涨趋势”？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">价格一直在涨</button>
+            <button type="button" data-ans="1">两个同向、不重叠的同级别中枢</button>
+            <button type="button" data-ans="0">出现一个很高的高点</button>
+          </div>
+          <p class="ans">趋势看的是中枢，不是感觉。至少两个同向、同级别、不重叠的中枢，才叫上涨趋势；只有一个中枢，是盘整。</p>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：在自选股里找一段走势，数一数它到底有几个中枢。</span>
+          <button class="done-btn" type="button" data-done-btn="l6">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ L7 ============ -->
+    <section class="sec" id="l7" data-lesson="7">
+      <span class="sec-ghost" aria-hidden="true">07</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 07 课 / 级别</div>
+          <h2 class="sec-title">同一段走势，换个级别看</h2>
+        </div>
+        <p class="sec-lede">级别不是周期，是递归。日线的一笔，可能是 30 分钟的一整段趋势。只做一个操作级别，才不会精神分裂。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="grid2 reveal">
+          <div class="card">
+            <span class="tag">核心</span>
+            <h3>小级别走完，大级别才升级</h3>
+            <p>缠论的级别，是<strong>递归定义</strong>的：本级别的一笔，约等于次级别的一段趋势；本级别的一个中枢，由次级别的三段走势重叠而成。</p>
+            <p>所以看日线的一笔，切到 30 分钟，里面可能是一个完整的上涨趋势，有中枢、有背驰、有买卖点。</p>
+            <span class="oneline">一句话：级别是套娃，不是六个周期各看各的。</span>
+          </div>
+          <div class="card">
+            <span class="tag">铁律</span>
+            <h3>只做一个操作级别</h3>
+            <p>30 分钟买入，就等 30 分钟卖点。不要用 5 分钟的回调把自己吓出去，也不要用日线的理由死扛。</p>
+            <p>新手建议从 <strong>30 分钟或日线</strong>开始。1 分钟噪音太大，周线月线反应太慢。</p>
+            <span class="oneline">一句话：进场用什么级别，离场就用什么级别。</span>
+          </div>
+        </div>
+
+        <div class="tabs reveal" data-tabs>
+          <div class="tab-btns">
+            <button class="tab-btn is-on" type="button" data-tab="d">日线 · 一笔</button>
+            <button class="tab-btn" type="button" data-tab="m30">30 分钟 · 一段趋势</button>
+            <button class="tab-btn" type="button" data-tab="m5">5 分钟 · 更细的结构</button>
+          </div>
+
+          <div class="tab-panel is-on" data-panel="d">
+            <div class="fig">
+              <svg viewBox="0 0 520 250" role="img" aria-label="日线一笔">
+                <line class="axis" x1="40" y1="215" x2="490" y2="215"></line>
+                <path class="price" d="M60 80 L200 190 L360 70 L460 150"></path>
+                <circle class="dot" cx="200" cy="190" r="4"></circle>
+                <circle class="dot" cx="360" cy="70" r="4"></circle>
+                <text class="lab-r" x="235" y="215">日线一笔</text>
+                <text class="lab-s" x="260" y="238" text-anchor="middle">在日线上，它只是简单的一上一下</text>
+              </svg>
+              <div class="figcap">图 13 · 日线：看到的是“一笔”</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="m30">
+            <div class="fig">
+              <svg viewBox="0 0 520 250" role="img" aria-label="30分钟一段趋势">
+                <line class="axis" x1="40" y1="215" x2="490" y2="215"></line>
+                <rect class="zone" x="130" y="120" width="90" height="40"></rect>
+                <rect class="zone" x="300" y="65" width="90" height="40"></rect>
+                <path class="price" d="M60 80 L90 110 L130 140 L170 115 L210 135 L250 100 L300 85 L340 70 L380 90 L420 55 L460 150"></path>
+                <text class="lab-s" x="175" y="145" text-anchor="middle">中枢</text>
+                <text class="lab-s" x="345" y="90" text-anchor="middle">中枢</text>
+                <text class="lab-s" x="260" y="238" text-anchor="middle">切到 30 分钟：里面有中枢、有趋势、有回抽</text>
+              </svg>
+              <div class="figcap">图 14 · 30 分钟：同一段里，有一个完整的下跌趋势</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="m5">
+            <div class="fig">
+              <svg viewBox="0 0 520 250" role="img" aria-label="5分钟更细结构">
+                <line class="axis" x1="40" y1="215" x2="490" y2="215"></line>
+                <path class="price" d="M50 90 L65 105 L80 95 L95 120 L110 105 L125 130 L140 120 L155 140 L170 128 L185 150 L200 138 L215 160 L230 148 L245 168 L260 150 L275 170 L290 155 L305 175 L320 160 L335 180 L350 165 L365 185 L380 170 L395 188 L410 172 L425 190 L440 175 L455 150"></path>
+                <text class="lab-s" x="250" y="238" text-anchor="middle">再切到 5 分钟：每一小段都在创新低，但力度越来越弱</text>
+              </svg>
+              <div class="figcap">图 15 · 5 分钟：细到能看清“最后一跌”</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="table-wrap"><table class="tbl">
+            <thead><tr><th>交易风格</th><th>操作级别</th><th>提醒</th></tr></thead>
+            <tbody>
+              <tr><td class="em">超短线 / 做 T</td><td>1 分钟、5 分钟</td><td>噪音大，新手先别碰</td></tr>
+              <tr><td class="em">中短线</td><td>30 分钟、日线</td><td>新手最推荐从这里开始</td></tr>
+              <tr><td class="em">长线</td><td>周线、月线</td><td>看大方向，拿得住</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：选一个操作级别，写下“我只在这个级别买卖”，贴在屏幕边上。</span>
+          <button class="done-btn" type="button" data-done-btn="l7">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ L8 ============ -->
+    <section class="sec" id="l8" data-lesson="8">
+      <span class="sec-ghost" aria-hidden="true">08</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 08 课 / 背驰</div>
+          <h2 class="sec-title">背驰：力度用完了</h2>
+        </div>
+        <p class="sec-lede">价格还在创新低，但下跌的力气越来越小。这就是背驰。它说明这段走势快走完了，不说明马上反转。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="card reveal">
+          <span class="tag">怎么看</span>
+          <h3>比较离开中枢的两段，谁更弱</h3>
+          <p>看一个下跌趋势：<strong>A 段</strong>进入中枢，<strong>B</strong> 是中枢，<strong>C 段</strong>离开中枢。</p>
+          <p>如果 <strong>C 段的力度明显小于 A 段</strong>，就是背驰。价格可能又创新低，但 MACD 的绿柱面积、柱子高度、黄白线高度，总有一项跟不上。</p>
+          <p>点下面的按钮，分别看 A、B、C 三段，再对比下面的 MACD 柱子。</p>
+        </div>
+
+        <div class="reveal" data-focus-group="bc">
+          <div class="focus-btns">
+            <button class="focus-btn" type="button" data-focus-item="A">A 进入段</button>
+            <button class="focus-btn" type="button" data-focus-item="B">B 中枢</button>
+            <button class="focus-btn" type="button" data-focus-item="C">C 离开段</button>
+          </div>
+          <div class="fig">
+            <svg class="focus-svg" data-focus-svg="bc" viewBox="0 0 560 392" role="img" aria-label="背驰：C段力度小于A段">
+              <line class="axis" x1="20" y1="250" x2="545" y2="250"></line>
+              <path class="price price-faint" d="M30 50 L90 180 L130 120 L170 195 L210 130 L250 200 L330 275 L380 235 L430 200 L480 185 L530 160"></path>
+
+              <g data-focus-item="A">
+                <path class="price-red" d="M30 50 L90 180"></path>
+                <text class="lab-r" x="36" y="42">A 进入段</text>
+                <rect class="macd-dn" x="35" y="320" width="8" height="42"></rect>
+                <rect class="macd-dn" x="55" y="320" width="8" height="56"></rect>
+                <rect class="macd-dn" x="75" y="320" width="8" height="47"></rect>
+                <text class="lab-s" x="40" y="312">A 段面积大</text>
+              </g>
+
+              <g data-focus-item="B">
+                <rect class="zone" x="90" y="130" width="160" height="70"></rect>
+                <text class="lab" x="170" y="172" text-anchor="middle">B 中枢</text>
+              </g>
+
+              <g data-focus-item="C">
+                <path class="price-red" d="M250 200 L290 240 L330 275"></path>
+                <text class="lab-r" x="338" y="280">C 离开段</text>
+                <text class="lab-r" x="338" y="298">创新低，但没力气</text>
+                <rect class="macd-dn" x="275" y="320" width="8" height="13"></rect>
+                <rect class="macd-dn" x="295" y="320" width="8" height="16"></rect>
+                <rect class="macd-dn" x="315" y="320" width="8" height="11"></rect>
+                <text class="lab-s" x="270" y="312">C 段面积小</text>
+              </g>
+
+              <line class="dash" x1="20" y1="320" x2="545" y2="320"></line>
+              <text class="lab-s" x="505" y="340">MACD 绿柱</text>
+              <text class="lab-r" x="380" y="265">底背驰 → 可能转折</text>
+            </svg>
+            <div class="figcap">图 16 · 价格创新低，MACD 面积却在缩小</div>
+          </div>
+        </div>
+
+        <div class="grid3 reveal">
+          <div class="card"><span class="tag">力度一</span><h4>柱子面积</h4><p>C 段对应的 MACD 绿柱总面积，明显小于 A 段。最常用，也最直观。</p></div>
+          <div class="card"><span class="tag">力度二</span><h4>柱子高度</h4><p>C 段最长的那根绿柱，比 A 段最长的那根还短。说明杀跌动能不足。</p></div>
+          <div class="card"><span class="tag">力度三</span><h4>黄白线高度</h4><p>价格创新低，但 DIF/DEA 没有跟着创新低，反而抬高。这是更早的提示。</p></div>
+        </div>
+
+        <div class="quote reveal">背驰只说明“这段走势快走完了”，不说明马上反转。
+          <small>背驰之后，还要等次级别的走势完成，等买卖点确认。抄在背驰里，常常还要再挨一段。</small>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">随堂一题</div>
+          <h4>出现底背驰，最合理的理解是？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">马上满仓抄底</button>
+            <button type="button" data-ans="1">下跌力度衰竭，等买卖点确认</button>
+            <button type="button" data-ans="0">后面一定不会再跌</button>
+          </div>
+          <p class="ans">背驰只是“力度衰竭”的信号，不是买入信号。还要等次级别结构完成，等一买或二买确认。</p>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：找一段创新低的下跌，对比它和上一段的 MACD 绿柱面积。</span>
+          <button class="done-btn" type="button" data-done-btn="l8">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+    <!-- ============ L9 ============ -->
+    <section class="sec" id="l9" data-lesson="9">
+      <span class="sec-ghost" aria-hidden="true">09</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 09 课 / 区间套</div>
+          <h2 class="sec-title">大级别找方向，小级别找点位</h2>
+        </div>
+        <p class="sec-lede">区间套，就是拿着放大镜一层层往下找：日线背驰段 → 30 分钟 → 5 分钟 → 1 分钟，直到精确的买卖点。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="grid2 reveal">
+          <div class="card">
+            <span class="tag">方法</span>
+            <h3>从大往小，逐级确认</h3>
+            <p><strong>第一步：</strong>在大级别（比如日线）找到一段明显的背驰段。</p>
+            <p><strong>第二步：</strong>切到次级别（30 分钟），看这段背驰内部，是不是也有一个完整的下跌趋势。</p>
+            <p><strong>第三步：</strong>再往下（5 分钟、1 分钟），找最后一跌的背驰。</p>
+            <p><strong>第四步：</strong>最小级别的背驰点，就是精确的一买。</p>
+            <span class="oneline">一句话：大级别定“要不要做”，小级别定“在哪里做”。</span>
+          </div>
+          <div class="card">
+            <span class="tag">边界</span>
+            <h3>不是越细越好</h3>
+            <p>区间套套到你自己的<strong>操作级别</strong>就停。做日线的人，没必要再切到 1 分钟找点位。</p>
+            <p>级别越小，噪音越大，背驰越容易失败。套得太细，容易把自己套进去。</p>
+            <p>区间套的作用是<strong>提高精度</strong>，不是<strong>提高胜率</strong>。方向错了，套得再准也没用。</p>
+            <span class="oneline">一句话：套到操作级别为止，再细就是噪音。</span>
+          </div>
+        </div>
+
+        <div class="player reveal" data-player data-max="4" data-start="点“下一步”，从日线的背驰段开始，一层层放大。">
+          <div class="player-stage">
+            <svg viewBox="0 0 560 310" role="img" aria-label="区间套逐级放大找买点">
+              <line class="axis" x1="20" y1="285" x2="545" y2="285"></line>
+              <path class="price" d="M25 45 L85 145 L130 95 L190 175 L235 125 L285 205 L335 160 L385 235 L430 250 L475 215 L520 185"></path>
+
+              <g data-p="1">
+                <rect x="278" y="150" width="250" height="120" fill="none" stroke="var(--red)" stroke-width="1.3" stroke-dasharray="5 4"></rect>
+                <text class="lab-r" x="288" y="143">日线：这一段出现背驰</text>
+              </g>
+
+              <g data-p="2">
+                <rect x="330" y="178" width="150" height="88" fill="none" stroke="var(--jade)" stroke-width="1.3" stroke-dasharray="5 4"></rect>
+                <text class="lab-j" x="338" y="172">30 分钟：内部是一个下跌趋势</text>
+              </g>
+
+              <g data-p="3">
+                <rect x="380" y="205" width="78" height="55" fill="none" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="4 3"></rect>
+                <text class="lab-r" x="386" y="199">5 分钟：最后一跌也背驰</text>
+              </g>
+
+              <g data-p="4">
+                <circle class="dot" cx="430" cy="250" r="5.5"></circle>
+                <text class="lab-r" x="430" y="274" text-anchor="middle">1 分钟一买</text>
+                <path class="price-jade" d="M430 250 L475 215 L520 185"></path>
+                <text class="lab-j" x="462" y="205">转折</text>
+              </g>
+            </svg>
+            <div class="figcap">图 17 · 四个级别，同一个点</div>
+          </div>
+          <div class="player-side">
+            <div class="player-count"><b data-pcount>0</b>/ 4</div>
+            <ol class="player-list">
+              <li data-pstep="1" data-msg="先在日线上找：哪一段下跌，力度明显比上一段弱？框住它，这就是要放大看的地方。"><span class="pn">01</span><span>日线找背驰段</span></li>
+              <li data-pstep="2" data-msg="切到 30 分钟：这段下跌内部，是不是有中枢、有离开段、有自己的背驰？"><span class="pn">02</span><span>30 分钟确认结构</span></li>
+              <li data-pstep="3" data-msg="再切到 5 分钟：最后一跌是不是也力度衰竭？越小级别，越接近精确点位。"><span class="pn">03</span><span>5 分钟找最后一跌</span></li>
+              <li data-pstep="4" data-msg="最小级别的背驰点，就是精确的一买。到这里就停，不要再往更小级别钻。"><span class="pn">04</span><span>1 分钟定买点</span></li>
+            </ol>
+            <p class="player-msg" data-pmsg></p>
+            <div class="player-actions">
+              <button class="btn primary" type="button" data-pnext>下一步</button>
+              <button class="btn" type="button" data-preset>重来</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">随堂一题</div>
+          <h4>区间套应该套到什么级别为止？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">越小越好，1 分钟最准</button>
+            <button type="button" data-ans="1">自己的操作级别</button>
+            <button type="button" data-ans="0">月线，越大越稳</button>
+          </div>
+          <p class="ans">套到自己的操作级别为止。做日线就套到 30 分钟或 5 分钟，再细就是噪音，不是精度。</p>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：选一段日线背驰，只往下切一级，看看内部结构对不对得上。</span>
+          <button class="done-btn" type="button" data-done-btn="l9">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ L10 ============ -->
+    <section class="sec" id="l10" data-lesson="10">
+      <span class="sec-ghost" aria-hidden="true">10</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 10 课 / 三类买卖点</div>
+          <h2 class="sec-title">买点，长在结构完成的地方</h2>
+        </div>
+        <p class="sec-lede">一买抄底、二买确认、三买主升。卖点完全对称。先认脸，再谈仓位。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="tabs reveal" data-tabs>
+          <div class="tab-btns">
+            <button class="tab-btn is-on" type="button" data-tab="b1">一买 · 抄底</button>
+            <button class="tab-btn" type="button" data-tab="b2">二买 · 确认</button>
+            <button class="tab-btn" type="button" data-tab="b3">三买 · 主升</button>
+            <button class="tab-btn" type="button" data-tab="s1">卖点 · 对称</button>
+          </div>
+
+          <div class="tab-panel is-on" data-panel="b1">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="一买">
+                <line class="axis" x1="40" y1="230" x2="490" y2="230"></line>
+                <path class="price" d="M45 40 L100 120 L140 90 L200 165 L240 130 L300 205 L340 175 L385 235 L440 160 L480 120"></path>
+                <circle class="dot" cx="385" cy="235" r="6"></circle>
+                <text class="lab-r" x="385" y="255" text-anchor="middle">一买</text>
+                <text class="lab-s" x="300" y="250" text-anchor="middle">下跌趋势末端 + 底背驰</text>
+                <path class="dash" d="M240 130 L300 205"></path>
+                <text class="lab-r" x="180" y="60">最后一跌力度衰竭</text>
+              </svg>
+              <div class="figcap">图 18 · 一买：下跌走完，背驰转折</div>
+            </div>
+            <div class="grid2" style="margin-top:12px;">
+              <div class="card"><h4>确认条件</h4><p>前面至少一个下跌中枢；最后一跌创新低，但 MACD 面积/高度弱于前一段。</p></div>
+              <div class="card"><h4>风险</h4><p>最容易抄在半山腰。背驰可以背了又背，必须等次级别转折确认。</p></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="b2">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="二买">
+                <line class="axis" x1="40" y1="230" x2="490" y2="230"></line>
+                <path class="price" d="M45 40 L100 120 L140 90 L200 165 L240 130 L300 210 L350 145 L400 180 L460 95"></path>
+                <circle class="dot" cx="300" cy="210" r="6"></circle>
+                <circle class="dot" cx="400" cy="180" r="6"></circle>
+                <text class="lab-r" x="300" y="230" text-anchor="middle">一买</text>
+                <text class="lab-r" x="400" y="202" text-anchor="middle">二买</text>
+                <path class="dash" d="M300 216 L400 186"></path>
+                <text class="lab-s" x="350" y="160" text-anchor="middle">回调不破一买低点</text>
+              </svg>
+              <div class="figcap">图 19 · 二买：一买后的第一次回调</div>
+            </div>
+            <div class="grid2" style="margin-top:12px;">
+              <div class="card"><h4>确认条件</h4><p>一买之后有一次像样的反弹，再回调；回调低点<strong>不破一买低点</strong>。</p></div>
+              <div class="card"><h4>意义</h4><p>二买出现，一买才算被确认。它比一买安全，但利润空间会小一点。</p></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="b3">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="三买">
+                <line class="axis" x1="40" y1="230" x2="490" y2="230"></line>
+                <rect class="zone" x="155" y="115" width="115" height="55"></rect>
+                <path class="price" d="M50 190 L100 155 L140 180 L175 130 L215 165 L250 120 L285 150 L330 80 L375 105 L415 70 L465 40"></path>
+                <circle class="dot" cx="375" cy="105" r="6"></circle>
+                <text class="lab-r" x="375" y="127" text-anchor="middle">三买</text>
+                <text class="lab-s" x="212" y="145" text-anchor="middle">中枢</text>
+                <line class="zone-line" x1="155" y1="115" x2="490" y2="115"></line>
+                <text class="lab-r" x="455" y="111">ZG</text>
+                <text class="lab-s" x="300" y="250" text-anchor="middle">突破中枢后回抽，不跌回中枢</text>
+              </svg>
+              <div class="figcap">图 20 · 三买：趋势确认后的回抽</div>
+            </div>
+            <div class="grid2" style="margin-top:12px;">
+              <div class="card"><h4>确认条件</h4><p>价格向上离开中枢，回抽的低点<strong>高于 ZG</strong>，不再回到中枢里。</p></div>
+              <div class="card"><h4>意义</h4><p>三买排除盘整，确认趋势。新手最该等它，利润空间也最大。</p></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="s1">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="三类卖点">
+                <line class="axis" x1="40" y1="230" x2="490" y2="230"></line>
+                <path class="price" d="M45 200 L100 110 L150 150 L210 70 L250 105 L305 35 L350 95 L395 60 L450 140"></path>
+                <circle class="dot" cx="305" cy="35" r="6"></circle>
+                <circle class="dot" cx="350" cy="95" r="6"></circle>
+                <circle class="dot" cx="395" cy="60" r="6"></circle>
+                <text class="lab-r" x="305" y="24" text-anchor="middle">一卖</text>
+                <text class="lab-r" x="360" y="112" text-anchor="middle">二卖</text>
+                <text class="lab-r" x="395" y="48" text-anchor="middle">三卖</text>
+                <text class="lab-s" x="260" y="250" text-anchor="middle">把“买”换成“卖”，“低点”换成“高点”</text>
+              </svg>
+              <div class="figcap">图 21 · 卖点与买点完全对称</div>
+            </div>
+            <div class="grid3" style="margin-top:12px;">
+              <div class="card"><h4>一卖</h4><p>上涨末端顶背驰，最容易卖早。</p></div>
+              <div class="card"><h4>二卖</h4><p>一卖后反抽不过前高，确认转弱。</p></div>
+              <div class="card"><h4>三卖</h4><p>跌破中枢后反抽不进中枢，趋势结束。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="table-wrap"><table class="tbl">
+            <thead><tr><th>买卖点</th><th>长在哪里</th><th>确认条件</th><th>新手怎么用</th></tr></thead>
+            <tbody>
+              <tr><td class="em">一买</td><td>下跌趋势末端</td><td>下跌走完 + 底背驰</td><td>先看，不急着买；最多试仓 1 成</td></tr>
+              <tr><td class="em">二买</td><td>一买后的第一次回调</td><td>回调不破一买低点</td><td>一买被确认，可加到 3 成</td></tr>
+              <tr><td class="em">三买</td><td>中枢突破后的回抽</td><td>回抽不跌回中枢</td><td>重点等它，趋势确认后加到 6 成</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">随堂一题</div>
+          <h4>新手最应该重点等哪个买点？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">一买</button>
+            <button type="button" data-ans="0">二买</button>
+            <button type="button" data-ans="1">三买</button>
+          </div>
+          <p class="ans">三买。一买容易抄早，二买容易赚不到钱；三买确认趋势，利润空间最大，也最适合新手。</p>
+        </div>
+
+        <div class="done-row reveal">
+          <span>练一下：在自选股里找出最近一个“回抽不进中枢”的位置。</span>
+          <button class="done-btn" type="button" data-done-btn="l10">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ L11 ============ -->
+    <section class="sec" id="l11" data-lesson="11">
+      <span class="sec-ghost" aria-hidden="true">11</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 11 课 / 结合律与多义性</div>
+          <h2 class="sec-title">怎么划分都行，买卖点不变</h2>
+        </div>
+        <p class="sec-lede">同一段走势，可以这样分，也可以那样分。只要满足结合律，划分可以变，但买卖点的位置不会变。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="grid2 reveal">
+          <div class="card">
+            <span class="tag">结合律</span>
+            <h3>(a + b) + c = a + (b + c)</h3>
+            <p>走势的组合满足结合律。先看哪两段、后看哪两段，只是观察顺序不同，不改变走势本身。</p>
+            <p>所以同一张图，有人画成“一个中枢”，有人画成“两个中枢”。只要都合理，就不必争谁对。</p>
+            <span class="oneline">一句话：划分是工具，不是真理。</span>
+          </div>
+          <div class="card">
+            <span class="tag">多义性</span>
+            <h3>选一种对你操作有利的划分</h3>
+            <p>多义性不是“随便画”。每种划分都要满足定义，只是侧重点不同。</p>
+            <p>做趋势的人，倾向把走势分成两个中枢；做震荡的人，倾向看成一个更大的中枢。选哪种，取决于你的操作级别和目的。</p>
+            <span class="oneline">一句话：划分可变，买卖点不变；不测而测。</span>
+          </div>
+        </div>
+
+        <div class="tabs reveal" data-tabs>
+          <div class="tab-btns">
+            <button class="tab-btn is-on" type="button" data-tab="divA">划分 A · 两个中枢</button>
+            <button class="tab-btn" type="button" data-tab="divB">划分 B · 一个大中枢</button>
+          </div>
+
+          <div class="tab-panel is-on" data-panel="divA">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="划分A两个中枢">
+                <line class="axis" x1="40" y1="230" x2="490" y2="230"></line>
+                <rect class="zone" x="105" y="150" width="95" height="45"></rect>
+                <rect class="zone" x="245" y="90" width="95" height="45"></rect>
+                <path class="price" d="M50 205 L105 180 L140 160 L175 190 L210 140 L245 120 L280 100 L315 125 L350 80 L385 95 L400 85 L440 55 L475 40"></path>
+                <text class="lab-s" x="152" y="177" text-anchor="middle">中枢 1</text>
+                <text class="lab-s" x="292" y="117" text-anchor="middle">中枢 2</text>
+                <circle class="dot" cx="400" cy="85" r="5"></circle>
+                <text class="lab-r" x="400" y="74" text-anchor="middle">三买</text>
+              </svg>
+              <div class="figcap">图 22 · 划分 A：两个同向中枢，是趋势</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="divB">
+            <div class="fig">
+              <svg viewBox="0 0 520 260" role="img" aria-label="划分B一个大中枢">
+                <line class="axis" x1="40" y1="230" x2="490" y2="230"></line>
+                <rect class="zone-j" x="105" y="90" width="235" height="105"></rect>
+                <path class="price" d="M50 205 L105 180 L140 160 L175 190 L210 140 L245 120 L280 100 L315 125 L350 80 L385 95 L400 85 L440 55 L475 40"></path>
+                <text class="lab-j" x="222" y="147" text-anchor="middle">一个更大级别中枢</text>
+                <circle class="dot" cx="400" cy="85" r="5"></circle>
+                <text class="lab-r" x="400" y="74" text-anchor="middle">三买</text>
+              </svg>
+              <div class="figcap">图 23 · 划分 B：合并成一个更大中枢，级别变大</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote reveal">两种划分都对，三买的位置也一样。
+          <small>变的只是你怎么讲故事，不变的是价格离开中枢后回抽不进的那一下。你要抓的是那个动作，不是那个名词。</small>
+        </div>
+
+        <div class="q reveal">
+          <div class="qnum">随堂一题</div>
+          <h4>同一段走势有两种合理划分，应该怎么办？</h4>
+          <div class="opts">
+            <button type="button" data-ans="0">非要争出唯一正确的一种</button>
+            <button type="button" data-ans="1">选一种有利于自己操作的，盯住买卖点</button>
+            <button type="button" data-ans="0">两种都放弃，不做了</button>
+          </div>
+          <p class="ans">划分是工具。两种都合理时，选一种符合你操作级别的，盯住买卖点，不要陷进“千人千缠”的口水里。</p>
+        </div>
+
+        <div class="done-row reveal">
+          <span>记住：你抓的是结构完成的那一下，不是某个名词。</span>
+          <button class="done-btn" type="button" data-done-btn="l11">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+    <!-- ============ L12 ============ -->
+    <section class="sec" id="l12" data-lesson="12">
+      <span class="sec-ghost" aria-hidden="true">12</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">第 12 课 / 实战流程</div>
+          <h2 class="sec-title">把前面 11 课，串成一条流水线</h2>
+        </div>
+        <p class="sec-lede">真正看盘时，不要东看一眼西看一眼。按顺序走完这 10 步，再决定做不做、做多少。</p>
+      </div>
+
+      <div class="sec-body">
+        <div class="reveal" data-flow>
+          <div class="flow-top">
+            <span>点每一步，把它变成你的检查清单</span>
+            <span><b data-flow-count>0 / 10</b></span>
+          </div>
+          <div class="flow-bar"><i data-flow-fill></i></div>
+          <div class="flow">
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">01</span><span><h4>选股：基本面 + 题材</h4><p>先排除烂公司。缠论解决“什么时候买”，不解决“买什么”。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">02</span><span><h4>定操作级别</h4><p>30 分钟还是日线？先定死，后面所有判断都用这个级别。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">03</span><span><h4>处理包含，画分型</h4><p>把被包住的 K 线合并，再标出顶分型和底分型。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">04</span><span><h4>连笔</h4><p>顶底交替，至少 5 根 K 线。画到最后一笔，不要跳。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">05</span><span><h4>连线段</h4><p>至少三笔、有重叠。线段方向，就是这一段趋势的方向。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">06</span><span><h4>画中枢，标 ZG / ZD</h4><p>三段重叠区。ZG 取高点里最低的，ZD 取低点里最高的。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">07</span><span><h4>判走势类型</h4><p>一个中枢是盘整，两个同向不重叠中枢是趋势。别把盘整当趋势。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">08</span><span><h4>找背驰</h4><p>比较进入段和离开段，看 MACD 面积、高度、黄白线。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">09</span><span><h4>区间套定点</h4><p>切到次级别，逐级放大，找到最后一跌的精确背驰点。</p></span><span class="chk">✓</span></div>
+            <div class="flow-item" role="button" tabindex="0"><span class="fn">10</span><span><h4>买卖点 + 仓位 + 止损</h4><p>一买试仓、二买加、三买重；跌破关键低点就走，不找理由。</p></span><span class="chk">✓</span></div>
+          </div>
+          <p class="flow-msg" data-flow-msg></p>
+        </div>
+
+        <div class="grid2 reveal">
+          <div class="card">
+            <span class="tag">仓位</span>
+            <h3>按买点分级，不按感觉</h3>
+            <p><strong>一买：</strong>最多 1 成试仓。抄底是试错，不是信仰。</p>
+            <p><strong>二买：</strong>确认后加到 3 成。错了还有退路。</p>
+            <p><strong>三买：</strong>趋势确认，可到 6 成。但跌回中枢，立刻减。</p>
+            <span class="oneline">一句话：买点越确定，仓位越重。</span>
+          </div>
+          <div class="card">
+            <span class="tag">止损</span>
+            <h3>结构破了，就走</h3>
+            <p>一买止损：跌破一买低点。<br>二买止损：跌破二买回调低点。<br>三买止损：跌回中枢内（跌回 ZG 以下）。</p>
+            <p>止损不是认输，是让结构替你决策。不要用“再等等”替代规则。</p>
+            <span class="oneline">一句话：买点对应止损点，进场前就写好。</span>
+          </div>
+        </div>
+
+        <div class="quote reveal">实战里最贵的，不是看不懂，是看懂了却不按顺序做。
+          <small>先选股，再定级别，再画结构，最后才看买卖点。顺序反了，越努力越亏。</small>
+        </div>
+
+        <div class="done-row reveal">
+          <span>这一课没有新知识，只有顺序。把顺序练成肌肉记忆。</span>
+          <button class="done-btn" type="button" data-done-btn="l12">标记本课学完</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="sec" id="faq">
+      <span class="sec-ghost" aria-hidden="true">13</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">附录 / 常见坑</div>
+          <h2 class="sec-title">八个坑，少踩一个是一个</h2>
+        </div>
+        <p class="sec-lede">这些不是理论问题，是每个人学缠论都会遇到的实际问题。点开看答案。</p>
+      </div>
+
+      <div class="reveal">
+        <details class="faq"><summary>为什么同一张图，每个人画的都不一样？</summary><p>因为包含处理、笔的起点、线段划分都可能不同，这就是“千人千缠”。解决办法不是争对错，而是固定一套规则：先处理包含，再画笔，笔不够 5 根不画；线段至少三笔。规则固定了，差异会小很多。</p></details>
+        <details class="faq"><summary>背驰了为什么还能继续跌？</summary><p>背驰只说明“这一段力度衰竭”，不保证立刻反转。它可以背了又背，也可以在小级别反复延伸。所以背驰之后要等次级别结构完成、等买卖点确认，而不是背驰一出现就满仓。</p></details>
+        <details class="faq"><summary>一买能不能重仓？</summary><p>不能。一买是下跌末端的试错点，最容易抄在半山腰。合理做法是 1 成试仓，等二买确认再加。重仓一买，是把“可能”当成了“一定”。</p></details>
+        <details class="faq"><summary>中枢是不是就是箱体震荡？</summary><p>很像，但不完全一样。箱体是画线工具，中枢是“至少三段次级别走势的重叠区”，有明确的级别和 ZG/ZD 定义。把中枢当箱体，容易忽略级别，也容易把扩张当成趋势。</p></details>
+        <details class="faq"><summary>能不能用 5 分钟买、日线卖？</summary><p>不建议。级别要一致：用什么级别进场，就用什么级别离场。5 分钟买、日线卖，等于用两套规则打架，最后一定有一边让你难受。</p></details>
+        <details class="faq"><summary>学缠论要不要预测明天涨跌？</summary><p>不需要。缠论的核心是“不测而测”：不猜点位，只等结构完成，然后应对。预测对了是运气，应对对了才是系统。</p></details>
+        <details class="faq"><summary>只看书不画图，能学会吗？</summary><p>很难。缠论是手上功夫，不是背书。每学一课，就找一只股票，把分型、笔、线段、中枢真画一遍。画错没关系，画错才知道规则卡在哪。</p></details>
+        <details class="faq"><summary>MACD 是不是必须看？</summary><p>不是必须，但很好用。它是辅助判断力度最直观的工具：面积、柱子高度、黄白线。没有 MACD，也可以用走势段本身的长度和斜率比较，只是没那么直观。</p></details>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="sec" id="quiz">
+      <span class="sec-ghost" aria-hidden="true">14</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">总测验 / 6 题</div>
+          <h2 class="sec-title">看看你记住了多少</h2>
+        </div>
+        <p class="sec-lede">不用死记，先选一个。选错也没关系，答案会告诉你为什么。</p>
+      </div>
+
+      <div class="reveal" data-quiz data-answered="0" data-score="0">
+        <div class="quiz-bar">
+          <span>每答一题，分数自动累计。</span>
+          <span data-score>答对 0 / 6</span>
+        </div>
+        <div class="q-grid">
+          <article class="q">
+            <div class="qnum">Q1</div>
+            <h4>顶分型的中间那根 K 线，应该是什么样？</h4>
+            <div class="opts">
+              <button type="button" data-ans="1">最高</button>
+              <button type="button" data-ans="0">最低</button>
+              <button type="button" data-ans="0">和两边一样高</button>
+            </div>
+            <p class="ans">顶分型中间最高，左右两根都比它低。中间最低的是底分型。</p>
+          </article>
+
+          <article class="q">
+            <div class="qnum">Q2</div>
+            <h4>一笔最少要几根 K 线？</h4>
+            <div class="opts">
+              <button type="button" data-ans="0">3 根</button>
+              <button type="button" data-ans="1">5 根</button>
+              <button type="button" data-ans="0">7 根</button>
+            </div>
+            <p class="ans">5 根。顶底分型之间至少夹一根独立 K 线，顶和底才都能成立。</p>
+          </article>
+
+          <article class="q">
+            <div class="qnum">Q3</div>
+            <h4>中枢上沿 ZG 怎么取？</h4>
+            <div class="opts">
+              <button type="button" data-ans="0">三段高点里最高的</button>
+              <button type="button" data-ans="1">三段高点里最低的</button>
+              <button type="button" data-ans="0">三段低点里最高的</button>
+            </div>
+            <p class="ans">ZG = 三段高点里最低的那个；ZD = 三段低点里最高的那个。取反了，中枢就画错了。</p>
+          </article>
+
+          <article class="q">
+            <div class="qnum">Q4</div>
+            <h4>几个中枢才算“上涨趋势”？</h4>
+            <div class="opts">
+              <button type="button" data-ans="0">1 个</button>
+              <button type="button" data-ans="1">2 个同向、不重叠</button>
+              <button type="button" data-ans="0">3 个以上，越多越算</button>
+            </div>
+            <p class="ans">至少两个同级别、同方向、不重叠的中枢，才是趋势。只有一个中枢是盘整；两个中枢重叠是扩张。</p>
+          </article>
+
+          <article class="q">
+            <div class="qnum">Q5</div>
+            <h4>背驰比较的是哪两段？</h4>
+            <div class="opts">
+              <button type="button" data-ans="1">进入段 A 和离开段 C</button>
+              <button type="button" data-ans="0">中枢内部的两段</button>
+              <button type="button" data-ans="0">任意两根 K 线</button>
+            </div>
+            <p class="ans">比较 A 进入段和 C 离开段。C 段的 MACD 面积、柱子高度、黄白线明显弱于 A 段，就是背驰。</p>
+          </article>
+
+          <article class="q">
+            <div class="qnum">Q6</div>
+            <h4>三买长在什么地方？</h4>
+            <div class="opts">
+              <button type="button" data-ans="0">下跌趋势的最低点</button>
+              <button type="button" data-ans="0">中枢内部任意位置</button>
+              <button type="button" data-ans="1">突破中枢后回抽不进中枢</button>
+            </div>
+            <p class="ans">三买是价格向上离开中枢后，回抽的低点不跌回中枢（高于 ZG）。它确认趋势，是新手最该等的买点。</p>
+          </article>
+        </div>
+        <p class="quiz-summary" data-summary></p>
+      </div>
+    </section>
+
+    <!-- ============ BUILDER ============ -->
+    <section class="sec" id="builder">
+      <span class="sec-ghost" aria-hidden="true">15</span>
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-num">画线闯关 / 7 步</div>
+          <h2 class="sec-title">自己画一遍，才算真的会</h2>
+        </div>
+        <p class="sec-lede">点“下一步”，看同一张图怎样从分型长到三买。这个顺序，就是你实盘的分析顺序。</p>
+      </div>
+
+      <div class="player reveal" data-player data-max="7" data-start="点“下一步”，从最低点开始。">
+        <div class="player-stage">
+          <svg viewBox="0 0 600 380" role="img" aria-label="画线闯关：从分型到三买">
+            <line class="axis" x1="20" y1="330" x2="580" y2="330"></line>
+            <path class="price price-faint" d="M30 140 L70 250 L120 120 L180 230 L240 110 L300 220 L340 120 L400 70 L430 105 L480 60 L540 40"></path>
+
+            <g data-p="1">
+              <circle class="dot" cx="70" cy="250" r="6"></circle>
+              <text class="lab-r" x="70" y="275" text-anchor="middle">底分型</text>
+            </g>
+            <g data-p="2">
+              <circle class="dot" cx="120" cy="120" r="6"></circle>
+              <text class="lab-r" x="120" y="105" text-anchor="middle">顶分型</text>
+            </g>
+            <g data-p="3">
+              <line x1="70" y1="250" x2="120" y2="120" stroke="var(--red)" stroke-width="2.4"></line>
+              <text class="lab-r" x="60" y="185">笔 1</text>
+            </g>
+            <g data-p="4">
+              <path class="price-jade" d="M120 120 L180 230 L240 110"></path>
+              <path class="bracket" d="M118 300 V312 H242 V300"></path>
+              <text class="lab-j" x="180" y="327" text-anchor="middle">三笔 = 线段</text>
+            </g>
+            <g data-p="5">
+              <rect class="zone" x="240" y="130" width="150" height="90"></rect>
+              <line class="zone-line" x1="240" y1="130" x2="480" y2="130"></line>
+              <line class="zone-line" x1="240" y1="220" x2="480" y2="220"></line>
+              <text class="lab-s" x="315" y="180" text-anchor="middle">中枢</text>
+              <text class="lab-r" x="398" y="126">ZG</text>
+              <text class="lab-r" x="398" y="236">ZD</text>
+            </g>
+            <g data-p="6">
+              <path class="price-red" d="M340 120 L400 70"></path>
+              <text class="lab-r" x="380" y="60">离开段</text>
+            </g>
+            <g data-p="7">
+              <circle class="dot" cx="430" cy="105" r="6"></circle>
+              <text class="lab-r" x="455" y="100">三买</text>
+              <path class="dash" d="M430 130 L430 110"></path>
+            </g>
+          </svg>
+          <div class="figcap">同一张图，从底分型一路画到三买</div>
+        </div>
+        <div class="player-side">
+          <div class="player-count"><b data-pcount>0</b>/ 7</div>
+          <ol class="player-list">
+            <li data-pstep="1" data-msg="先找最低的那根 K 线，它和左右两根组成底分型。"><span class="pn">01</span><span>找底分型</span></li>
+            <li data-pstep="2" data-msg="再找最高的那根，左右两根都更低，顶分型成立。"><span class="pn">02</span><span>找顶分型</span></li>
+            <li data-pstep="3" data-msg="把底和顶连起来。数一数，中间够不够 5 根 K 线。"><span class="pn">03</span><span>连成第一笔</span></li>
+            <li data-pstep="4" data-msg="继续连出第二笔、第三笔。三笔有重叠，就升级成一条线段。"><span class="pn">04</span><span>三笔成线段</span></li>
+            <li data-pstep="5" data-msg="线段来回重叠的地方，框出中枢，标上 ZG 和 ZD。"><span class="pn">05</span><span>画出中枢</span></li>
+            <li data-pstep="6" data-msg="价格向上离开中枢。注意：离开的那一段，要能看出比进入段更强。"><span class="pn">06</span><span>找离开段</span></li>
+            <li data-pstep="7" data-msg="回抽的低点没有跌回中枢，落在 ZG 上方，这就是三买。到这里，一张完整的分析图就画完了。"><span class="pn">07</span><span>等三买</span></li>
+          </ol>
+          <p class="player-msg" data-pmsg></p>
+          <div class="player-actions">
+            <button class="btn primary" type="button" data-pnext>下一步</button>
+            <button class="btn" type="button" data-preset>重来</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote reveal" style="margin-top:16px;">画完这张图，你已经掌握了缠论 80% 的骨架。
+        <small>剩下的 20%，是在不同股票、不同级别上反复画，直到不用想就能画对。慢就是快。</small>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="version">v1.3 · 2026-12-10</div>
+        <h2>缠论完整课</h2>
+        <p>12 节课，把走势拆成结构，再从结构里找买卖点。<br>本页仅作学习整理，不构成任何投资建议。市场有风险，决策需独立。</p>
+      </div>
+      <div>
+        <p><strong style="color:rgba(243,238,228,.88);font-weight:500;">版本记录</strong><br>
+        v1.3 · 2026-12-10 · 视觉升级：新增刊头与走势装饰线、章节巨幅编号、卡片与图版角标、侧边栏当前课徽标与页脚水印，整体更像一本精装讲义。<br>
+        v1.2 · 2026-12-10 · K 线统一改为红色显示，正文、图表标注与交互控件字号整体加大。<br>
+        v1.1 · 2026-12-10 · 视觉优化：移除纹理遮罩，提升字号与文字对比度，重做标题、卡片与交互控件细节。<br>
+        v1.0 · 2026-12-10 · 初版。整合 12 节互动课、常见坑、总测验与画线闯关；参考《一小时漫画缠论实战法》（管鹏）、缠中说禅“教你炒股票”系列，以及 <a href="https://share.traecontent.cn/artifact/GYQJAI8MBOKY8R" target="_blank" rel="noopener">此前的图文讲义</a>。</p>
+        <p style="margin-top:14px;"><strong style="color:rgba(243,238,228,.88);font-weight:500;">怎么学</strong><br>
+        一天两课，每课把图点到能复述，再在自选股上画一遍。全部学完，回到“画线闯关”从头画一次。</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>CHAN THEORY · COMPLETE COURSE</span>
+      <span>先画结构，再谈买卖</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(sel, ctx){ return (ctx || document).querySelector(sel); };
+  var $$ = function(sel, ctx){ return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ---------- reading progress ---------- */
+  var readbar = document.getElementById('readbar');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    readbar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile drawer ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var scrim = document.getElementById('scrim');
+  function closeDrawer(){ document.body.classList.remove('drawer-open'); }
+  if (menuBtn) menuBtn.addEventListener('click', function(){ document.body.classList.toggle('drawer-open'); });
+  if (scrim) scrim.addEventListener('click', closeDrawer);
+  $$('.chapters a').forEach(function(a){ a.addEventListener('click', closeDrawer); });
+
+  /* ---------- reveal ---------- */
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.1, rootMargin:'0px 0px -30px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- active chapter ---------- */
+  var chapterLinks = $$('.chapters a');
+  var sections = [];
+  chapterLinks.forEach(function(a){
+    var id = a.getAttribute('href');
+    var sec = document.querySelector(id);
+    if (sec && sections.indexOf(sec) === -1) sections.push(sec);
+  });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          var id = '#' + e.target.id;
+          chapterLinks.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === id); });
+        }
+      });
+    }, {rootMargin:'-25% 0px -65% 0px', threshold:0});
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* ---------- lesson done tracking ---------- */
+  var KEY = 'chan-course-done-v1';
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ done = {}; }
+  function saveDone(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
+  function renderDone(){
+    var btns = $$('[data-done-btn]');
+    var n = 0;
+    btns.forEach(function(btn){
+      var id = btn.getAttribute('data-done-btn');
+      var on = !!done[id];
+      btn.classList.toggle('is-done', on);
+      btn.textContent = on ? '已学完 ✓' : '标记本课学完';
+      if (on) n++;
+      var link = $('.chapters a[href="#' + id + '"]');
+      if (link) link.classList.toggle('done', on);
+    });
+    var text = document.getElementById('doneText');
+    if (text) text.textContent = n + ' / ' + btns.length;
+    var fill = document.getElementById('doneFill');
+    if (fill) fill.style.width = (btns.length ? (n / btns.length * 100) : 0) + '%';
+  }
+  $$('[data-done-btn]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-done-btn');
+      done[id] = !done[id];
+      saveDone();
+      renderDone();
+    });
+  });
+  renderDone();
+
+  /* ---------- step players ---------- */
+  $$('[data-player]').forEach(function(player){
+    var max = Number(player.getAttribute('data-max')) || 1;
+    var startMsg = player.getAttribute('data-start') || '点“下一步”，一层一层看。';
+    var groups = $$('[data-p]', player);
+    var items = $$('[data-pstep]', player);
+    var countEl = $('[data-pcount]', player);
+    var msgEl = $('[data-pmsg]', player);
+    var nextBtn = $('[data-pnext]', player);
+    var resetBtn = $('[data-preset]', player);
+    var step = 0;
+
+    function render(){
+      groups.forEach(function(g){
+        var show = Number(g.getAttribute('data-p')) <= step;
+        g.style.display = show ? (g.tagName.toLowerCase() === 'g' || g.tagName.toLowerCase() === 'svg' ? 'inline' : 'block') : 'none';
+      });
+      items.forEach(function(li){
+        li.classList.toggle('is-on', Number(li.getAttribute('data-pstep')) <= step);
+      });
+      if (countEl) countEl.textContent = step;
+      if (msgEl) {
+        var cur = null;
+        items.forEach(function(li){ if (Number(li.getAttribute('data-pstep')) === step) cur = li; });
+        msgEl.textContent = step === 0 ? startMsg : (cur ? (cur.getAttribute('data-msg') || '') : '');
+      }
+      if (nextBtn) {
+        var last = step >= max;
+        nextBtn.textContent = last ? '完成 ✓' : '下一步';
+        nextBtn.disabled = last;
+        nextBtn.style.opacity = last ? '.45' : '1';
+      }
+      if (resetBtn) resetBtn.disabled = step === 0;
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', function(){ if (step < max) { step++; render(); } });
+    if (resetBtn) resetBtn.addEventListener('click', function(){ step = 0; render(); });
+    render();
+  });
+
+  /* ---------- tabs ---------- */
+  $$('[data-tabs]').forEach(function(tabs){
+    var btns = $$('[data-tab]', tabs);
+    var panels = $$('[data-panel]', tabs);
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-tab');
+        btns.forEach(function(b){ b.classList.toggle('is-on', b === btn); });
+        panels.forEach(function(p){ p.classList.toggle('is-on', p.getAttribute('data-panel') === id); });
+      });
+    });
+  });
+
+  /* ---------- focus highlight ---------- */
+  $$('[data-focus-group]').forEach(function(grp){
+    var key = grp.getAttribute('data-focus-group');
+    var svg = document.querySelector('[data-focus-svg="' + key + '"]');
+    if (!svg) return;
+    var btns = $$('button[data-focus-item]', grp);
+    var marks = $$('[data-focus-item]', svg);
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.getAttribute('data-focus-item');
+        var wasOn = btn.classList.contains('is-on');
+        btns.forEach(function(b){ b.classList.remove('is-on'); });
+        marks.forEach(function(m){ m.classList.remove('is-focus'); });
+        if (wasOn) { svg.classList.remove('focus-mode'); return; }
+        btn.classList.add('is-on');
+        svg.classList.add('focus-mode');
+        marks.forEach(function(m){ if (m.getAttribute('data-focus-item') === item) m.classList.add('is-focus'); });
+      });
+    });
+  });
+
+  /* ---------- quiz ---------- */
+  $$('.q').forEach(function(q){
+    var ans = $('.ans', q);
+    var buttons = $$('.opts button', q);
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (q.getAttribute('data-done')) return;
+        q.setAttribute('data-done', '1');
+        var ok = btn.getAttribute('data-ans') === '1';
+        btn.classList.add(ok ? 'ok' : 'no');
+        if (!ok) {
+          buttons.forEach(function(b){ if (b.getAttribute('data-ans') === '1') b.classList.add('ok'); });
+        }
+        if (ans) ans.classList.add('show');
+
+        var quiz = q.closest ? q.closest('[data-quiz]') : null;
+        if (!quiz) return;
+        var answered = Number(quiz.getAttribute('data-answered') || 0) + 1;
+        var score = Number(quiz.getAttribute('data-score') || 0) + (ok ? 1 : 0);
+        quiz.setAttribute('data-answered', answered);
+        quiz.setAttribute('data-score', score);
+        var total = $$('.q', quiz).length;
+        var scoreEl = $('[data-score]', quiz);
+        if (scoreEl) scoreEl.textContent = '答对 ' + score + ' / ' + total;
+        if (answered === total) {
+          var sum = $('[data-summary]', quiz);
+          if (sum) {
+            sum.classList.add('show');
+            sum.textContent = '本轮结束：答对 ' + score + ' / ' + total + '。' +
+              (score >= total - 1 ? '结构已经很清楚了。去画线闯关，把图完整画一遍。' : '把错的那一课再点一遍，比背十遍有用。');
+          }
+        }
+      });
+    });
+  });
+
+  /* ---------- practice flow ---------- */
+  $$('[data-flow]').forEach(function(flow){
+    var items = $$('.flow-item', flow);
+    var countEl = $('[data-flow-count]', flow);
+    var fillEl = $('[data-flow-fill]', flow);
+    var msgEl = $('[data-flow-msg]', flow);
+    function update(){
+      var n = 0;
+      items.forEach(function(it){ if (it.classList.contains('is-done')) n++; });
+      if (countEl) countEl.textContent = n + ' / ' + items.length;
+      if (fillEl) fillEl.style.width = (n / items.length * 100) + '%';
+      if (msgEl) {
+        if (n === items.length) msgEl.textContent = '流程走完了。现在把它套到你自己的自选股上，从头画一遍。';
+        else if (n === 0) msgEl.textContent = '按顺序点每一步，把它变成你的检查清单。';
+        else msgEl.textContent = '继续：下一步是「' + (items[n].querySelector('h4') ? items[n].querySelector('h4').textContent : '') + '」。';
+      }
+    }
+    function toggle(it){ it.classList.toggle('is-done'); update(); }
+    items.forEach(function(it){
+      it.addEventListener('click', function(){ toggle(it); });
+      it.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(it); }
+      });
+    });
+    update();
+  });
+
+})();
+</script>
+</body>
+</html>
