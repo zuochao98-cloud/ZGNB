@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通达信缠论副图 · 配色说明 v1.2</title>
+<style>
+:root{
+  --bg:#0b0d10; --panel:#13161b; --panel2:#171b21; --line:#252c35;
+  --txt:#e8edf3; --dim:#93a1b0; --accent:#ffd60a;
+  --red:#ff3b30; --cyan:#22d3ee; --white:#ffffff; --green:#38e07b;
+  --magenta:#c026d3; --brown:#7a4a12; --lired:#ff5a5a; --liblue:#60a5fa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 22px 70px}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+h1{font-size:26px;margin:0 0 8px;letter-spacing:.3px}
+.meta{color:var(--dim);font-size:13px}
+.badge{display:inline-block;background:#2a2210;color:var(--accent);border:1px solid #5a4a10;
+  border-radius:5px;padding:1px 8px;font-size:12px;margin-right:10px;font-family:Consolas,monospace}
+h2{font-size:18px;margin:42px 0 14px;padding-left:11px;border-left:3px solid var(--accent)}
+h3{font-size:15px;margin:22px 0 8px;color:#cfd9e4}
+p{margin:8px 0;color:#c3cdd8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px 17px}
+.card .t{font-size:13px;color:var(--dim);margin-bottom:6px}
+.card .v{font-size:14px;line-height:1.9}
+.old{color:#7d8794;text-decoration:line-through}
+.new{color:var(--accent);font-weight:600}
+.swatch{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;
+  margin-right:7px;border:1px solid rgba(255,255,255,.18)}
+.preview{background:#0a0c10;border:1px solid var(--line);border-radius:10px;
+  padding:10px;margin-top:14px;overflow:hidden}
+.preview svg{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:12.5px;background:var(--panel2)}
+tbody tr:hover{background:#141920}
+code{font-family:Consolas,"SF Mono",monospace;background:#1c222a;color:#ffd479;
+  padding:1px 6px;border-radius:4px;font-size:13px}
+pre{background:#0f1318;border:1px solid var(--line);border-radius:8px;padding:14px 16px;
+  overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;color:#c8d6e5;font-size:13px;line-height:1.7}
+ol,ul{padding-left:22px;color:#c3cdd8}
+li{margin:5px 0}
+.note{background:#16202b;border-left:3px solid #2f6f9f;border-radius:0 7px 7px 0;
+  padding:12px 16px;margin:16px 0;font-size:13.5px;color:#b9c8d6}
+.warn{background:#251a10;border-left:3px solid #c07a1e;border-radius:0 7px 7px 0;
+  padding:12px 16px;margin:16px 0;font-size:13.5px;color:#e0cbae}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+  color:#6d7a88;font-size:12.5px}
+footer b{color:#9aaaaa}
+@media(max-width:640px){.wrap{padding:24px 14px 50px}h1{font-size:21px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>通达信缠论副图 · 配色说明</h1>
+  <div class="meta">
+    <span class="badge">v1.2 · 2026-12-11</span>
+    配套公式：<b>通达信缠论结构副图_v1.3.txt</b> · 适用黑底（深色）主题
+  </div>
+</header>
+
+<h2>一、本版改了什么</h2>
+<div class="cards">
+  <div class="card"><div class="t">中枢填充（最关键）</div>
+    <div class="v"><span class="swatch" style="background:#7a4a12"></span>
+    <span class="old">COLOR404040 近黑深灰</span> → <span class="new">COLORBROWN 暗棕</span><br>
+    黑底上原先几乎看不出中枢，现在能识别出区间带。</div></div>
+  <div class="card"><div class="t">中枢边框</div>
+    <div class="v">只有上下沿 → <span class="new">上下沿加粗 + 左右竖边</span><br>
+    变成闭合方框，边界不再模糊。</div></div>
+  <div class="card"><div class="t">底分型文字</div>
+    <div class="v"><span class="old">COLORCYAN</span> → <span class="new">COLORGREEN</span><br>
+    不再与青色阴线混在一起。</div></div>
+  <div class="card"><div class="t">顶背驰</div>
+    <div class="v"><span class="old">COLORMAGENTA</span> → <span class="new">COLORLIRED + ▲</span><br>
+    与紫色线段彻底分开。</div></div>
+  <div class="card"><div class="t">底背驰</div>
+    <div class="v"><span class="old">COLORYELLOW</span> → <span class="new">COLORLIBLUE + ▼</span><br>
+    与黄色中枢线彻底分开。</div></div>
+  <div class="card"><div class="t">结构原理修正（v1.3）</div>
+    <div class="v">去包含改为“合并运行窗口法”，合并可传递整段包含；
+    分型要求三根均为独立 K 线，解决“顶/底”标签过密。</div></div>
+</div>
+
+<h2>二、副图效果示意</h2>
+<p>下面按 v1.3 的实际配色还原：白色细线是笔，紫色粗线是线段，黄色闭合框 + 暗棕填充是中枢。</p>
+<div class="preview">
+<svg viewBox="0 0 1120 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="缠论结构副图示意">
+<rect x="0" y="0" width="1120" height="460" fill="#0a0c10"/>
+<line x1="54" y1="397.4" x2="1046" y2="397.4" stroke="#1e242c" stroke-width="1"/>
+<text x="1056" y="401.4" fill="#5d6b7a" font-size="11" font-family="Consolas,monospace">90</text>
+<line x1="54" y1="304.6" x2="1046" y2="304.6" stroke="#1e242c" stroke-width="1"/>
+<text x="1056" y="308.6" fill="#5d6b7a" font-size="11" font-family="Consolas,monospace">100</text>
+<line x1="54" y1="211.7" x2="1046" y2="211.7" stroke="#1e242c" stroke-width="1"/>
+<text x="1056" y="215.7" fill="#5d6b7a" font-size="11" font-family="Consolas,monospace">110</text>
+<line x1="54" y1="118.9" x2="1046" y2="118.9" stroke="#1e242c" stroke-width="1"/>
+<text x="1056" y="122.9" fill="#5d6b7a" font-size="11" font-family="Consolas,monospace">120</text>
+<line x1="54" y1="26.0" x2="1046" y2="26.0" stroke="#1e242c" stroke-width="1"/>
+<text x="1056" y="30.0" fill="#5d6b7a" font-size="11" font-family="Consolas,monospace">130</text>
+<rect x="323.0" y="248.9" width="235.4" height="92.9" fill="#7a4a12" opacity="0.55"/>
+<rect x="323.0" y="248.9" width="235.4" height="92.9" fill="none" stroke="#ffe100" stroke-width="2"/>
+<text x="329.0" y="241.9" fill="#ffe100" font-size="12">中枢 ZG=106</text>
+<text x="329.0" y="357.7" fill="#ffe100" font-size="12">ZD=96</text>
+<line x1="54.0" y1="295.1" x2="54.0" y2="310.1" stroke="#22d3ee" stroke-width="1"/>
+<rect x="48.9" y="303.5" width="10.3" height="2.3" fill="#22d3ee"/>
+<line x1="70.8" y1="266.9" x2="70.8" y2="313.4" stroke="#ff3b30" stroke-width="1"/>
+<rect x="65.7" y="270.9" width="10.3" height="33.2" fill="#ff3b30"/>
+<line x1="87.6" y1="228.4" x2="87.6" y2="269.5" stroke="#ff3b30" stroke-width="1"/>
+<rect x="82.5" y="234.3" width="10.3" height="31.2" fill="#ff3b30"/>
+<line x1="104.4" y1="214.1" x2="104.4" y2="230.9" stroke="#ff3b30" stroke-width="1"/>
+<rect x="99.3" y="214.9" width="10.3" height="13.7" fill="#ff3b30"/>
+<line x1="121.3" y1="151.8" x2="121.3" y2="215.8" stroke="#ff3b30" stroke-width="1"/>
+<rect x="116.1" y="158.3" width="10.3" height="48.0" fill="#ff3b30"/>
+<line x1="138.1" y1="143.5" x2="138.1" y2="167.8" stroke="#ff3b30" stroke-width="1"/>
+<rect x="132.9" y="146.3" width="10.3" height="21.0" fill="#ff3b30"/>
+<line x1="154.9" y1="142.0" x2="154.9" y2="168.9" stroke="#22d3ee" stroke-width="1"/>
+<rect x="149.8" y="151.1" width="10.3" height="16.0" fill="#22d3ee"/>
+<line x1="171.7" y1="148.9" x2="171.7" y2="183.7" stroke="#22d3ee" stroke-width="1"/>
+<rect x="166.6" y="160.8" width="10.3" height="21.5" fill="#22d3ee"/>
+<line x1="188.5" y1="172.8" x2="188.5" y2="204.2" stroke="#22d3ee" stroke-width="1"/>
+<rect x="183.4" y="179.3" width="10.3" height="23.1" fill="#22d3ee"/>
+<line x1="205.3" y1="186.2" x2="205.3" y2="222.2" stroke="#22d3ee" stroke-width="1"/>
+<rect x="200.2" y="193.2" width="10.3" height="17.9" fill="#22d3ee"/>
+<line x1="222.1" y1="215.4" x2="222.1" y2="253.7" stroke="#22d3ee" stroke-width="1"/>
+<rect x="217.0" y="216.2" width="10.3" height="34.4" fill="#22d3ee"/>
+<line x1="238.9" y1="247.7" x2="238.9" y2="267.3" stroke="#22d3ee" stroke-width="1"/>
+<rect x="233.8" y="252.4" width="10.3" height="8.1" fill="#22d3ee"/>
+<line x1="255.8" y1="234.9" x2="255.8" y2="254.1" stroke="#ff3b30" stroke-width="1"/>
+<rect x="250.6" y="240.7" width="10.3" height="13.4" fill="#ff3b30"/>
+<line x1="272.6" y1="218.7" x2="272.6" y2="242.3" stroke="#ff3b30" stroke-width="1"/>
+<rect x="267.5" y="227.0" width="10.3" height="14.2" fill="#ff3b30"/>
+<line x1="289.4" y1="223.5" x2="289.4" y2="240.5" stroke="#22d3ee" stroke-width="1"/>
+<rect x="284.3" y="224.6" width="10.3" height="9.3" fill="#22d3ee"/>
+<line x1="306.2" y1="205.0" x2="306.2" y2="240.2" stroke="#ff3b30" stroke-width="1"/>
+<rect x="301.1" y="218.7" width="10.3" height="18.3" fill="#ff3b30"/>
+<line x1="323.0" y1="200.7" x2="323.0" y2="225.2" stroke="#ff3b30" stroke-width="1"/>
+<rect x="317.9" y="203.1" width="10.3" height="20.4" fill="#ff3b30"/>
+<line x1="339.8" y1="200.6" x2="339.8" y2="218.4" stroke="#22d3ee" stroke-width="1"/>
+<rect x="334.7" y="209.1" width="10.3" height="6.1" fill="#22d3ee"/>
+<line x1="356.6" y1="202.7" x2="356.6" y2="269.4" stroke="#22d3ee" stroke-width="1"/>
+<rect x="351.5" y="210.8" width="10.3" height="49.8" fill="#22d3ee"/>
+<line x1="373.5" y1="260.6" x2="373.5" y2="298.7" stroke="#22d3ee" stroke-width="1"/>
+<rect x="368.3" y="262.1" width="10.3" height="30.2" fill="#22d3ee"/>
+<line x1="390.3" y1="280.8" x2="390.3" y2="316.1" stroke="#22d3ee" stroke-width="1"/>
+<rect x="385.1" y="286.6" width="10.3" height="13.1" fill="#22d3ee"/>
+<line x1="407.1" y1="294.4" x2="407.1" y2="358.7" stroke="#22d3ee" stroke-width="1"/>
+<rect x="402.0" y="301.7" width="10.3" height="47.5" fill="#22d3ee"/>
+<line x1="423.9" y1="332.1" x2="423.9" y2="346.4" stroke="#ff3b30" stroke-width="1"/>
+<rect x="418.8" y="333.5" width="10.3" height="6.6" fill="#ff3b30"/>
+<line x1="440.7" y1="296.5" x2="440.7" y2="339.8" stroke="#ff3b30" stroke-width="1"/>
+<rect x="435.6" y="297.5" width="10.3" height="39.2" fill="#ff3b30"/>
+<line x1="457.5" y1="295.4" x2="457.5" y2="308.0" stroke="#22d3ee" stroke-width="1"/>
+<rect x="452.4" y="295.9" width="10.3" height="1.4" fill="#22d3ee"/>
+<line x1="474.3" y1="261.5" x2="474.3" y2="300.0" stroke="#ff3b30" stroke-width="1"/>
+<rect x="469.2" y="270.8" width="10.3" height="26.8" fill="#ff3b30"/>
+<line x1="491.2" y1="244.9" x2="491.2" y2="268.4" stroke="#ff3b30" stroke-width="1"/>
+<rect x="486.0" y="246.9" width="10.3" height="17.0" fill="#ff3b30"/>
+<line x1="508.0" y1="241.0" x2="508.0" y2="276.2" stroke="#22d3ee" stroke-width="1"/>
+<rect x="502.8" y="241.0" width="10.3" height="29.7" fill="#22d3ee"/>
+<line x1="524.8" y1="255.8" x2="524.8" y2="327.0" stroke="#22d3ee" stroke-width="1"/>
+<rect x="519.7" y="262.6" width="10.3" height="45.1" fill="#22d3ee"/>
+<line x1="541.6" y1="302.3" x2="541.6" y2="338.3" stroke="#22d3ee" stroke-width="1"/>
+<rect x="536.5" y="305.7" width="10.3" height="30.7" fill="#22d3ee"/>
+<line x1="558.4" y1="326.9" x2="558.4" y2="403.9" stroke="#22d3ee" stroke-width="1"/>
+<rect x="553.3" y="327.8" width="10.3" height="63.0" fill="#22d3ee"/>
+<line x1="575.2" y1="339.2" x2="575.2" y2="388.8" stroke="#ff3b30" stroke-width="1"/>
+<rect x="570.1" y="344.9" width="10.3" height="39.9" fill="#ff3b30"/>
+<line x1="592.0" y1="301.4" x2="592.0" y2="343.4" stroke="#ff3b30" stroke-width="1"/>
+<rect x="586.9" y="306.8" width="10.3" height="34.0" fill="#ff3b30"/>
+<line x1="608.8" y1="251.5" x2="608.8" y2="304.7" stroke="#ff3b30" stroke-width="1"/>
+<rect x="603.7" y="256.6" width="10.3" height="43.7" fill="#ff3b30"/>
+<line x1="625.7" y1="200.5" x2="625.7" y2="262.8" stroke="#ff3b30" stroke-width="1"/>
+<rect x="620.5" y="207.1" width="10.3" height="55.0" fill="#ff3b30"/>
+<line x1="642.5" y1="175.5" x2="642.5" y2="222.4" stroke="#ff3b30" stroke-width="1"/>
+<rect x="637.3" y="179.1" width="10.3" height="36.1" fill="#ff3b30"/>
+<line x1="659.3" y1="124.2" x2="659.3" y2="199.3" stroke="#ff3b30" stroke-width="1"/>
+<rect x="654.2" y="135.6" width="10.3" height="50.4" fill="#ff3b30"/>
+<line x1="676.1" y1="128.6" x2="676.1" y2="150.7" stroke="#22d3ee" stroke-width="1"/>
+<rect x="671.0" y="132.6" width="10.3" height="7.8" fill="#22d3ee"/>
+<line x1="692.9" y1="130.8" x2="692.9" y2="179.8" stroke="#22d3ee" stroke-width="1"/>
+<rect x="687.8" y="149.0" width="10.3" height="28.7" fill="#22d3ee"/>
+<line x1="709.7" y1="157.4" x2="709.7" y2="180.2" stroke="#22d3ee" stroke-width="1"/>
+<rect x="704.6" y="169.1" width="10.3" height="9.5" fill="#22d3ee"/>
+<line x1="726.5" y1="160.9" x2="726.5" y2="228.9" stroke="#22d3ee" stroke-width="1"/>
+<rect x="721.4" y="174.4" width="10.3" height="25.4" fill="#22d3ee"/>
+<line x1="743.4" y1="197.5" x2="743.4" y2="243.7" stroke="#22d3ee" stroke-width="1"/>
+<rect x="738.2" y="198.9" width="10.3" height="26.9" fill="#22d3ee"/>
+<line x1="760.2" y1="217.1" x2="760.2" y2="242.0" stroke="#22d3ee" stroke-width="1"/>
+<rect x="755.0" y="222.1" width="10.3" height="2.1" fill="#22d3ee"/>
+<line x1="777.0" y1="187.0" x2="777.0" y2="230.6" stroke="#ff3b30" stroke-width="1"/>
+<rect x="771.9" y="200.7" width="10.3" height="20.0" fill="#ff3b30"/>
+<line x1="793.8" y1="158.5" x2="793.8" y2="203.6" stroke="#ff3b30" stroke-width="1"/>
+<rect x="788.7" y="165.6" width="10.3" height="29.7" fill="#ff3b30"/>
+<line x1="810.6" y1="116.8" x2="810.6" y2="173.5" stroke="#ff3b30" stroke-width="1"/>
+<rect x="805.5" y="126.8" width="10.3" height="41.0" fill="#ff3b30"/>
+<line x1="827.4" y1="90.3" x2="827.4" y2="124.9" stroke="#ff3b30" stroke-width="1"/>
+<rect x="822.3" y="107.5" width="10.3" height="16.7" fill="#ff3b30"/>
+<line x1="844.2" y1="56.2" x2="844.2" y2="120.5" stroke="#ff3b30" stroke-width="1"/>
+<rect x="839.1" y="57.2" width="10.3" height="52.3" fill="#ff3b30"/>
+<line x1="861.1" y1="38.9" x2="861.1" y2="90.3" stroke="#22d3ee" stroke-width="1"/>
+<rect x="855.9" y="50.9" width="10.3" height="32.3" fill="#22d3ee"/>
+<line x1="877.9" y1="75.4" x2="877.9" y2="113.2" stroke="#22d3ee" stroke-width="1"/>
+<rect x="872.7" y="81.4" width="10.3" height="31.1" fill="#22d3ee"/>
+<line x1="894.7" y1="98.4" x2="894.7" y2="126.1" stroke="#22d3ee" stroke-width="1"/>
+<rect x="889.6" y="112.6" width="10.3" height="1.4" fill="#22d3ee"/>
+<line x1="911.5" y1="118.8" x2="911.5" y2="155.7" stroke="#22d3ee" stroke-width="1"/>
+<rect x="906.4" y="122.8" width="10.3" height="21.0" fill="#22d3ee"/>
+<line x1="928.3" y1="139.7" x2="928.3" y2="170.6" stroke="#22d3ee" stroke-width="1"/>
+<rect x="923.2" y="149.9" width="10.3" height="13.8" fill="#22d3ee"/>
+<line x1="945.1" y1="136.9" x2="945.1" y2="167.4" stroke="#ff3b30" stroke-width="1"/>
+<rect x="940.0" y="142.7" width="10.3" height="13.8" fill="#ff3b30"/>
+<line x1="961.9" y1="127.7" x2="961.9" y2="161.3" stroke="#ff3b30" stroke-width="1"/>
+<rect x="956.8" y="134.1" width="10.3" height="9.8" fill="#ff3b30"/>
+<line x1="978.7" y1="95.2" x2="978.7" y2="139.9" stroke="#ff3b30" stroke-width="1"/>
+<rect x="973.6" y="101.5" width="10.3" height="34.7" fill="#ff3b30"/>
+<line x1="995.6" y1="93.2" x2="995.6" y2="119.9" stroke="#22d3ee" stroke-width="1"/>
+<rect x="990.4" y="101.6" width="10.3" height="4.4" fill="#22d3ee"/>
+<line x1="1012.4" y1="75.4" x2="1012.4" y2="102.7" stroke="#ff3b30" stroke-width="1"/>
+<rect x="1007.2" y="76.2" width="10.3" height="21.5" fill="#ff3b30"/>
+<line x1="1029.2" y1="78.5" x2="1029.2" y2="91.4" stroke="#22d3ee" stroke-width="1"/>
+<rect x="1024.1" y="80.4" width="10.3" height="2.6" fill="#22d3ee"/>
+<line x1="1046.0" y1="72.1" x2="1046.0" y2="97.8" stroke="#ff3b30" stroke-width="1"/>
+<rect x="1040.9" y="78.4" width="10.3" height="4.7" fill="#ff3b30"/>
+<line x1="54.0" y1="304.6" x2="558.4" y2="378.9" stroke="#c026d3" stroke-width="4" opacity="0.9" stroke-linecap="round"/>
+<line x1="558.4" y1="378.9" x2="844.2" y2="63.1" stroke="#c026d3" stroke-width="4" opacity="0.9" stroke-linecap="round"/>
+<line x1="844.2" y1="63.1" x2="928.3" y2="156.0" stroke="#c026d3" stroke-width="4" opacity="0.9" stroke-linecap="round"/>
+<line x1="928.3" y1="156.0" x2="1012.4" y2="81.7" stroke="#c026d3" stroke-width="4" opacity="0.9" stroke-linecap="round"/>
+<polyline points="54.0,304.6 138.1,137.4 238.9,267.4 323.0,193.1 407.1,341.7 491.2,248.9 558.4,378.9 659.3,137.4 760.2,230.3 844.2,63.1 928.3,156.0 1012.4,81.7" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.95"/>
+<text x="138.1" y="128.4" fill="#ffffff" font-size="12" text-anchor="middle">顶</text>
+<text x="238.9" y="284.4" fill="#38e07b" font-size="12" text-anchor="middle">底</text>
+<text x="323.0" y="184.1" fill="#ffffff" font-size="12" text-anchor="middle">顶</text>
+<text x="407.1" y="358.7" fill="#38e07b" font-size="12" text-anchor="middle">底</text>
+<text x="491.2" y="239.9" fill="#ffffff" font-size="12" text-anchor="middle">顶</text>
+<text x="558.4" y="395.9" fill="#38e07b" font-size="12" text-anchor="middle">底</text>
+<text x="659.3" y="128.4" fill="#ffffff" font-size="12" text-anchor="middle">顶</text>
+<text x="760.2" y="247.3" fill="#38e07b" font-size="12" text-anchor="middle">底</text>
+<text x="844.2" y="54.1" fill="#ffffff" font-size="12" text-anchor="middle">顶</text>
+<text x="928.3" y="173.0" fill="#38e07b" font-size="12" text-anchor="middle">底</text>
+<text x="1012.4" y="72.7" fill="#ffffff" font-size="12" text-anchor="middle">顶</text>
+<text x="844.2" y="37.1" fill="#ff5a5a" font-size="12" text-anchor="middle">▲顶背驰</text>
+<text x="558.4" y="412.9" fill="#60a5fa" font-size="12" text-anchor="middle">▼底背驰</text>
+<text x="54" y="446" fill="#4a5764" font-size="11">示意图：白色细线=笔　紫色粗线=线段　黄色框+暗棕填充=中枢</text>
+</svg>
+</div>
+
+<h2>三、颜色对照表</h2>
+<table>
+<thead><tr><th style="width:150px">元素</th><th style="width:190px">颜色 / 写法</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>阳线</td><td><span class="swatch" style="background:#ff3b30"></span><code>COLORRED</code></td><td>去包含后的上涨 K 线</td></tr>
+<tr><td>阴线</td><td><span class="swatch" style="background:#22d3ee"></span><code>COLORCYAN</code></td><td>去包含后的下跌 K 线</td></tr>
+<tr><td>顶分型</td><td><span class="swatch" style="background:#ffffff"></span><code>COLORWHITE</code>「顶」</td><td>三根独立 K 线的局部高点</td></tr>
+<tr><td>底分型</td><td><span class="swatch" style="background:#38e07b"></span><code>COLORGREEN</code>「底」</td><td>三根独立 K 线的局部低点</td></tr>
+<tr><td>笔</td><td><span class="swatch" style="background:#ffffff"></span><code>COLORWHITE</code>·细线</td><td>相邻异向分型的连线</td></tr>
+<tr><td>线段</td><td><span class="swatch" style="background:#c026d3"></span><code>COLORMAGENTA</code>·粗线</td><td>五 K 高级别分型近似</td></tr>
+<tr><td>中枢上/下沿</td><td><span class="swatch" style="background:#ffe100"></span><code>COLORYELLOW</code>·粗线</td><td>ZG / ZD 两条水平线</td></tr>
+<tr><td>中枢填充</td><td><span class="swatch" style="background:#7a4a12"></span><code>COLORBROWN</code></td><td>中枢价格区间带</td></tr>
+<tr><td>顶背驰</td><td><span class="swatch" style="background:#ff5a5a"></span><code>COLORLIRED</code>「▲顶背驰」</td><td>新高但 DIF 走弱</td></tr>
+<tr><td>底背驰</td><td><span class="swatch" style="background:#60a5fa"></span><code>COLORLIBLUE</code>「▼底背驰」</td><td>新低但 DIF 抬高</td></tr>
+</tbody>
+</table>
+
+<h2>四、看图顺序</h2>
+<ol>
+  <li><b>先看 K 线颜色</b>：红为阳、青为阴，这是去包含之后的形态，不是原始 K 线。</li>
+  <li><b>再看白线（笔）</b>：白线折点就是「顶 / 底」标签的位置，一笔至少跨 4 根独立 K 线。</li>
+  <li><b>再看紫线（线段）</b>：紫线比白线粗一档，代表更高级别方向，笔被紫线包含时以紫线为准。</li>
+  <li><b>然后看黄框（中枢）</b>：黄色上下沿之间的暗棕区域，是最近三笔的重叠区间；价格在框内震荡即中枢延续。</li>
+  <li><b>最后看背驰提示</b>：只在出现「▲顶背驰 / ▼底背驰」时关注，它只是力度减弱的辅助提示，不等于反转确认。</li>
+</ol>
+
+<div class="note">
+<b>为什么底部提示“用到未来数据”？</b><br>
+公式里的 <code>DRAWLINE</code> 用来连接已经确认的两个端点。第二端点确认之后，它才会把历史那一段线补画出来，
+所以检测工具会把它归类为“未来绘图函数”。<b>数值信号（顶底分型、笔确认、背驰）都是右侧确认的，不会提前出现</b>，
+不是偷看未来行情。
+</div>
+
+<h2>五、改色指南</h2>
+<h3>1. 换成浅色（白底）主题</h3>
+<p>暗棕在中灰背景上会偏脏，把中枢填充换成浅灰：</p>
+<pre><code>{ 原 }
+STICKLINE(HUBOK,ZG0,ZD0,1,0),COLORBROWN;
+
+{ 浅色主题改为 }
+STICKLINE(HUBOK,ZG0,ZD0,1,0),COLORLIGRAY;</code></pre>
+
+<h3>2. 中枢想更醒目</h3>
+<pre><code>{ 填充换成深蓝，边框保持黄色 }
+STICKLINE(HUBOK,ZG0,ZD0,1,0),COLOR000080;
+中枢上沿:IF(HUBOK,ZG0,DRAWNULL),COLORYELLOW,LINETHICK3;
+中枢下沿:IF(HUBOK,ZD0,DRAWNULL),COLORYELLOW,LINETHICK3;</code></pre>
+
+<h3>3. 觉得笔太密或太稀</h3>
+<p>调 <code>BIGAP</code>：默认 <code>BIGAP:=4</code>（严格 5-K 笔规则）。笔太密改成 5 或 6；漏掉明显短笔改回 4 或 3。</p>
+
+<h3>4. 常用颜色代码速查</h3>
+<table>
+<thead><tr><th>写法</th><th>效果</th><th>写法</th><th>效果</th></tr></thead>
+<tbody>
+<tr><td><code>COLORRED</code></td><td>红</td><td><code>COLORLIRED</code></td><td>亮红</td></tr>
+<tr><td><code>COLORGREEN</code></td><td>绿</td><td><code>COLORLIGREEN</code></td><td>亮绿</td></tr>
+<tr><td><code>COLORCYAN</code></td><td>青</td><td><code>COLORLICYAN</code></td><td>亮青</td></tr>
+<tr><td><code>COLORBLUE</code></td><td>蓝</td><td><code>COLORLIBLUE</code></td><td>亮蓝</td></tr>
+<tr><td><code>COLORYELLOW</code></td><td>黄</td><td><code>COLORMAGENTA</code></td><td>洋红</td></tr>
+<tr><td><code>COLORBROWN</code></td><td>暗棕</td><td><code>COLORLIGRAY</code></td><td>浅灰</td></tr>
+<tr><td><code>COLORWHITE</code></td><td>白</td><td><code>COLOR404040</code></td><td>近黑（黑底慎用）</td></tr>
+</tbody>
+</table>
+
+<div class="warn">
+<b>使用边界：</b>本副图是缠论结构的学习工具，去包含用合并运行窗口近似、线段用五 K 分型近似、
+背驰用单级别 DIF 比较，都不等同于严格手工划分。信号出现只代表规则条件成立，不代表必然反转。
+不构成任何投资建议。
+</div>
+
+<footer>
+<b>版本记录</b><br>
+v1.0 · 2026-12-11：首版配色说明，记录 v1.1 公式的黑底配色调整与 10 项颜色对照。<br>
+v1.1 · 2026-12-11：补充副图 SVG 示意预览、看图顺序、改色指南。<br>
+v1.2 · 2026-12-11：同步 v1.3 公式（去包含改为合并运行窗口、分型要求三根独立 K 线），
+新增“结构原理修正”说明，刷新示意图与颜色代码速查表。<br><br>
+配套公式文件：通达信缠论结构副图_v1.3.txt　|　配色说明：本页
+</footer>
+</div>
+</body>
+</html>
