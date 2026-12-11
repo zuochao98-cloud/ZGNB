@@ -1,0 +1,190 @@
+{============================================================
+ 名称：缠论结构副图（CHAN STRUCTURE）
+ 版本：v1.1 · 2026-12-11
+ 适用：通达信技术指标公式，画线方法选择“副图”
+
+ v1.1 配色调整（针对黑底看不清的问题）：
+ - 中枢填充：COLOR404040 近黑深灰 → COLORBROWN 暗棕，黑底上可分辨；
+ - 底分型文字：COLORCYAN → COLORGREEN，避免与青色阴线混淆；
+ - 顶背驰：COLORMAGENTA → COLORLIRED + ▲ 符号，避免与紫色线段混淆；
+ - 底背驰：COLORYELLOW → COLORLIBLUE + ▼ 符号，避免与黄色中枢线混淆；
+ - 背驰提示同时用“▲/▼ + 文字 + 颜色”三重区分，不再只靠颜色辨识。
+
+ 功能：
+ 1. 绘制简化去包含 K 线；
+ 2. 右侧确认顶分型、底分型；
+ 3. 连接交替分型形成简化笔；
+ 4. 用更高级别分型近似线段；
+ 5. 计算最近三笔的重叠区间作为中枢；
+ 6. 用价格与 MACD DIF 的背离辅助提示顶背驰、底背驰。
+
+ 重要边界：
+ - 信号计算不引用未来行情，不使用 ZIG、BACKSET、REFX、PEAK、TROUGH。
+ - DRAWLINE 只连接已确认端点；第二端点确认后才补画历史连线。
+   部分检测工具会把它列为未来绘图函数，底部“用到未来数据”提示属正常现象，
+   不能把补画线当成当时已出现的实时信号。
+ - 去包含采用单层合并；线段采用五 K 分型近似，并非严格特征序列。
+ - 分型在右侧一根 K 线完成后确认，线段端点在右侧两根 K 线完成后确认。
+ - 所有端点标记和连线均出现在确认位置，不回填到尚未确认的历史位置。
+ - 背驰是辅助识别，不等于严格的多级别区间套背驰。
+ - 配色针对深色（黑底）主题优化；浅色主题下棕色中枢会偏深，可改为 COLORLIGRAY。
+ - 仅供缠论学习和程序研究，不构成任何投资建议。
+
+ 导入：
+ 功能 → 公式系统 → 公式管理器 → 技术指标公式 → 其他类型 → 新建；
+ 公式名称填写“缠论结构副图”，画线方法选“副图”，粘贴全部代码并测试。
+============================================================}
+
+{---------- 参数 ----------}
+BIGAP:=4;
+{笔端点分型的最小参考间隔；短线噪声较大时可调为 5 或 6}
+
+{---------- 一、简化去包含 K 线 ----------}
+UPREL:=H>REF(H,1) AND L>REF(L,1);
+DNREL:=H<REF(H,1) AND L<REF(L,1);
+DIRUP:=BARSLAST(UPREL)<BARSLAST(DNREL);
+
+{当前 K 线与前一 K 线存在包含关系}
+INC:=(H<=REF(H,1) AND L>=REF(L,1))
+     OR (H>=REF(H,1) AND L<=REF(L,1));
+
+{向上处理取高高、低高；向下处理取高低、低低}
+KH:=IF(INC,IF(DIRUP,MAX(H,REF(H,1)),MIN(H,REF(H,1))),H);
+KL:=IF(INC,IF(DIRUP,MAX(L,REF(L,1)),MIN(L,REF(L,1))),L);
+KO0:=IF(INC,REF(C,1),O);
+KO:=MAX(KL,MIN(KH,KO0));
+KC:=MAX(KL,MIN(KH,C));
+
+{缠论处理后的 K 线实体与影线：阳红、阴青}
+STICKLINE(KC>=KO,KC,KO,3,0),COLORRED;
+STICKLINE(KC<KO,KC,KO,3,0),COLORCYAN;
+STICKLINE(KC>=KO AND KH>MAX(KC,KO),KH,MAX(KC,KO),0,0),COLORRED;
+STICKLINE(KC>=KO AND KL<MIN(KC,KO),KL,MIN(KC,KO),0,0),COLORRED;
+STICKLINE(KC<KO AND KH>MAX(KC,KO),KH,MAX(KC,KO),0,0),COLORCYAN;
+STICKLINE(KC<KO AND KL<MIN(KC,KO),KL,MIN(KC,KO),0,0),COLORCYAN;
+
+{---------- 二、顶底分型：当前 K 线确认前一根为中间 K 线 ----------}
+FT0:=REF(KH,1)>REF(KH,2) AND REF(KH,1)>KH
+     AND REF(KL,1)>REF(KL,2) AND REF(KL,1)>KL;
+FB0:=REF(KL,1)<REF(KL,2) AND REF(KL,1)<KL
+     AND REF(KH,1)<REF(KH,2) AND REF(KH,1)<KH;
+
+{顶为白字、底为绿字，均与青色阴线拉开区分}
+DRAWTEXT(FT0,REF(KH,1)*1.003,'顶'),COLORWHITE;
+DRAWTEXT(FB0,REF(KL,1)*0.997,'底'),COLORGREEN;
+
+{---------- 三、简化笔：过滤过近信号，再连接交替顶底 ----------}
+FTQ:=FT0 AND BARSLAST(REF(FB0,1))+1>=BIGAP;
+FBQ:=FB0 AND BARSLAST(REF(FT0,1))+1>=BIGAP;
+FQDIR:=IF(BARSLAST(FTQ)<BARSLAST(FBQ),1,-1);
+
+{只保留上一次有效异向分型之后出现的首个端点}
+FT1:=FTQ AND REF(FQDIR,1)=-1;
+FB1:=FBQ AND REF(FQDIR,1)=1;
+TP:=REF(KH,1);
+BP:=REF(KL,1);
+
+{笔：白色细线}
+DRAWLINE(FB1,BP,FT1,TP,0),COLORWHITE,LINETHICK1;
+DRAWLINE(FT1,TP,FB1,BP,0),COLORWHITE,LINETHICK1;
+
+{---------- 四、简化线段：五 K 高级别分型，右侧两根确认 ----------}
+ST0:=REF(KH,2)>REF(KH,4) AND REF(KH,2)>REF(KH,3)
+     AND REF(KH,2)>REF(KH,1) AND REF(KH,2)>KH
+     AND REF(KL,2)>REF(KL,4) AND REF(KL,2)>REF(KL,3)
+     AND REF(KL,2)>REF(KL,1) AND REF(KL,2)>KL;
+SB0:=REF(KL,2)<REF(KL,4) AND REF(KL,2)<REF(KL,3)
+     AND REF(KL,2)<REF(KL,1) AND REF(KL,2)<KL
+     AND REF(KH,2)<REF(KH,4) AND REF(KH,2)<REF(KH,3)
+     AND REF(KH,2)<REF(KH,1) AND REF(KH,2)<KH;
+
+SDIR:=IF(BARSLAST(ST0)<BARSLAST(SB0),1,-1);
+ST1:=ST0 AND REF(SDIR,1)=-1;
+SB1:=SB0 AND REF(SDIR,1)=1;
+STP:=REF(KH,2);
+SBP:=REF(KL,2);
+
+{线段：紫色粗线，与白色笔形成层级}
+DRAWLINE(SB1,SBP,ST1,STP,0),COLORMAGENTA,LINETHICK2;
+DRAWLINE(ST1,STP,SB1,SBP,0),COLORMAGENTA,LINETHICK2;
+
+{---------- 五、保存最近四个笔端点 ----------}
+ENDFLAG:=FT1 OR FB1;
+ENDPRICE:=IF(FT1,TP,BP);
+E0:=VALUEWHEN(ENDFLAG,ENDPRICE);
+
+{D1、D2、D3 分别表示距前 1、2、3 个端点的周期数}
+D1:=BARSLAST(REF(ENDFLAG,1))+1;
+D2:=D1+REFV(D1,D1);
+D3:=D2+REFV(D1,D2);
+
+E1:=VALUEWHEN(ENDFLAG,REFV(E0,D1));
+E2:=VALUEWHEN(ENDFLAG,REFV(E0,D2));
+E3:=VALUEWHEN(ENDFLAG,REFV(E0,D3));
+ENDCOUNT:=COUNT(ENDFLAG,0);
+
+{---------- 六、中枢：最近三笔价格区间的共同重叠 ----------}
+ZG0:=MIN(MAX(E0,E1),MIN(MAX(E1,E2),MAX(E2,E3)));
+ZD0:=MAX(MIN(E0,E1),MAX(MIN(E1,E2),MIN(E2,E3)));
+HUBOK:=ENDCOUNT>=4 AND ZG0>ZD0;
+
+{中枢：黄色上下沿 + 左右竖边 + 暗棕填充（原深灰在黑底不可见）}
+中枢上沿:IF(HUBOK,ZG0,DRAWNULL),COLORYELLOW,LINETHICK2;
+中枢下沿:IF(HUBOK,ZD0,DRAWNULL),COLORYELLOW,LINETHICK2;
+STICKLINE(HUBOK,ZG0,ZD0,1,0),COLORBROWN;
+
+{中枢起止处的竖直边线，让区间成为闭合方框而非仅靠填充识别}
+HUBSTART:=HUBOK AND REF(HUBOK,1)=0;
+HUBEND:=HUBOK=0 AND REF(HUBOK,1)=1;
+STICKLINE(HUBSTART,ZD0,ZG0,0,0),COLORYELLOW;
+STICKLINE(HUBEND,REF(ZD0,1),REF(ZG0,1),0,0),COLORYELLOW;
+
+{---------- 七、背驰：同向笔创新高/低，但 DIF 力度减弱 ----------}
+DIF:=EMA(C,12)-EMA(C,26);
+PREVDIF:=REFV(DIF,D2);
+
+{当前向上笔顶高于前一向上笔顶，但 DIF 降低：亮红 + ▲}
+TOPBC:=FT1 AND ENDCOUNT>=4 AND E0>E2 AND DIF<PREVDIF;
+
+{当前向下笔底低于前一向下笔底，但 DIF 抬高：亮蓝 + ▼}
+BOTBC:=FB1 AND ENDCOUNT>=4 AND E0<E2 AND DIF>PREVDIF;
+
+DRAWTEXT(TOPBC,TP*1.008,'▲顶背驰'),COLORLIRED;
+DRAWTEXT(BOTBC,BP*0.992,'▼底背驰'),COLORLIBLUE;
+
+{---------- 八、选股/预警调试用布尔输出 ----------}
+顶分型:FT0,NODRAW;
+底分型:FB0,NODRAW;
+笔顶确认:FT1,NODRAW;
+笔底确认:FB1,NODRAW;
+段顶确认:ST1,NODRAW;
+段底确认:SB1,NODRAW;
+顶背驰信号:TOPBC,NODRAW;
+底背驰信号:BOTBC,NODRAW;
+
+{============================================================
+ 颜色速查（黑底主题）：
+ 红 / 青 K 线   = 去包含后的阳线 / 阴线
+ 白色“顶”      = 顶分型
+ 绿色“底”      = 底分型
+ 白色细线       = 简化笔
+ 紫色粗线       = 简化线段
+ 黄色双线       = 中枢上沿 / 下沿
+ 暗棕竖纹带     = 中枢区间填充
+ 亮红“▲顶背驰” = 向上笔创新高但 DIF 走弱
+ 亮蓝“▼底背驰” = 向下笔创新低但 DIF 抬高
+
+ 使用建议：
+ 1. 先用于日线复盘，熟悉确认延迟后再研究其他周期；
+ 2. BIGAP 不是越大越好，过大会漏掉短笔，过小会增加噪声；
+ 3. 不同周期需分别判断，不能把本副图当作自动区间套；
+ 4. 信号出现只代表规则条件成立，不代表必然反转；
+ 5. 如使用浅色主题，可把中枢填充 COLORBROWN 改为 COLORLIGRAY。
+
+ 版本记录：
+ v1.0 · 2026-12-10：首个发布版；加入去包含 K 线、右侧确认分型、
+ 简化笔与线段、三笔重叠中枢、MACD DIF 背驰提示及布尔信号输出。
+ v1.1 · 2026-12-11：调整配色。中枢填充由近黑深灰改为暗棕；
+ 底分型改为绿色；顶/底背驰改用亮红/亮蓝并加 ▲▼ 符号；
+ 中枢上下沿加粗、补充左右竖边；补充颜色速查表。
+============================================================}
