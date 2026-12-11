@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>缠论结构副图 · 配色说明 v1.1</title>
+<style>
+:root{
+  --paper:#f6f3ec; --card:#fffdf8; --ink:#23211d; --muted:#6f6a61;
+  --line:#e0d8c9; --accent:#b63224; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.75 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 24px 72px}
+.kicker{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.22em}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 34px}
+.lead{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+  padding:20px 24px;margin:0 0 40px}
+.lead p{margin:0 0 10px}
+.lead p:last-child{margin:0}
+code{font-family:var(--mono);font-size:.9em;background:#efe9dc;padding:1px 5px;border-radius:3px}
+h2{font-size:20px;margin:44px 0 6px;letter-spacing:.01em}
+h2 .num{color:var(--accent);font-family:var(--mono);font-size:14px;margin-right:10px}
+.hint{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:15px}
+.sw{display:flex;align-items:center;gap:8px;margin:8px 0;font-family:var(--mono);font-size:12px;color:#4a463f}
+.chip{width:34px;height:18px;border-radius:2px;border:1px solid #2a2a2a}
+.arrow{color:#a49c8e}
+.card p{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
+.panel{background:#000;border:1px solid #c9c0b0;padding:10px 10px 6px;box-shadow:0 16px 40px rgb(40 30 20/.14)}
+.panel svg{display:block;width:100%;height:auto}
+.cap{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:12.5px;color:#4a463f}
+.cap span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:14px;height:3px;border-radius:2px;display:inline-block}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#efe9db;font-size:12.5px;letter-spacing:.04em}
+td.swcell{white-space:nowrap}
+.mini{display:inline-block;width:16px;height:16px;border-radius:2px;vertical-align:-3px;margin-right:7px;border:1px solid #2a2a2a}
+.mono{font-family:var(--mono);font-size:12.5px}
+ol{padding-left:22px;margin:8px 0 0}
+ol li{margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tip{background:#fdf3e6;border:1px solid #eddcbe;padding:14px 16px;font-size:13.5px;color:#5b4a33}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer strong{color:var(--ink)}
+@media (max-width:640px){ .wrap{padding:36px 16px 56px} th,td{padding:8px 9px;font-size:13px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">TDX INDICATOR · COLOR GUIDE</div>
+  <h1>缠论结构副图 · 配色说明</h1>
+  <p class="sub">v1.1 · 2026-12-11　｜　针对黑底行情主题重新调色，配套公式：通达信缠论结构副图_v1.1.txt</p>
+
+  <div class="lead">
+    <p>你截图里的问题很明确：中枢填充用的是 <code>COLOR404040</code>（近黑深灰），在黑色背景上几乎等于没有颜色，只剩黄色边线，看起来像一排空框。</p>
+    <p>另外底分型的青色和阴线的青色是同一个色系，容易看混；顶背驰用洋红、底背驰用黄色，又分别和紫色线段、黄色中枢线撞色。</p>
+    <p>v1.1 按“每个元素一个角色”重新分配颜色，并且给背驰加了 ▲ / ▼ 符号，不再只靠颜色区分。</p>
+  </div>
+
+  <h2><span class="num">01</span>改了什么</h2>
+  <p class="hint">左为旧配色，右为新配色，均在实际黑底上呈现。</p>
+  <div class="cards">
+    <div class="card">
+      <h3>中枢填充</h3>
+      <div class="sw"><span class="chip" style="background:#404040"></span>旧 COLOR404040<span class="arrow">→</span></div>
+      <div class="sw"><span class="chip" style="background:#804000"></span>新 COLORBROWN</div>
+      <p>近黑深灰换成暗棕，黑底上能看出色块范围，同时不会盖住 K 线实体。</p>
+    </div>
+    <div class="card">
+      <h3>中枢边界</h3>
+      <div class="sw"><span class="chip" style="background:#ffd400;height:4px"></span>旧 仅上下两线</div>
+      <div class="sw"><span class="chip" style="background:#ffd400;height:4px"></span>新 增加左右竖边</div>
+      <p>中枢起止处补竖线，形成闭合方框，不依赖填充也能一眼看出区间边界。</p>
+    </div>
+    <div class="card">
+      <h3>底分型文字</h3>
+      <div class="sw"><span class="chip" style="background:#00d8d8"></span>旧 COLORCYAN</div>
+      <div class="sw"><span class="chip" style="background:#22c55e"></span>新 COLORGREEN</div>
+      <p>与青色阴线彻底分开，底分型不会再和 K 线混成一片。</p>
+    </div>
+    <div class="card">
+      <h3>背驰提示</h3>
+      <div class="sw"><span class="chip" style="background:#ff4dff"></span>旧 洋红 / 黄<span class="arrow">→</span></div>
+      <div class="sw"><span class="chip" style="background:#ff8080"></span><span class="chip" style="background:#8080ff"></span>新 亮红 / 亮蓝</div>
+      <p>顶背驰加 ▲、底背驰加 ▼，颜色 + 符号双重区分，避开线段紫与中枢黄。</p>
+    </div>
+  </div>
+
+  <h2><span class="num">02</span>实际效果预览</h2>
+  <p class="hint">按 v1.1 配色还原的示意盘面，用于判断黑底下的对比度。</p>
+  <div class="panel">
+    <svg viewBox="0 0 980 320" role="img" aria-label="缠论副图配色预览">
+  <rect width="980" height="320" fill="#000000"/>
+  <line x1="48" y1="26.0" x2="944" y2="26.0" stroke="#242424" stroke-width="1"/><line x1="48" y1="90.0" x2="944" y2="90.0" stroke="#242424" stroke-width="1"/><line x1="48" y1="154.0" x2="944" y2="154.0" stroke="#242424" stroke-width="1"/><line x1="48" y1="218.0" x2="944" y2="218.0" stroke="#242424" stroke-width="1"/><line x1="48" y1="282.0" x2="944" y2="282.0" stroke="#242424" stroke-width="1"/>
+  <line x1="142.3" y1="81.8" x2="142.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="144.5" y1="81.8" x2="144.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="146.7" y1="81.8" x2="146.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="148.9" y1="81.8" x2="148.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="151.1" y1="81.8" x2="151.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="153.3" y1="81.8" x2="153.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="155.5" y1="81.8" x2="155.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="157.7" y1="81.8" x2="157.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="159.9" y1="81.8" x2="159.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="162.1" y1="81.8" x2="162.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="164.3" y1="81.8" x2="164.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="166.5" y1="81.8" x2="166.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="168.7" y1="81.8" x2="168.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="170.9" y1="81.8" x2="170.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="173.1" y1="81.8" x2="173.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="175.3" y1="81.8" x2="175.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="177.5" y1="81.8" x2="177.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="179.7" y1="81.8" x2="179.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="181.9" y1="81.8" x2="181.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="184.1" y1="81.8" x2="184.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="186.3" y1="81.8" x2="186.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="188.5" y1="81.8" x2="188.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="190.7" y1="81.8" x2="190.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="192.9" y1="81.8" x2="192.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="195.1" y1="81.8" x2="195.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="197.3" y1="81.8" x2="197.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="199.5" y1="81.8" x2="199.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="201.7" y1="81.8" x2="201.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="203.9" y1="81.8" x2="203.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="206.1" y1="81.8" x2="206.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="208.3" y1="81.8" x2="208.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="210.5" y1="81.8" x2="210.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="212.7" y1="81.8" x2="212.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="214.9" y1="81.8" x2="214.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="217.1" y1="81.8" x2="217.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="219.3" y1="81.8" x2="219.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="221.5" y1="81.8" x2="221.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="223.7" y1="81.8" x2="223.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="225.9" y1="81.8" x2="225.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="228.1" y1="81.8" x2="228.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="230.3" y1="81.8" x2="230.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="232.5" y1="81.8" x2="232.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="234.7" y1="81.8" x2="234.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="236.9" y1="81.8" x2="236.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="239.1" y1="81.8" x2="239.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="241.3" y1="81.8" x2="241.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="243.5" y1="81.8" x2="243.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="245.7" y1="81.8" x2="245.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="247.9" y1="81.8" x2="247.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="250.1" y1="81.8" x2="250.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="252.3" y1="81.8" x2="252.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="254.5" y1="81.8" x2="254.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="256.7" y1="81.8" x2="256.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="258.9" y1="81.8" x2="258.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="261.1" y1="81.8" x2="261.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="263.3" y1="81.8" x2="263.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="265.5" y1="81.8" x2="265.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="267.7" y1="81.8" x2="267.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="269.9" y1="81.8" x2="269.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="272.1" y1="81.8" x2="272.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="274.3" y1="81.8" x2="274.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="276.5" y1="81.8" x2="276.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="278.7" y1="81.8" x2="278.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="280.9" y1="81.8" x2="280.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="283.1" y1="81.8" x2="283.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="285.3" y1="81.8" x2="285.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="287.5" y1="81.8" x2="287.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="289.7" y1="81.8" x2="289.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="291.9" y1="81.8" x2="291.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="294.1" y1="81.8" x2="294.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="296.3" y1="81.8" x2="296.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="298.5" y1="81.8" x2="298.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="300.7" y1="81.8" x2="300.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="302.9" y1="81.8" x2="302.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="305.1" y1="81.8" x2="305.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="307.3" y1="81.8" x2="307.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="309.5" y1="81.8" x2="309.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="311.7" y1="81.8" x2="311.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="313.9" y1="81.8" x2="313.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="316.1" y1="81.8" x2="316.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="318.3" y1="81.8" x2="318.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="320.5" y1="81.8" x2="320.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="322.7" y1="81.8" x2="322.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="324.9" y1="81.8" x2="324.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="327.1" y1="81.8" x2="327.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="329.3" y1="81.8" x2="329.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="331.5" y1="81.8" x2="331.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="333.7" y1="81.8" x2="333.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="335.9" y1="81.8" x2="335.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="338.1" y1="81.8" x2="338.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="340.3" y1="81.8" x2="340.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="342.5" y1="81.8" x2="342.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="344.7" y1="81.8" x2="344.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="346.9" y1="81.8" x2="346.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="349.1" y1="81.8" x2="349.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="351.3" y1="81.8" x2="351.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="353.5" y1="81.8" x2="353.5" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="355.7" y1="81.8" x2="355.7" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="357.9" y1="81.8" x2="357.9" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="360.1" y1="81.8" x2="360.1" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="362.3" y1="81.8" x2="362.3" y2="126.5" stroke="#804000" stroke-width="1"/><line x1="142.3" y1="81.8" x2="362.4" y2="81.8" stroke="#ffd400" stroke-width="2"/><line x1="142.3" y1="126.5" x2="362.4" y2="126.5" stroke="#ffd400" stroke-width="2"/><line x1="142.3" y1="81.8" x2="142.3" y2="126.5" stroke="#ffd400" stroke-width="2"/><line x1="362.4" y1="81.8" x2="362.4" y2="126.5" stroke="#ffd400" stroke-width="2"/>
+  <line x1="48.00" y1="100.66" x2="48.00" y2="123.58" stroke="#ff3b3b" stroke-width="1"/><rect x="45.00" y="115.36" width="6.00" height="1.20" fill="#ff3b3b"/><line x1="63.72" y1="109.47" x2="63.72" y2="127.67" stroke="#00d8d8" stroke-width="1"/><rect x="60.72" y="115.36" width="6.00" height="3.29" fill="#00d8d8"/><line x1="79.44" y1="97.51" x2="79.44" y2="133.10" stroke="#ff3b3b" stroke-width="1"/><rect x="76.44" y="114.58" width="6.00" height="4.08" fill="#ff3b3b"/><line x1="95.16" y1="108.29" x2="95.16" y2="142.02" stroke="#00d8d8" stroke-width="1"/><rect x="92.16" y="114.58" width="6.00" height="19.53" fill="#00d8d8"/><line x1="110.88" y1="128.03" x2="110.88" y2="144.81" stroke="#00d8d8" stroke-width="1"/><rect x="107.88" y="134.10" width="6.00" height="5.16" fill="#00d8d8"/><line x1="126.60" y1="124.33" x2="126.60" y2="150.40" stroke="#00d8d8" stroke-width="1"/><rect x="123.60" y="139.27" width="6.00" height="4.09" fill="#00d8d8"/><line x1="142.32" y1="125.47" x2="142.32" y2="153.84" stroke="#ff3b3b" stroke-width="1"/><rect x="139.32" y="137.38" width="6.00" height="5.98" fill="#ff3b3b"/><line x1="158.04" y1="103.26" x2="158.04" y2="151.49" stroke="#ff3b3b" stroke-width="1"/><rect x="155.04" y="110.47" width="6.00" height="26.91" fill="#ff3b3b"/><line x1="173.75" y1="83.11" x2="173.75" y2="123.45" stroke="#ff3b3b" stroke-width="1"/><rect x="170.75" y="89.56" width="6.00" height="20.91" fill="#ff3b3b"/><line x1="189.47" y1="61.09" x2="189.47" y2="99.70" stroke="#ff3b3b" stroke-width="1"/><rect x="186.47" y="67.35" width="6.00" height="22.21" fill="#ff3b3b"/><line x1="205.19" y1="59.86" x2="205.19" y2="103.26" stroke="#00d8d8" stroke-width="1"/><rect x="202.19" y="67.35" width="6.00" height="27.69" fill="#00d8d8"/><line x1="220.91" y1="77.89" x2="220.91" y2="111.71" stroke="#00d8d8" stroke-width="1"/><rect x="217.91" y="95.04" width="6.00" height="1.65" fill="#00d8d8"/><line x1="236.63" y1="88.03" x2="236.63" y2="126.50" stroke="#00d8d8" stroke-width="1"/><rect x="233.63" y="96.69" width="6.00" height="13.75" fill="#00d8d8"/><line x1="252.35" y1="90.00" x2="252.35" y2="120.25" stroke="#ff3b3b" stroke-width="1"/><rect x="249.35" y="97.47" width="6.00" height="12.97" fill="#ff3b3b"/><line x1="268.07" y1="81.80" x2="268.07" y2="121.41" stroke="#00d8d8" stroke-width="1"/><rect x="265.07" y="97.47" width="6.00" height="10.98" fill="#00d8d8"/><line x1="283.79" y1="102.39" x2="283.79" y2="161.10" stroke="#00d8d8" stroke-width="1"/><rect x="280.79" y="108.45" width="6.00" height="35.26" fill="#00d8d8"/><line x1="299.51" y1="125.81" x2="299.51" y2="151.78" stroke="#ff3b3b" stroke-width="1"/><rect x="296.51" y="133.31" width="6.00" height="10.40" fill="#ff3b3b"/><line x1="315.23" y1="118.68" x2="315.23" y2="159.35" stroke="#00d8d8" stroke-width="1"/><rect x="312.23" y="133.31" width="6.00" height="17.07" fill="#00d8d8"/><line x1="330.95" y1="141.82" x2="330.95" y2="181.58" stroke="#00d8d8" stroke-width="1"/><rect x="327.95" y="150.38" width="6.00" height="25.49" fill="#00d8d8"/><line x1="346.67" y1="169.94" x2="346.67" y2="205.75" stroke="#00d8d8" stroke-width="1"/><rect x="343.67" y="175.87" width="6.00" height="17.67" fill="#00d8d8"/><line x1="362.39" y1="185.66" x2="362.39" y2="210.20" stroke="#00d8d8" stroke-width="1"/><rect x="359.39" y="193.54" width="6.00" height="4.21" fill="#00d8d8"/><line x1="378.11" y1="183.40" x2="378.11" y2="208.31" stroke="#ff3b3b" stroke-width="1"/><rect x="375.11" y="192.92" width="6.00" height="4.84" fill="#ff3b3b"/><line x1="393.82" y1="152.26" x2="393.82" y2="203.86" stroke="#ff3b3b" stroke-width="1"/><rect x="390.82" y="169.27" width="6.00" height="23.65" fill="#ff3b3b"/><line x1="409.54" y1="157.17" x2="409.54" y2="189.62" stroke="#00d8d8" stroke-width="1"/><rect x="406.54" y="169.27" width="6.00" height="4.52" fill="#00d8d8"/><line x1="425.26" y1="154.01" x2="425.26" y2="180.54" stroke="#ff3b3b" stroke-width="1"/><rect x="422.26" y="161.12" width="6.00" height="12.67" fill="#ff3b3b"/><line x1="440.98" y1="144.76" x2="440.98" y2="190.78" stroke="#00d8d8" stroke-width="1"/><rect x="437.98" y="161.12" width="6.00" height="14.45" fill="#00d8d8"/><line x1="456.70" y1="167.61" x2="456.70" y2="204.78" stroke="#00d8d8" stroke-width="1"/><rect x="453.70" y="175.57" width="6.00" height="22.01" fill="#00d8d8"/><line x1="472.42" y1="183.38" x2="472.42" y2="217.84" stroke="#00d8d8" stroke-width="1"/><rect x="469.42" y="197.58" width="6.00" height="3.49" fill="#00d8d8"/><line x1="488.14" y1="193.79" x2="488.14" y2="234.57" stroke="#00d8d8" stroke-width="1"/><rect x="485.14" y="201.07" width="6.00" height="16.61" fill="#00d8d8"/><line x1="503.86" y1="201.65" x2="503.86" y2="234.56" stroke="#00d8d8" stroke-width="1"/><rect x="500.86" y="217.68" width="6.00" height="4.41" fill="#00d8d8"/><line x1="519.58" y1="211.93" x2="519.58" y2="253.40" stroke="#00d8d8" stroke-width="1"/><rect x="516.58" y="222.09" width="6.00" height="25.21" fill="#00d8d8"/><line x1="535.30" y1="230.58" x2="535.30" y2="264.34" stroke="#ff3b3b" stroke-width="1"/><rect x="532.30" y="235.85" width="6.00" height="11.44" fill="#ff3b3b"/><line x1="551.02" y1="224.09" x2="551.02" y2="249.61" stroke="#ff3b3b" stroke-width="1"/><rect x="548.02" y="231.91" width="6.00" height="3.94" fill="#ff3b3b"/><line x1="566.74" y1="211.23" x2="566.74" y2="247.19" stroke="#ff3b3b" stroke-width="1"/><rect x="563.74" y="219.28" width="6.00" height="12.63" fill="#ff3b3b"/><line x1="582.46" y1="204.81" x2="582.46" y2="227.80" stroke="#ff3b3b" stroke-width="1"/><rect x="579.46" y="217.20" width="6.00" height="2.08" fill="#ff3b3b"/><line x1="598.18" y1="207.35" x2="598.18" y2="231.16" stroke="#ff3b3b" stroke-width="1"/><rect x="595.18" y="214.37" width="6.00" height="2.83" fill="#ff3b3b"/><line x1="613.89" y1="180.11" x2="613.89" y2="222.06" stroke="#ff3b3b" stroke-width="1"/><rect x="610.89" y="185.77" width="6.00" height="28.60" fill="#ff3b3b"/><line x1="629.61" y1="162.76" x2="629.61" y2="201.41" stroke="#ff3b3b" stroke-width="1"/><rect x="626.61" y="174.67" width="6.00" height="11.10" fill="#ff3b3b"/><line x1="645.33" y1="155.36" x2="645.33" y2="183.02" stroke="#ff3b3b" stroke-width="1"/><rect x="642.33" y="167.97" width="6.00" height="6.69" fill="#ff3b3b"/><line x1="661.05" y1="144.14" x2="661.05" y2="175.35" stroke="#ff3b3b" stroke-width="1"/><rect x="658.05" y="160.62" width="6.00" height="7.36" fill="#ff3b3b"/><line x1="676.77" y1="155.63" x2="676.77" y2="168.93" stroke="#00d8d8" stroke-width="1"/><rect x="673.77" y="160.62" width="6.00" height="1.20" fill="#00d8d8"/><line x1="692.49" y1="141.56" x2="692.49" y2="166.27" stroke="#ff3b3b" stroke-width="1"/><rect x="689.49" y="152.02" width="6.00" height="8.70" fill="#ff3b3b"/><line x1="708.21" y1="132.14" x2="708.21" y2="161.51" stroke="#ff3b3b" stroke-width="1"/><rect x="705.21" y="139.17" width="6.00" height="12.86" fill="#ff3b3b"/><line x1="723.93" y1="127.09" x2="723.93" y2="157.74" stroke="#00d8d8" stroke-width="1"/><rect x="720.93" y="139.17" width="6.00" height="12.12" fill="#00d8d8"/><line x1="739.65" y1="127.77" x2="739.65" y2="167.42" stroke="#ff3b3b" stroke-width="1"/><rect x="736.65" y="137.16" width="6.00" height="14.12" fill="#ff3b3b"/><line x1="755.37" y1="119.89" x2="755.37" y2="166.65" stroke="#00d8d8" stroke-width="1"/><rect x="752.37" y="137.16" width="6.00" height="16.34" fill="#00d8d8"/><line x1="771.09" y1="132.95" x2="771.09" y2="165.73" stroke="#ff3b3b" stroke-width="1"/><rect x="768.09" y="146.55" width="6.00" height="6.95" fill="#ff3b3b"/><line x1="786.81" y1="139.98" x2="786.81" y2="170.81" stroke="#00d8d8" stroke-width="1"/><rect x="783.81" y="146.55" width="6.00" height="19.04" fill="#00d8d8"/><line x1="802.53" y1="150.03" x2="802.53" y2="181.97" stroke="#ff3b3b" stroke-width="1"/><rect x="799.53" y="155.03" width="6.00" height="10.55" fill="#ff3b3b"/><line x1="818.25" y1="130.69" x2="818.25" y2="172.09" stroke="#ff3b3b" stroke-width="1"/><rect x="815.25" y="144.40" width="6.00" height="10.63" fill="#ff3b3b"/><line x1="833.96" y1="139.35" x2="833.96" y2="167.77" stroke="#00d8d8" stroke-width="1"/><rect x="830.96" y="144.40" width="6.00" height="10.48" fill="#00d8d8"/><line x1="849.68" y1="124.14" x2="849.68" y2="168.97" stroke="#ff3b3b" stroke-width="1"/><rect x="846.68" y="135.07" width="6.00" height="19.81" fill="#ff3b3b"/><line x1="865.40" y1="92.32" x2="865.40" y2="152.59" stroke="#ff3b3b" stroke-width="1"/><rect x="862.40" y="101.17" width="6.00" height="33.90" fill="#ff3b3b"/><line x1="881.12" y1="94.25" x2="881.12" y2="112.91" stroke="#ff3b3b" stroke-width="1"/><rect x="878.12" y="99.98" width="6.00" height="1.20" fill="#ff3b3b"/><line x1="896.84" y1="57.36" x2="896.84" y2="116.24" stroke="#ff3b3b" stroke-width="1"/><rect x="893.84" y="71.54" width="6.00" height="28.45" fill="#ff3b3b"/><line x1="912.56" y1="57.36" x2="912.56" y2="92.45" stroke="#00d8d8" stroke-width="1"/><rect x="909.56" y="71.54" width="6.00" height="7.16" fill="#00d8d8"/><line x1="928.28" y1="63.55" x2="928.28" y2="95.14" stroke="#ff3b3b" stroke-width="1"/><rect x="925.28" y="78.44" width="6.00" height="1.20" fill="#ff3b3b"/><line x1="944.00" y1="43.66" x2="944.00" y2="91.95" stroke="#ff3b3b" stroke-width="1"/><rect x="941.00" y="52.92" width="6.00" height="25.52" fill="#ff3b3b"/>
+  <polyline points="79.44,97.51 142.32,153.84 205.19,59.86 236.63,126.50 268.07,81.80 362.39,210.20 440.98,144.76 535.30,264.34 755.37,119.89 802.53,181.97" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+  <polyline points="79.44,97.51 205.19,59.86 268.07,81.80 440.98,144.76 755.37,119.89 802.53,181.97" fill="none" stroke="#ff4dff" stroke-width="2.6"/>
+  <text x="79.44" y="89.51" fill="#ffffff" font-size="12" text-anchor="middle">顶</text><text x="142.32" y="171.84" fill="#22c55e" font-size="12" text-anchor="middle">底</text><text x="205.19" y="51.86" fill="#ffffff" font-size="12" text-anchor="middle">顶</text><text x="236.63" y="144.50" fill="#22c55e" font-size="12" text-anchor="middle">底</text><text x="268.07" y="73.80" fill="#ffffff" font-size="12" text-anchor="middle">顶</text><text x="362.39" y="228.20" fill="#22c55e" font-size="12" text-anchor="middle">底</text><text x="440.98" y="136.76" fill="#ffffff" font-size="12" text-anchor="middle">顶</text><text x="535.30" y="282.34" fill="#22c55e" font-size="12" text-anchor="middle">底</text><text x="755.37" y="111.89" fill="#ffffff" font-size="12" text-anchor="middle">顶</text><text x="802.53" y="199.97" fill="#22c55e" font-size="12" text-anchor="middle">底</text>
+  <text x="755.37" y="93.89" fill="#ff8080" font-size="12" text-anchor="middle">▲顶背驰</text><text x="802.53" y="217.97" fill="#8080ff" font-size="12" text-anchor="middle">▼底背驰</text>
+</svg>
+  </div>
+  <div class="cap">
+    <span><i class="dot" style="background:#ff3b3b"></i>阳线</span>
+    <span><i class="dot" style="background:#00d8d8"></i>阴线</span>
+    <span><i class="dot" style="background:#ffffff"></i>笔</span>
+    <span><i class="dot" style="background:#ff4dff"></i>线段</span>
+    <span><i class="dot" style="background:#ffd400"></i>中枢边界</span>
+    <span><i class="dot" style="background:#804000"></i>中枢填充</span>
+    <span><i class="dot" style="background:#22c55e"></i>底分型</span>
+    <span><i class="dot" style="background:#ff8080"></i>顶背驰</span>
+    <span><i class="dot" style="background:#8080ff"></i>底背驰</span>
+  </div>
+
+  <h2><span class="num">03</span>颜色对照表</h2>
+  <p class="hint">通达信使用固定调色板，下表的十六进制为近似值，实际以软件渲染为准。</p>
+  <div class="tscroll"><table>
+    <thead>
+      <tr><th style="width:16%">元素</th><th style="width:20%">公式写法</th><th style="width:13%">近似色</th><th style="width:22%">出现位置</th><th>怎么读</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="swcell"><i class="mini" style="background:#ff3b3b"></i>阳线</td><td class="mono">COLORRED</td><td class="mono">≈ #FF3B3B</td><td>副图 K 线实体与影线</td><td>去包含处理后的上涨 K 线</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#00d8d8"></i>阴线</td><td class="mono">COLORCYAN</td><td class="mono">≈ #00D8D8</td><td>副图 K 线实体与影线</td><td>去包含处理后的下跌 K 线</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#ffffff"></i>顶分型</td><td class="mono">COLORWHITE</td><td class="mono">≈ #FFFFFF</td><td>局部高点上方“顶”</td><td>右侧一根 K 线确认后的顶分型</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#22c55e"></i>底分型</td><td class="mono">COLORGREEN</td><td class="mono">≈ #22C55E</td><td>局部低点下方“底”</td><td>右侧一根 K 线确认后的底分型</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#ffffff"></i>笔</td><td class="mono">COLORWHITE</td><td class="mono">≈ #FFFFFF</td><td>细折线</td><td>相邻异向分型连成的最小结构</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#ff4dff"></i>线段</td><td class="mono">COLORMAGENTA</td><td class="mono">≈ #FF4DFF</td><td>较粗折线</td><td>五 K 高级别分型近似出的线段</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#ffd400"></i>中枢边界</td><td class="mono">COLORYELLOW</td><td class="mono">≈ #FFD400</td><td>上下沿 + 左右竖边</td><td>最近三笔的共同重叠区间</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#804000"></i>中枢填充</td><td class="mono">COLORBROWN</td><td class="mono">≈ #804000</td><td>边界内竖纹色带</td><td>提示该区间处于中枢范围内</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#ff8080"></i>顶背驰</td><td class="mono">COLORLIRED</td><td class="mono">≈ #FF8080</td><td>高点上方“▲顶背驰”</td><td>向上笔创新高，但 DIF 未同步走强</td></tr>
+      <tr><td class="swcell"><i class="mini" style="background:#8080ff"></i>底背驰</td><td class="mono">COLORLIBLUE</td><td class="mono">≈ #8080FF</td><td>低点下方“▼底背驰”</td><td>向下笔创新低，但 DIF 未同步走弱</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2><span class="num">04</span>按颜色读图的顺序</h2>
+  <ol>
+    <li><strong>先看紫线定大方向</strong>：紫色粗线是线段，代表更高级别的推动方向。</li>
+    <li><strong>再看白线找节奏</strong>：白色细线是笔，反映次一级的上下摆动。</li>
+    <li><strong>然后找黄色方框</strong>：方框就是中枢，价格在框内震荡说明处于盘整，离开框且不再回来才谈趋势。</li>
+    <li><strong>最后看 ▲ / ▼</strong>：只有同向笔创新高或新低、DIF 反而减弱时才出现，属于提醒复核，不是买卖指令。</li>
+    <li><strong>顶 / 底 文字是分型</strong>：数量比笔端点更多，只用于确认局部拐点，不要每个都当作交易信号。</li>
+  </ol>
+
+  <h2><span class="num">05</span>想自己再微调</h2>
+  <div class="grid2">
+    <div class="tscroll"><table>
+      <thead><tr><th>想要的效果</th><th>改哪里</th></tr></thead>
+      <tbody>
+        <tr><td>中枢色带更亮</td><td><span class="mono">STICKLINE(HUBOK,ZG0,ZD0,1,0)</span> 的 <span class="mono">COLORBROWN</span> 改为 <span class="mono">COLORGRAY</span></td></tr>
+        <tr><td>浅色（白底）主题</td><td>中枢填充改 <span class="mono">COLORLIGRAY</span>，其余颜色可保持不变</td></tr>
+        <tr><td>不要色带，只留边框</td><td>删除 <span class="mono">STICKLINE(HUBOK,ZG0,ZD0,1,0),COLORBROWN;</span> 这一行</td></tr>
+        <tr><td>线段更醒目</td><td><span class="mono">COLORMAGENTA,LINETHICK2</span> 改为 <span class="mono">LINETHICK3</span></td></tr>
+        <tr><td>减少分型文字干扰</td><td>删掉两行 <span class="mono">DRAWTEXT(FT0…)</span> 与 <span class="mono">DRAWTEXT(FB0…)</span></td></tr>
+        <tr><td>笔更少更粗</td><td>把开头 <span class="mono">BIGAP:=4;</span> 调成 5 或 6</td></tr>
+      </tbody>
+    </table></div>
+    <div>
+      <div class="tip">
+        <strong>底部“用到未来数据”提示</strong><br>
+        这是 <span class="mono">DRAWLINE</span> 的固有特性：第二个端点确认后才会补画前一段连线，所以检测工具会标记它。分型、笔端点、中枢、背驰的<strong>数值信号</strong>都在右侧确认位置产生，不会提前出现。
+      </div>
+      <p class="hint" style="margin-top:16px">配色只影响观感，不改变任何计算逻辑。v1.0 与 v1.1 的信号位置完全一致。</p>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>版本记录</strong><br>
+      v1.0 · 2026-12-10　首个发布版：去包含 K 线、分型、笔、线段、三笔中枢、DIF 背驰提示。<br>
+      v1.1 · 2026-12-11　调整配色：中枢深灰改暗棕并增加左右竖边；底分型改绿色；背驰改亮红/亮蓝并加 ▲▼ 符号；补充本颜色说明。
+    </p>
+    <p>仅供缠论学习与公式研究，不构成任何投资建议。</p>
+  </footer>
+
+</div>
+</body>
+</html>
