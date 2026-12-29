@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>板块 × 指数共振示意 | 先分清主动性</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Noto+Sans+SC:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ============ Base ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0A0A0A;
+  --panel: #111111;
+  --panel-2: #151515;
+  --gold: #e6b800;
+  --gold-soft: #f0cc55;
+  --gold-dim: rgba(230, 184, 0, .35);
+  --blue: #5b7a9e;
+  --blue-soft: #8aa6c2;
+  --red: #ff6b5a;
+  --white: #f2f0eb;
+  --gray-100: #c9c7c2;
+  --gray-200: #9a9893;
+  --gray-300: #6d6b66;
+  --gray-400: #46443f;
+  --line: rgba(255, 255, 255, .08);
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--gold); color: var(--black); }
+
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 60px); }
+.section { padding: clamp(64px, 9vw, 120px) 0; }
+.divider { height: 1px; background: var(--line); }
+
+/* ============ Type ============ */
+.meta {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gray-300);
+  font-weight: 300;
+}
+.eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-mono);
+  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 26px;
+}
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, var(--gold-dim), transparent); }
+
+h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.7rem);
+  font-weight: 300;
+  line-height: 1.24;
+  letter-spacing: -.015em;
+}
+h1 em { font-style: normal; color: var(--gold); }
+
+h2 {
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  margin-bottom: 18px;
+}
+h2 em { font-style: normal; color: var(--gold); }
+
+h3 { font-size: 1rem; font-weight: 400; letter-spacing: .01em; }
+
+p { color: var(--gray-100); }
+.lede { font-size: clamp(1rem, 1.5vw, 1.12rem); color: var(--gray-100); max-width: 720px; }
+.dim { color: var(--gray-200); }
+.small { font-size: .84rem; line-height: 1.9; }
+.num { font-family: var(--font-mono); font-weight: 300; }
+
+/* ============ Nav ============ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px clamp(24px, 4vw, 48px);
+  background: linear-gradient(to bottom, rgba(10,10,10,.94), rgba(10,10,10,0));
+  pointer-events: none;
+}
+nav > * { pointer-events: auto; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: .78rem; letter-spacing: .14em; color: var(--gray-200); }
+.brand b { color: var(--gold); font-weight: 400; font-family: var(--font-mono); }
+.nav-meta { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; color: var(--gray-300); }
+
+/* ============ Hero ============ */
+.hero { padding: clamp(120px, 18vh, 190px) 0 clamp(50px, 8vh, 90px); position: relative; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(760px 420px at 78% 8%, rgba(230,184,0,.09), transparent 62%),
+    radial-gradient(600px 400px at 8% 40%, rgba(91,122,158,.10), transparent 68%);
+}
+.hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.tag {
+  font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em;
+  color: var(--gray-200);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 6px 15px;
+  background: rgba(255,255,255,.02);
+}
+.tag.hot { color: var(--gold); border-color: var(--gold-dim); }
+
+/* ============ Anchor cards ============ */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 40px; }
+.anchor {
+  background: var(--panel);
+  padding: 30px 26px 28px;
+  position: relative;
+  transition: background .4s;
+}
+.anchor:hover { background: var(--panel-2); }
+.anchor .n {
+  font-family: var(--font-mono); font-size: .72rem; color: var(--gold);
+  letter-spacing: .1em; display: block; margin-bottom: 16px;
+}
+.anchor h3 { margin-bottom: 8px; }
+.anchor .pair {
+  font-family: var(--font-mono); font-size: .78rem; color: var(--blue-soft);
+  letter-spacing: .04em; margin-bottom: 14px;
+}
+.anchor p { font-size: .86rem; line-height: 1.85; color: var(--gray-200); }
+.anchor .verdict {
+  margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,.07);
+  font-size: .8rem; color: var(--gray-100);
+}
+.anchor .verdict b { color: var(--gold); font-weight: 400; }
+
+/* ============ Chart shell ============ */
+.chart-shell {
+  margin-top: 44px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #0e0e0e 0%, #0b0b0b 100%);
+  padding: clamp(18px, 3vw, 34px);
+}
+.chart-head { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 22px; }
+.legend span { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .7rem; color: var(--gray-200); letter-spacing: .05em; }
+.legend i { width: 22px; height: 2px; display: block; }
+.lg-gold { background: var(--gold); }
+.lg-blue { background: var(--blue); }
+.lg-dash { background: repeating-linear-gradient(to right, var(--gray-300) 0 4px, transparent 4px 8px); }
+
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.axis { stroke: rgba(255,255,255,.13); stroke-width: 1; }
+.gridline { stroke: rgba(255,255,255,.045); stroke-width: 1; stroke-dasharray: 2 5; }
+.sep { stroke: rgba(255,255,255,.1); stroke-width: 1; stroke-dasharray: 3 5; }
+.band { fill: rgba(230,184,0,.045); }
+
+.line-gold { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.line-blue { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .95; }
+.line-support { fill: none; stroke: rgba(255,107,90,.55); stroke-width: 1.2; stroke-dasharray: 5 6; }
+
+.svg-label { font-family: var(--font-sans); font-size: 11.5px; fill: var(--gray-200); font-weight: 300; }
+.svg-label.big { font-size: 12.5px; fill: var(--gray-100); }
+.svg-label.gold { fill: var(--gold); }
+.svg-label.red { fill: var(--red); }
+.svg-label.blue { fill: var(--blue-soft); }
+.svg-mono { font-family: var(--font-mono); font-size: 10px; fill: var(--gray-300); letter-spacing: .04em; }
+.svg-phase { font-family: var(--font-mono); font-size: 11px; fill: var(--gray-100); letter-spacing: .02em; }
+.svg-phase-n { font-family: var(--font-mono); font-size: 11px; fill: var(--gold); }
+
+/* draw animation */
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1); }
+.in .draw { stroke-dashoffset: 0; }
+.mark { opacity: 0; transition: opacity .5s ease .9s; }
+.in .mark { opacity: 1; }
+
+/* ============ Two-up mini charts ============ */
+.two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 40px; }
+.case { background: var(--panel); padding: 26px clamp(18px, 2.4vw, 28px) 24px; }
+.case-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em;
+  padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;
+}
+.case-tag.active { color: var(--gold); background: rgba(230,184,0,.09); border: 1px solid var(--gold-dim); }
+.case-tag.passive { color: var(--blue-soft); background: rgba(91,122,158,.1); border: 1px solid rgba(91,122,158,.35); }
+.case h3 { margin-bottom: 6px; }
+.case .sub { font-size: .8rem; color: var(--gray-300); margin-bottom: 6px; }
+.case svg { margin: 8px 0 4px; }
+.case-foot { border-top: 1px dashed rgba(255,255,255,.07); padding-top: 14px; margin-top: 10px; font-size: .82rem; color: var(--gray-200); line-height: 1.8; }
+.case-foot b { color: var(--white); font-weight: 400; }
+
+/* ============ Heat matrix ============ */
+.heat-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 40px; }
+.heat { background: var(--panel); padding: 26px clamp(18px, 2.4vw, 28px) 22px; }
+.heat-grid { display: grid; grid-template-columns: 58px repeat(8, 1fr); gap: 4px; margin: 20px 0 14px; }
+.heat-rowlabel, .heat-collabel {
+  font-family: var(--font-mono); font-size: .62rem; color: var(--gray-300);
+  display: flex; align-items: center; letter-spacing: .02em; white-space: nowrap;
+}
+.heat-collabel { justify-content: center; }
+.heat-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  background: rgba(255,255,255,.035);
+  transition: background .5s ease, box-shadow .5s ease;
+}
+.heat-cell.on-1 { background: rgba(230,184,0,.22); }
+.heat-cell.on-2 { background: rgba(230,184,0,.46); }
+.heat-cell.on-3 { background: rgba(230,184,0,.82); box-shadow: 0 0 12px rgba(230,184,0,.25); }
+.heat-cell.on-blue { background: rgba(91,122,158,.55); }
+.heat-note { font-family: var(--font-mono); font-size: .66rem; color: var(--gray-300); letter-spacing: .04em; }
+.heat-foot { font-size: .82rem; color: var(--gray-200); border-top: 1px dashed rgba(255,255,255,.07); padding-top: 14px; margin-top: 6px; }
+
+/* ============ Flow / checklist ============ */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+.step {
+  border: 1px solid var(--line); background: var(--panel);
+  padding: 22px 20px 20px; position: relative;
+}
+.step::after {
+  content: "→"; position: absolute; right: -13px; top: 50%; transform: translateY(-50%);
+  color: var(--gray-400); font-size: .9rem;
+}
+.step:last-child::after { content: ""; }
+.step .k { font-family: var(--font-mono); font-size: .64rem; color: var(--gold); letter-spacing: .14em; display: block; margin-bottom: 10px; }
+.step h3 { font-size: .92rem; margin-bottom: 8px; }
+.step p { font-size: .78rem; color: var(--gray-300); line-height: 1.75; }
+
+.outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 22px; }
+.outcome { background: var(--panel-2); padding: 24px 22px; }
+.outcome .cond { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; color: var(--gray-200); margin-bottom: 12px; display: block; }
+.outcome .act { font-size: .9rem; color: var(--white); margin-bottom: 10px; }
+.outcome .act b { color: var(--gold); font-weight: 400; }
+.outcome.neg .act b { color: var(--red); }
+.outcome p { font-size: .78rem; color: var(--gray-300); line-height: 1.8; }
+
+/* ============ Pitfalls ============ */
+.pitfalls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 40px; }
+.pit { border-left: 1px solid var(--gold-dim); padding-left: 20px; }
+.pit .x { font-family: var(--font-mono); font-size: .66rem; color: var(--red); letter-spacing: .12em; display: block; margin-bottom: 10px; }
+.pit h3 { font-size: .95rem; margin-bottom: 8px; }
+.pit p { font-size: .82rem; color: var(--gray-200); line-height: 1.85; }
+
+/* ============ Quote ============ */
+.quote {
+  margin-top: 48px; padding: 28px 30px;
+  border-left: 2px solid var(--gold);
+  background: linear-gradient(to right, rgba(230,184,0,.06), transparent 70%);
+  font-size: clamp(.95rem, 1.4vw, 1.05rem);
+  color: var(--gray-100);
+}
+.quote small { display: block; margin-top: 12px; font-family: var(--font-mono); font-size: .66rem; color: var(--gray-300); letter-spacing: .1em; }
+
+/* ============ Footer ============ */
+footer { padding: 60px 0 70px; border-top: 1px solid var(--line); margin-top: 20px; }
+.foot-grid { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
+.foot-col { min-width: 200px; }
+.foot-col h4 { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .14em; color: var(--gray-300); text-transform: uppercase; margin-bottom: 12px; font-weight: 400; }
+.foot-col p, .foot-col li { font-size: .76rem; color: var(--gray-300); line-height: 1.9; }
+.foot-col ul { list-style: none; }
+.disclaimer { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: .72rem; color: var(--gray-400); line-height: 1.9; }
+
+/* ============ Reveal ============ */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ============ Responsive ============ */
+@media (max-width: 900px) {
+  .grid-3, .two-up, .heat-wrap, .flow, .outcomes, .pitfalls { grid-template-columns: 1fr; }
+  .step::after { content: ""; }
+  .flow { gap: 10px; }
+  .heat-grid { grid-template-columns: 50px repeat(8, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><b>Z</b> 板块共振 / 示意</div>
+  <div class="nav-meta">v1.0 · 2026-12-29</div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="meta">KNOWLEDGE · 板块 × 指数 · 主动性与共振</div>
+    <h1 style="margin-top:22px;">先分清<em>主动性</em>，<br>再谈共振与持续性</h1>
+    <p class="lede" style="margin-top:26px;">
+      板块和指数是不是共振，关键不在两条线一起涨，而在<strong style="font-weight:400;color:var(--white)">谁先动、谁跟动</strong>。
+      先找准锚定的参照——是个股比板块、板块比指数，还是个股比指数；
+      再把两者的先后顺序排出来，主动还是被动，一眼就分明。
+    </p>
+    <div class="hero-tags">
+      <span class="tag hot">锚定参照系</span>
+      <span class="tag">主动性 / 被动性</span>
+      <span class="tag">时间差</span>
+      <span class="tag">共振广度</span>
+      <span class="tag">回调找 B 点</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ================= 01 三个锚 ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">01 / 先找锚</div>
+      <h2>同一根阳线，<em>三种比法，三种结论</em></h2>
+      <p class="lede">
+        比之前先问一句：我拿谁跟谁比？参照系选错，强弱判断全反。
+        三个锚点各有各的用途，不能混着用。
+      </p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="anchor">
+        <span class="n">ANCHOR / 01</span>
+        <h3>个股 对比 板块</h3>
+        <div class="pair">个股 ↗ 板块</div>
+        <p>用来判断这只票是板块带的，还是它自己走的。板块没动、个股独立走强，说明有其他逻辑；板块大涨、个股跟不上，就是板块里的弱票。</p>
+        <div class="verdict">结论：看<b>强弱归属</b>，别看绝对涨幅。</div>
+      </div>
+      <div class="anchor">
+        <span class="n">ANCHOR / 02</span>
+        <h3>板块 对比 指数</h3>
+        <div class="pair">板块 ↗ 指数</div>
+        <p>用来判断主动性。板块先涨、指数后跟，是板块带着大盘走；指数先涨、板块才动，板块只是被动跟风，弹性有限。</p>
+        <div class="verdict">结论：看<b>谁先启动</b>，这是共振的核心。</div>
+      </div>
+      <div class="anchor">
+        <span class="n">ANCHOR / 03</span>
+        <h3>个股 对比 指数</h3>
+        <div class="pair">个股 ↗ 指数</div>
+        <p>用来区分贝塔和阿尔法。个股只跟指数同步、跑不出超额，赚的是市场给的钱；跑赢指数才有独立逻辑，但也更容易被情绪反噬。</p>
+        <div class="verdict">结论：看<b>超额收益</b>来源。</div>
+      </div>
+    </div>
+
+    <div class="quote reveal">
+      参照系不是选一个就完事，而是按顺序看：先看板块相对指数是主动还是被动，再看个股相对板块是强还是弱。
+      顺序颠倒，就会把「跟风涨」当成「主线」。
+      <small>READING ORDER — 指数 → 板块 → 个股</small>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ================= 02 主动 vs 被动 ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">02 / 主动性判定</div>
+      <h2>谁先动，<em>谁就是锚</em></h2>
+      <p class="lede">
+        把板块线和指数线放到同一张图里，只做一件事：标出各自的启动点。
+        启动点早的那个，就是这一轮的主导者。以下两种走势，形态相似，性质相反。
+      </p>
+    </div>
+
+    <div class="two-up reveal">
+      <!-- 主动 -->
+      <div class="case">
+        <span class="case-tag active">主动型 · ACTIVE</span>
+        <h3>板块先起，指数跟上</h3>
+        <div class="sub">板块带动大盘，属于可跟踪的主线</div>
+        <svg class="chart" viewBox="0 0 420 224" role="img" aria-label="主动型：板块先于指数启动">
+          <line class="gridline" x1="16" y1="60" x2="404" y2="60"/>
+          <line class="gridline" x1="16" y1="120" x2="404" y2="120"/>
+          <line class="gridline" x1="16" y1="180" x2="404" y2="180"/>
+          <line class="axis" x1="16" y1="205" x2="404" y2="205"/>
+
+          <line class="sep" x1="96" y1="40" x2="96" y2="205"/>
+          <line class="sep" x1="196" y1="40" x2="196" y2="205"/>
+
+          <path class="line-blue draw" pathLength="1" d="M16,188 C60,188 100,186 140,181 C176,176 200,152 240,132 C280,112 330,102 404,94"/>
+          <path class="line-gold draw" pathLength="1" style="transition-delay:.25s" d="M16,182 C50,172 72,146 106,124 C140,102 176,90 216,80 C254,71 292,84 318,96 C344,108 372,88 404,68"/>
+
+          <text class="svg-label gold" x="24" y="34">板块启动</text>
+          <text class="svg-mono" x="24" y="215">T0</text>
+          <text class="svg-label blue" x="118" y="34">指数确认</text>
+          <text class="svg-mono" x="140" y="215">T+</text>
+          <text class="svg-label big" x="300" y="34">共振上行</text>
+        </svg>
+        <div class="case-foot">板块先涨、指数随后跟上，说明这个板块<b>对指数有主动性</b>。后续指数继续上行时，该板块继续走强的概率更高。</div>
+      </div>
+
+      <!-- 被动 -->
+      <div class="case">
+        <span class="case-tag passive">被动型 · PASSIVE</span>
+        <h3>指数先起，板块跟涨</h3>
+        <div class="sub">板块只吃贝塔，指数一停就散</div>
+        <svg class="chart" viewBox="0 0 420 224" role="img" aria-label="被动型：指数先于板块启动">
+          <line class="gridline" x1="16" y1="60" x2="404" y2="60"/>
+          <line class="gridline" x1="16" y1="120" x2="404" y2="120"/>
+          <line class="gridline" x1="16" y1="180" x2="404" y2="180"/>
+          <line class="axis" x1="16" y1="205" x2="404" y2="205"/>
+
+          <line class="sep" x1="110" y1="40" x2="110" y2="205"/>
+          <line class="sep" x1="300" y1="40" x2="300" y2="205"/>
+
+          <path class="line-blue draw" pathLength="1" d="M16,186 C56,182 86,158 122,136 C158,114 200,98 250,88 C288,80 330,80 404,86"/>
+          <path class="line-gold draw" pathLength="1" style="transition-delay:.25s" d="M16,190 C64,190 110,188 150,184 C190,180 222,160 256,144 C288,129 314,126 338,132 C364,139 384,152 404,166"/>
+
+          <text class="svg-label blue" x="24" y="34">指数先行</text>
+          <text class="svg-mono" x="24" y="215">T0</text>
+          <text class="svg-label gold" x="150" y="34">板块跟进</text>
+          <text class="svg-label red" x="286" y="196">指数一停 · 板块回落</text>
+        </svg>
+        <div class="case-foot">指数先涨、板块才补涨，本质是<b>资金被动扩散</b>。指数一旦横盘，跟风板块先掉队，回调时也很难走出像样的 B 点。</div>
+      </div>
+    </div>
+
+    <p class="small dim reveal" style="margin-top:22px;max-width:820px;">
+      注意：这里比的是<strong style="color:var(--gray-100);font-weight:400">启动时间与斜率</strong>，不是当天涨幅。
+      板块今天涨 5%、指数涨 1%，但如果指数已经涨了两周、板块今天才动，那依然是被动。
+    </p>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ================= 03 共振流程 ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">03 / 完整节奏</div>
+      <h2>一次标准的<em>板块—指数共振</em></h2>
+      <p class="lede">
+        主动性确认之后，行情通常按五个阶段推进。共振段的性价比最高，回调段的 B 点最值得等。
+      </p>
+    </div>
+
+    <div class="chart-shell reveal">
+      <div class="chart-head">
+        <div class="legend">
+          <span><i class="lg-gold"></i>板块指数（相对强度）</span>
+          <span><i class="lg-blue"></i>大盘指数</span>
+          <span><i class="lg-dash"></i>回踩支撑</span>
+        </div>
+        <div class="meta" style="font-size:.62rem;">归一化 · 示意</div>
+      </div>
+
+      <svg class="chart" viewBox="0 0 900 452" role="img" aria-label="板块与指数共振五阶段示意图">
+        <!-- grid -->
+        <line class="gridline" x1="64" y1="100" x2="872" y2="100"/>
+        <line class="gridline" x1="64" y1="180" x2="872" y2="180"/>
+        <line class="gridline" x1="64" y1="260" x2="872" y2="260"/>
+        <line class="gridline" x1="64" y1="340" x2="872" y2="340"/>
+
+        <!-- axes -->
+        <line class="axis" x1="64" y1="392" x2="872" y2="392"/>
+        <line class="axis" x1="64" y1="66" x2="64" y2="392"/>
+
+        <!-- resonance band -->
+        <rect class="band" x="440" y="64" width="180" height="328"/>
+
+        <!-- phase separators -->
+        <line class="sep" x1="250" y1="64" x2="250" y2="392"/>
+        <line class="sep" x1="440" y1="64" x2="440" y2="392"/>
+        <line class="sep" x1="620" y1="64" x2="620" y2="392"/>
+        <line class="sep" x1="760" y1="64" x2="760" y2="392"/>
+
+        <!-- phase labels -->
+        <text class="svg-phase-n" x="70" y="38">①</text>
+        <text class="svg-phase" x="88" y="38">板块先行</text>
+        <text class="svg-phase-n" x="256" y="38">②</text>
+        <text class="svg-phase" x="274" y="38">指数跟上</text>
+        <text class="svg-phase-n" x="446" y="38">③</text>
+        <text class="svg-phase" x="464" y="38">共振上行</text>
+        <text class="svg-phase-n" x="626" y="38">④</text>
+        <text class="svg-phase" x="644" y="38">回调不破 · B 点</text>
+        <text class="svg-phase-n" x="766" y="38">⑤</text>
+        <text class="svg-phase" x="784" y="38">二次走强</text>
+
+        <!-- support line -->
+        <path class="line-support" d="M600,214 L872,214"/>
+        <text class="svg-label red" x="606" y="232">前高 / 平台不破</text>
+
+        <!-- index line -->
+        <path class="line-blue draw" pathLength="1" d="M64,360 C130,358 200,355 262,350 C320,345 380,322 440,296 C500,270 560,250 618,236 C670,224 700,238 736,248 C775,258 810,240 872,220"/>
+
+        <!-- sector line -->
+        <path class="line-gold draw" pathLength="1" style="transition-delay:.3s" d="M64,352 C110,340 150,310 200,282 C250,254 300,228 360,210 C420,192 490,172 550,158 C600,147 640,142 664,148 C690,155 706,186 718,200 C728,211 738,212 748,204 C765,190 790,166 818,148 C842,133 858,124 872,116"/>
+
+        <!-- 突破 marker -->
+        <g class="mark">
+          <circle cx="664" cy="148" r="3.5" fill="#0a0a0a" stroke="#e6b800" stroke-width="1.6"/>
+          <text class="svg-mono" x="628" y="132">突破</text>
+        </g>
+
+        <!-- B point -->
+        <g class="mark">
+          <circle cx="730" cy="209" r="4" fill="#0a0a0a" stroke="#ff6b5a" stroke-width="1.8"/>
+          <circle cx="730" cy="209" r="11" fill="none" stroke="#ff6b5a" stroke-width="1" stroke-opacity=".35"/>
+          <text class="svg-label red" x="748" y="200">B 点</text>
+          <text class="svg-mono" x="742" y="256">缩量回踩 · 不破结构</text>
+        </g>
+
+        <!-- annotation: index confirms -->
+        <g class="mark">
+          <line x1="262" y1="350" x2="262" y2="300" stroke="#5b7a9e" stroke-width="1" stroke-dasharray="3 4"/>
+          <text class="svg-label blue" x="204" y="292">指数确认</text>
+        </g>
+
+        <!-- y / x labels -->
+        <text class="svg-mono" x="64" y="58">相对强度</text>
+        <text class="svg-mono" x="836" y="416">时间 →</text>
+      </svg>
+    </div>
+
+    <div class="grid-3 reveal" style="margin-top:26px;">
+      <div class="anchor">
+        <span class="n">STAGE ①②</span>
+        <h3>板块先动，指数后跟</h3>
+        <p>板块指数斜率明显陡于大盘，且启动更早。指数随后跟上，说明资金不是被动补涨，而是主动做多这个方向。</p>
+        <div class="verdict">可用性：<b>高</b>，主动性强。</div>
+      </div>
+      <div class="anchor">
+        <span class="n">STAGE ③</span>
+        <h3>共振拉升</h3>
+        <p>两条线同步向上，板块弹性大于指数。这一段是主升，安全性也最好——大盘在托着，板块在领着。</p>
+        <div class="verdict">可用性：<b>最高</b>，持仓为主。</div>
+      </div>
+      <div class="anchor">
+        <span class="n">STAGE ④⑤</span>
+        <h3>回调给 B 点</h3>
+        <p>指数走平或小回，板块缩量回踩前高/平台不破，随后重新走强。能和指数共振的板块，即便回调往往也会给 B 点。</p>
+        <div class="verdict">可用性：<b>较高</b>，等确认再上。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ================= 04 广度 ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">04 / 共振广度</div>
+      <h2>同一天<em>多个板块一起走强</em>，性质就变了</h2>
+      <p class="lede">
+        单个板块独走，可能只是一次轮动试盘；同一天还有别的板块同步走强，
+        说明这是资金主动做出的选择，不是被动补涨，行情的持续性通常更好。
+      </p>
+    </div>
+
+    <div class="heat-wrap reveal">
+      <div class="heat">
+        <span class="case-tag passive">案例 A · 孤军深入</span>
+        <div class="heat-grid" id="heat-a" aria-label="单板块独走的热度矩阵"></div>
+        <div class="heat-note">纵轴 = 板块　横轴 = 交易日</div>
+        <div class="heat-foot">只有一个板块亮，其余全线熄火。这种行情<b style="color:var(--white);font-weight:400">对指数的带动有限</b>，一旦它自己停手，大盘和板块一起回落，很难有第二波。</div>
+      </div>
+      <div class="heat">
+        <span class="case-tag active">案例 B · 多点开花</span>
+        <div class="heat-grid" id="heat-b" aria-label="多板块同步走强的热度矩阵"></div>
+        <div class="heat-note">纵轴 = 板块　横轴 = 交易日</div>
+        <div class="heat-foot">同一天三个板块同时转强，且指数同步上行。这是<b style="color:var(--gold);font-weight:400">资金主动选择</b>的结果，主线更清晰，回调后的修复能力也更强。</div>
+      </div>
+    </div>
+
+    <p class="small dim reveal" style="margin-top:22px;max-width:820px;">
+      广度的判断标准很简单：看当天涨幅榜前列的板块，是不是同一个逻辑链条上的。
+      同链条多板块一起动——政策、产业趋势、业绩拐点——是主动；不相干板块轮流冒头，是资金没方向的被动轮动。
+    </p>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ================= 05 判定流程 ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">05 / 落地判定</div>
+      <h2>四步走完，<em>动作自然出来</em></h2>
+    </div>
+
+    <div class="flow reveal">
+      <div class="step">
+        <span class="k">STEP 01</span>
+        <h3>定参照</h3>
+        <p>先确认这轮要比的是板块 vs 指数，还是个股 vs 板块。一次只用一个锚。</p>
+      </div>
+      <div class="step">
+        <span class="k">STEP 02</span>
+        <h3>排先后</h3>
+        <p>标出两条线的启动点。板块早于指数 → 主动；指数早于板块 → 被动。</p>
+      </div>
+      <div class="step">
+        <span class="k">STEP 03</span>
+        <h3>看广度</h3>
+        <p>同一天是否还有同链条板块同步走强。有 → 资金主动选择；无 → 单点试盘。</p>
+      </div>
+      <div class="step">
+        <span class="k">STEP 04</span>
+        <h3>定动作</h3>
+        <p>按结论分配仓位与预期，主动的等回调，被动的不恋战。</p>
+      </div>
+    </div>
+
+    <div class="outcomes reveal">
+      <div class="outcome">
+        <span class="cond">板块主动 + 指数共振 + 有广度</span>
+        <div class="act">主线性机会，<b>回调找 B 点</b></div>
+        <p>安全性最高。指数延续上行时板块继续走强的概率更高，回踩缩量、不破前高就是进场观察点。</p>
+      </div>
+      <div class="outcome">
+        <span class="cond">指数先动 + 板块后跟 + 无广度</span>
+        <div class="act">只做脉冲，<b>不补仓不恋战</b></div>
+        <p>赚的是贝塔，弹性弱、退潮快。指数一横盘就先减，不能拿「共振」当持股理由。</p>
+      </div>
+      <div class="outcome neg">
+        <span class="cond">板块强但指数走弱，或个股强于板块</span>
+        <div class="act">降级为<b>个股逻辑</b></div>
+        <p>没有指数托底，板块的强势很难维持。此时看个股自身的量价节奏，止损要更紧。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ================= 06 误判 ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">06 / 三个常见误判</div>
+      <h2>看错锚，<em>比看错方向更贵</em></h2>
+    </div>
+    <div class="pitfalls reveal">
+      <div class="pit">
+        <span class="x">MISTAKE 01</span>
+        <h3>拿个股涨幅当板块强弱</h3>
+        <p>个股涨得多，可能只是盘子小、弹性大。要看它相对板块指数有没有超额，否则赚的是波动，不是逻辑。</p>
+      </div>
+      <div class="pit">
+        <span class="x">MISTAKE 02</span>
+        <h3>只比涨幅，不比时间</h3>
+        <p>同一天两个都涨，看不出主动被动。把启动点标出来，先后顺序才是判定的关键证据。</p>
+      </div>
+      <div class="pit">
+        <span class="x">MISTAKE 03</span>
+        <h3>把单板块异动当主线</h3>
+        <p>没有同链条板块配合的独走，多数是资金试盘。等一天看广度，比当天追进去便宜得多。</p>
+      </div>
+    </div>
+
+    <div class="quote reveal" style="margin-top:54px;">
+      共振不是「一起涨」，是<strong style="color:var(--white);font-weight:400">同一个资金意志，在不同的标的上同时表达</strong>。
+      谁的启动点更早、谁的广度更大，谁就是这轮行情的锚。
+      <small>SUMMARY — 先定参照，再排先后，最后看广度</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>版本记录</h4>
+        <ul>
+          <li>v1.0 · 2026-12-29 · 初版，建立「锚点—主动性—共振—广度」示意框架</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>内容范围</h4>
+        <p>板块与指数的主动/被动判定、三组参照系、共振五阶段、广度验证、落地判定清单。</p>
+      </div>
+      <div class="foot-col">
+        <h4>配套</h4>
+        <p>图解为示意，非真实行情数据；实盘判定需结合成交量、板块内个股结构与指数环境。</p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      本页面为交易方法论示意与学习材料，所有图形均为示意曲线，不构成任何投资建议。市场有风险，决策需独立。
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- 热力矩阵：示意数据 ---------- */
+(function () {
+  var rowsA = ['算力', '半导体', '军工', '医药', '消费', '地产'];
+  var rowsB = ['算力', '半导体', '军工', '医药', '消费', '地产'];
+
+  // A：只有「算力」一行逐步点亮，第 7 天后熄灭
+  var a = [
+    [0,0,1,2,3,3,1,0],
+    [0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0]
+  ];
+
+  // B：第 3 天起，算力/半导体/军工 同步走强
+  var b = [
+    [0,1,2,3,3,3,3,3],
+    [0,0,1,2,3,3,3,2],
+    [0,0,1,2,2,3,3,2],
+    [0,0,0,0,0,1,1,0],
+    [0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0]
+  ];
+
+  function build(el, rows, data) {
+    if (!el) return;
+    var head = '<div class="heat-rowlabel"></div>';
+    for (var d = 1; d <= 8; d++) head += '<div class="heat-collabel">D' + d + '</div>';
+    var html = head;
+    rows.forEach(function (name, r) {
+      html += '<div class="heat-rowlabel">' + name + '</div>';
+      data[r].forEach(function (v) {
+        var cls = v === 3 ? 'on-3' : v === 2 ? 'on-2' : v === 1 ? 'on-1' : '';
+        html += '<div class="heat-cell ' + cls + '"></div>';
+      });
+    });
+    el.innerHTML = html;
+  }
+
+  build(document.getElementById('heat-a'), rowsA, a);
+  build(document.getElementById('heat-b'), rowsB, b);
+
+  /* ---------- 滚动出现 ---------- */
+  var items = document.querySelectorAll('.reveal, .chart-shell');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (i) { io.observe(i); });
+  } else {
+    items.forEach(function (i) { i.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
